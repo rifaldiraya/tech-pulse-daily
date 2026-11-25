@@ -5,9 +5,9 @@ import { PageHeader } from "@/components/PageHeader";
 import { NEWSLETTER } from "@/lib/newsletter";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  title: "Kebijakan Privasi",
   description:
-    "Privacy policy for the TechPulse demonstration site: no accounts, no analytics, no newsletter backend, and no sale of personal data.",
+    "Kebijakan privasi untuk situs demonstrasi TechPulse: tanpa akun, tanpa analitik, tanpa backend buletin, dan tanpa penjualan data pribadi.",
   alternates: { canonical: "/privacy-policy" },
 };
 
@@ -15,14 +15,14 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Privacy"
-        title="Privacy Policy"
-        description="A short, plain-language account of what this static demonstration site does — and does not — do with data."
+        eyebrow="Privasi"
+        title="Kebijakan Privasi"
+        description="Penjelasan singkat dan lugas tentang apa yang dilakukan — dan tidak dilakukan — situs demonstrasi statis ini terhadap data."
         breadcrumbs={[
-          { name: "Home", href: "/" },
-          { name: "Privacy Policy", href: "/privacy-policy" },
+          { name: "Beranda", href: "/" },
+          { name: "Kebijakan Privasi", href: "/privacy-policy" },
         ]}
-        meta="Demo template · Last updated November 2026"
+        meta="Templat demo · Terakhir diperbarui November 2026"
       />
 
       <div className="container-page py-12 sm:py-16">
@@ -32,206 +32,207 @@ export default function PrivacyPolicyPage() {
               <Info className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
               <span>
                 <strong className="font-semibold text-ink">
-                  This is a template, not legal advice.
+                  Ini adalah templat, bukan nasihat hukum.
                 </strong>{" "}
-                TechPulse is a demonstration project. Before operating a real
-                publication, adapt this policy to your jurisdiction, hosting
-                provider, and any services you add, and have it reviewed by a
-                qualified professional.
+                TechPulse adalah proyek demonstrasi. Sebelum menjalankan publikasi
+                sungguhan, sesuaikan kebijakan ini dengan yurisdiksi, penyedia
+                hosting, dan layanan yang Anda tambahkan, lalu mintalah peninjauan
+                dari profesional yang kompeten.
               </span>
             </p>
           </aside>
 
           <div className="article-prose">
-            <h2>Summary</h2>
+            <h2>Ringkasan</h2>
             <p>
-              TechPulse is a static website. It does not have user accounts,
-              comments, or a database. It does not run analytics or build reader
-              profiles.{" "}
+              TechPulse adalah situs web statis. Situs ini tidak memiliki akun
+              pengguna, komentar, atau basis data. Situs ini tidak menjalankan
+              analitik atau menyusun profil pembaca.{" "}
               {NEWSLETTER.enabled
-                ? "Newsletter subscriptions are handled by Buttondown, an external mailing service described under Newsletter below."
-                : "It does not have a connected newsletter service."}{" "}
-              Advertising is served by third-party networks described under
-              Advertising below. The only persistent preference the application
-              stores in your browser is your light or dark theme choice.
+                ? "Langganan buletin ditangani oleh Buttondown, layanan surat eksternal yang dijelaskan pada bagian Buletin di bawah."
+                : "Situs ini tidak memiliki layanan buletin yang terhubung."}{" "}
+              Iklan disajikan oleh jaringan pihak ketiga yang dijelaskan pada bagian
+              Periklanan di bawah. Satu-satunya preferensi persisten yang disimpan
+              aplikasi di browser Anda adalah pilihan tema terang atau gelap.
             </p>
 
-            <h2>Information we do not collect</h2>
+            <h2>Informasi yang tidak kami kumpulkan</h2>
             <ul>
-              <li>No names, postal addresses, or phone numbers.</li>
-              <li>No account credentials, because there are no accounts.</li>
+              <li>Tanpa nama, alamat pos, atau nomor telepon.</li>
+              <li>Tanpa kredensial akun, karena tidak ada akun.</li>
               <li>
-                No newsletter subscriptions stored by this site
+                Tanpa langganan buletin yang disimpan situs ini
                 {NEWSLETTER.enabled
-                  ? "; email addresses you submit are sent directly to Buttondown, as described below."
-                  : ", because the newsletter form is disabled and not connected to any service."}
+                  ? "; alamat email yang Anda kirim langsung diteruskan ke Buttondown, seperti dijelaskan di bawah."
+                  : ", karena formulir buletin dinonaktifkan dan tidak terhubung ke layanan apa pun."}
               </li>
               <li>
-                No analytics identifiers, and no cross-site tracking operated by
-                the site. Third-party ad networks may set their own advertising
-                identifiers; see the Advertising section below.
+                Tanpa pengenal analitik, dan tanpa pelacakan lintas situs yang
+                dijalankan oleh situs ini. Jaringan iklan pihak ketiga dapat
+                menetapkan pengenal periklanan mereka sendiri; lihat bagian
+                Periklanan di bawah.
               </li>
               <li>
-                No search history stored on a server. Search runs in your
-                browser against content already delivered with the site.
+                Tanpa riwayat pencarian yang disimpan di server. Pencarian berjalan
+                di browser Anda terhadap konten yang sudah dikirim bersama situs.
               </li>
             </ul>
 
-            <h2>Local browser storage</h2>
+            <h2>Penyimpanan lokal di browser</h2>
             <p>
-              When you switch between light and dark mode, the site stores a
-              single key, <code>techpulse-theme</code>, in your browser&apos;s
-              local storage. It contains only the value <code>light</code> or
-              <code>dark</code>. It is never transmitted to a server and can be
-              removed by clearing site data in your browser.
+              Saat Anda beralih antara mode terang dan gelap, situs menyimpan satu
+              kunci, <code>techpulse-theme</code>, di penyimpanan lokal browser Anda.
+              Isinya hanya nilai <code>light</code> atau <code>dark</code>. Nilai
+              ini tidak pernah dikirim ke server dan dapat dihapus dengan
+              membersihkan data situs di browser Anda.
             </p>
 
-            <h2>Search queries</h2>
+            <h2>Kueri pencarian</h2>
             <p>
-              The search page keeps your current query in the page URL so the
-              result can be shared or reloaded. This happens locally in your
-              browser using the History API. If you share the URL, the query
-              becomes visible to whoever receives it. No search query is sent to
-              an external search service.
+              Halaman pencarian menyimpan kueri Anda saat ini di URL halaman agar
+              hasilnya dapat dibagikan atau dimuat ulang. Ini terjadi secara lokal di
+              browser Anda menggunakan History API. Jika Anda membagikan URL
+              tersebut, kuerinya akan terlihat oleh siapa pun yang menerimanya.
+              Tidak ada kueri pencarian yang dikirim ke layanan pencarian eksternal.
             </p>
 
-            <h2>Hosting and server logs</h2>
+            <h2>Hosting dan log server</h2>
             <p>
-              Like any website, the hosting provider may process standard
-              technical request data such as IP address, user agent, requested
-              URL, and timestamp for security, reliability, and abuse prevention.
-              This deployment is designed for static hosting; the application
-              itself does not create logs containing personal data. Refer to your
-              hosting provider&apos;s privacy documentation for its retention
-              practices.
+              Seperti situs web pada umumnya, penyedia hosting dapat memproses data
+              permintaan teknis standar seperti alamat IP, user agent, URL yang
+              diminta, dan timestamp untuk keamanan, keandalan, dan pencegahan
+              penyalahgunaan. Penerapan ini dirancang untuk hosting statis; aplikasi
+              itu sendiri tidak membuat log yang berisi data pribadi. Rujuk
+              dokumentasi privasi penyedia hosting Anda untuk praktik retensinya.
             </p>
 
-            <h2>Newsletter</h2>
+            <h2>Buletin</h2>
             {NEWSLETTER.enabled ? (
               <>
                 <p>
-                  The newsletter is delivered by Buttondown, an external mailing
-                  list service. When you submit the form, your email address is
-                  sent directly from your browser to Buttondown and stored on
-                  their systems; this application does not receive or store it.
+                  Buletin dikirim oleh Buttondown, layanan milis eksternal. Saat Anda
+                  mengirim formulir, alamat email Anda dikirim langsung dari browser
+                  Anda ke Buttondown dan disimpan pada sistem mereka; aplikasi ini
+                  tidak menerima atau menyimpannya.
                 </p>
                 <p>
-                  Buttondown sends a confirmation email before your subscription
-                  becomes active. Every issue includes an unsubscribe link, and
-                  you can also ask us to delete your address at any time.
-                  Buttondown&apos;s own privacy policy governs how they process
-                  subscriber data on our behalf.
+                  Buttondown mengirim email konfirmasi sebelum langganan Anda aktif.
+                  Setiap edisi menyertakan tautan berhenti berlangganan, dan Anda
+                  juga dapat meminta kami menghapus alamat Anda kapan saja. Kebijakan
+                  privasi Buttondown sendiri mengatur bagaimana mereka memproses data
+                  pelanggan atas nama kami.
                 </p>
               </>
             ) : (
               <p>
-                The newsletter section is a visual placeholder. Its submit button
-                is disabled and the page states that subscription functionality
-                is not connected. No email address entered into that field is
-                transmitted, stored, or processed by this application.
+                Bagian buletin adalah penanda visual. Tombol kirimnya dinonaktifkan
+                dan halaman menyatakan bahwa fungsi langganan belum terhubung. Tidak
+                ada alamat email yang dimasukkan ke kolom tersebut yang dikirim,
+                disimpan, atau diproses oleh aplikasi ini.
               </p>
             )}
 
-            <h2>Advertising</h2>
+            <h2>Periklanan</h2>
             <p>
-              Pages may include advertising served by third parties. TechPulse
-              currently uses Google AdSense, Adsterra, and LeadsLeap. These
-              networks may use cookies, web beacons, and similar technologies
-              to serve, measure, and personalise ads based on your visits to
-              this and other websites.
+              Halaman dapat memuat iklan yang disajikan pihak ketiga. TechPulse saat
+              ini menggunakan Google AdSense, Adsterra, dan LeadsLeap. Jaringan ini
+              dapat menggunakan cookie, web beacon, dan teknologi serupa untuk
+              menyajikan, mengukur, dan mempersonalisasi iklan berdasarkan kunjungan
+              Anda ke situs ini dan situs lain.
             </p>
             <ul>
               <li>
-                Google, as a third-party vendor, uses cookies to serve ads on
-                this site. Google&apos;s use of advertising cookies enables it
-                and its partners to serve ads based on your visit to this site
-                and/or other sites on the internet.
+                Google, sebagai vendor pihak ketiga, menggunakan cookie untuk
+                menyajikan iklan di situs ini. Penggunaan cookie periklanan oleh
+                Google memungkinkan Google dan mitranya menyajikan iklan berdasarkan
+                kunjungan Anda ke situs ini dan/atau situs lain di internet.
               </li>
               <li>
-                You can opt out of personalised advertising in{" "}
+                Anda dapat menolak iklan yang dipersonalisasi melalui{" "}
                 <a href="https://adssettings.google.com">
-                  Google Ads Settings
+                  Setelan Iklan Google
                 </a>
-                , or opt out of third-party vendor cookies for personalised ads
-                at{" "}
+                , atau menolak cookie vendor pihak ketiga untuk iklan yang
+                dipersonalisasi di{" "}
                 <a href="https://www.aboutads.info/choices/">
                   aboutads.info
                 </a>
                 .
               </li>
               <li>
-                Adsterra may process technical data such as IP address and
-                browser information to deliver and measure ads, subject to its
-                own privacy policy.
+                Adsterra dapat memproses data teknis seperti alamat IP dan informasi
+                browser untuk menyajikan serta mengukur iklan, tunduk pada kebijakan
+                privasinya sendiri.
               </li>
               <li>
-                LeadsLeap widgets show sponsored links supplied by its
-                advertisers. Links open the advertiser&apos;s site, and LeadsLeap
-                may record clicks and technical data under its own privacy
-                policy.
+                Widget LeadsLeap menampilkan tautan bersponsor dari pengiklan mereka.
+                Tautan membuka situs pengiklan, dan LeadsLeap dapat mencatat klik
+                serta data teknis berdasarkan kebijakan privasinya sendiri.
               </li>
             </ul>
             <p>
-              Ad blockers, browser settings, and regional consent controls may
-              prevent or limit these scripts. The site operator does not receive
-              the personal data that ad networks process.
+              Pemblokir iklan, pengaturan browser, dan kontrol persetujuan regional
+              dapat mencegah atau membatasi skrip ini. Operator situs tidak menerima
+              data pribadi yang diproses jaringan iklan.
             </p>
 
-            <h2>Cookies</h2>
+            <h2>Cookie</h2>
             <p>
-              The application itself sets no cookies. Advertising partners such
-              as Google, Adsterra, and LeadsLeap may set cookies or similar
-              identifiers in your browser when ads load; see Advertising above
-              for opt-out links. Hosting or content-delivery infrastructure may use strictly
-              necessary cookies or similar technology for security and
-              performance; check your provider&apos;s disclosures.
+              Aplikasi ini sendiri tidak menetapkan cookie. Mitra periklanan seperti
+              Google, Adsterra, dan LeadsLeap dapat menetapkan cookie atau pengenal
+              serupa di browser Anda saat iklan dimuat; lihat bagian Periklanan di
+              atas untuk tautan penolakan. Infrastruktur hosting atau pengiriman
+              konten dapat menggunakan cookie yang benar-benar diperlukan atau
+              teknologi serupa untuk keamanan dan performa; periksa pengungkapan
+              penyedia Anda.
             </p>
 
-            <h2>External links and social sharing</h2>
+            <h2>Tautan eksternal dan berbagi sosial</h2>
             <p>
-              Articles may link to external websites. Share buttons open X,
-              LinkedIn, or your email client only after you choose them. Once you
-              leave TechPulse, the destination site&apos;s privacy policy applies.
-              The share buttons do not load third-party tracking scripts before
-              you click.
+              Artikel dapat menautkan ke situs web eksternal. Tombol berbagi hanya
+              membuka X, LinkedIn, atau klien email Anda setelah Anda memilihnya.
+              Setelah meninggalkan TechPulse, kebijakan privasi situs tujuan berlaku.
+              Tombol berbagi tidak memuat skrip pelacakan pihak ketiga sebelum Anda
+              mengeklik.
             </p>
             <p>
-              The Markdown pipeline supports privacy-enhanced YouTube embeds
-              using <code>youtube-nocookie.com</code>. If an article includes such
-              an embed, YouTube may process technical data when you play the
-              video, subject to Google&apos;s policies.
-            </p>
-
-            <h2>Children&apos;s privacy</h2>
-            <p>
-              The site is a general-audience technology publication and does not
-              knowingly collect personal information from children. Because no
-              personal information is collected from any visitor, no special
-              verifiable parental consent mechanism is provided.
+              Pipeline Markdown mendukung embed YouTube dengan privasi yang
+              ditingkatkan menggunakan <code>youtube-nocookie.com</code>. Jika sebuah
+              artikel memuat embed tersebut, YouTube dapat memproses data teknis saat
+              Anda memutar video, tunduk pada kebijakan Google.
             </p>
 
-            <h2>Your rights</h2>
+            <h2>Privasi anak</h2>
             <p>
-              Privacy laws in some regions provide rights to access, correct,
-              delete, or restrict processing of personal data. This application
-              holds no personal data about you beyond the local theme preference
-              in your own browser. For data held by a hosting provider, contact
-              that provider or the site operator.
+              Situs ini adalah publikasi teknologi untuk audiens umum dan tidak
+              dengan sengaja mengumpulkan informasi pribadi dari anak-anak. Karena
+              tidak ada informasi pribadi yang dikumpulkan dari pengunjung mana pun,
+              tidak disediakan mekanisme persetujuan orang tua yang dapat
+              diverifikasi secara khusus.
             </p>
 
-            <h2>Changes to this policy</h2>
+            <h2>Hak Anda</h2>
             <p>
-              If the project adds features that process personal data — such as a
-              working newsletter, comments, or analytics — this policy must be
-              updated before those features are enabled.
+              Hukum privasi di beberapa wilayah memberikan hak untuk mengakses,
+              memperbaiki, menghapus, atau membatasi pemrosesan data pribadi.
+              Aplikasi ini tidak menyimpan data pribadi tentang Anda selain
+              preferensi tema lokal di browser Anda sendiri. Untuk data yang disimpan
+              penyedia hosting, hubungi penyedia tersebut atau operator situs.
             </p>
 
-            <h2>Contact</h2>
+            <h2>Perubahan kebijakan ini</h2>
             <p>
-              This demonstration has no monitored inbox. See the{" "}
-              <Link href="/contact">contact page</Link> for the illustrative
-              editorial addresses and an explanation of what a production setup
-              would require.
+              Jika proyek menambahkan fitur yang memproses data pribadi — seperti
+              buletin yang berfungsi, komentar, atau analitik — kebijakan ini harus
+              diperbarui sebelum fitur tersebut diaktifkan.
+            </p>
+
+            <h2>Kontak</h2>
+            <p>
+              Demonstrasi ini tidak memiliki kotak masuk yang dipantau. Lihat{" "}
+              <Link href="/contact">halaman kontak</Link> untuk alamat editorial
+              ilustratif dan penjelasan tentang apa yang dibutuhkan penyiapan
+              produksi.
             </p>
           </div>
 
@@ -240,13 +241,13 @@ export default function PrivacyPolicyPage() {
               href="/terms"
               className="inline-flex items-center gap-2 rounded-full border border-hairline px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
             >
-              Terms of Service
+              Ketentuan Layanan
             </Link>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-full border border-hairline px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
             >
-              Contact
+              Kontak
             </Link>
           </div>
         </div>

@@ -27,15 +27,15 @@ export const metadata: Metadata = {
   publisher: SITE.name,
   category: "technology",
   keywords: [
-    "technology news",
-    "IT news",
-    "artificial intelligence",
-    "software development",
-    "cybersecurity",
-    "cloud computing",
+    "berita teknologi",
+    "berita IT",
+    "kecerdasan artifisial",
+    "pengembangan perangkat lunak",
+    "keamanan siber",
+    "komputasi awan",
     "Linux",
-    "hardware",
-    "programming",
+    "perangkat keras",
+    "pemrograman",
   ],
   alternates: {
     canonical: "/",
@@ -98,7 +98,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <AdSenseScript />
@@ -110,7 +110,7 @@ export default function RootLayout({
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
-          Skip to content
+          Lompat ke konten
         </a>
         <Header />
         <main id="main-content">{children}</main>

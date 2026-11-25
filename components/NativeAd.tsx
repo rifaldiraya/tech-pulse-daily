@@ -35,6 +35,6 @@ export function NativeAd({ className }: { className?: string }) {
   if (!enabled) return null;
 
   return (
-    <aside ref={hostRef} aria-label="Sponsored" className={cn("my-8", className)} />
+    <aside ref={hostRef} aria-label="Bersponsor" className={cn("my-8", className)} />
   );
 }

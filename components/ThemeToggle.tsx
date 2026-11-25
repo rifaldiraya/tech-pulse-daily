@@ -30,9 +30,9 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={isDark ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
       aria-pressed={mounted ? isDark : undefined}
-      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
       className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-subtle hover:text-ink"
     >
       {mounted && isDark ? (

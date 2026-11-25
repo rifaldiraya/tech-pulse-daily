@@ -7,7 +7,7 @@ import { SearchBar } from "@/components/SearchBar";
 import { rankSearchDocuments, type SearchDocument } from "@/lib/search";
 import type { ArticleSummary } from "@/types/article";
 
-const SUGGESTIONS = ["AI", "security", "Next.js", "cloud", "Linux", "React"];
+const SUGGESTIONS = ["AI", "keamanan", "Next.js", "cloud", "Linux", "React"];
 
 interface SearchExperienceProps {
   documents: SearchDocument[];
@@ -51,11 +51,11 @@ export function SearchExperience({ documents, popular }: SearchExperienceProps) 
         value={query}
         onChange={setQuery}
         autoFocus
-        placeholder="Search by title, category, tag, or phrase…"
+        placeholder="Cari berdasarkan judul, rubrik, tagar, atau frasa…"
       />
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-muted">Try:</span>
+        <span className="text-xs font-medium text-muted">Coba:</span>
         {SUGGESTIONS.map((suggestion) => (
           <button
             key={suggestion}
@@ -73,8 +73,8 @@ export function SearchExperience({ documents, popular }: SearchExperienceProps) 
           <div className="border-b border-hairline pb-4">
             <p className="text-sm text-muted">
               {results.length === 0
-                ? "No articles matched"
-                : `${results.length} ${results.length === 1 ? "article" : "articles"} matched`}{" "}
+                ? "Tidak ada artikel yang cocok"
+                : `${results.length} artikel cocok`}{" "}
               <span className="font-semibold text-ink">“{trimmed}”</span>
             </p>
           </div>
@@ -91,11 +91,11 @@ export function SearchExperience({ documents, popular }: SearchExperienceProps) 
         ) : (
           <div className="mt-10 rounded-2xl border border-dashed border-hairline bg-subtle px-6 py-14 text-center">
             <SearchX className="mx-auto size-8 text-muted" aria-hidden="true" />
-            <h2 className="mt-4 text-lg font-bold text-ink">No results found</h2>
+            <h2 className="mt-4 text-lg font-bold text-ink">Tidak ada hasil</h2>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
-              Try a shorter phrase, a category such as “cybersecurity”, or a tag
-              like “typescript”. Search runs entirely in your browser against
-              local article metadata.
+              Coba frasa yang lebih pendek, rubrik seperti “keamanan siber”, atau
+              tagar seperti “typescript”. Pencarian berjalan sepenuhnya di browser
+              Anda pada metadata artikel lokal.
             </p>
           </div>
         )
@@ -107,7 +107,7 @@ export function SearchExperience({ documents, popular }: SearchExperienceProps) 
               id="popular-searches"
               className="text-sm font-bold uppercase tracking-[0.12em] text-ink"
             >
-              Popular starting points
+              Titik mulai populer
             </h2>
           </div>
           <div className="mt-6 grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

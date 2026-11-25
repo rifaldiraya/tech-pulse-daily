@@ -17,17 +17,17 @@ export function Newsletter() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[0.625rem] font-bold uppercase tracking-[0.16em] text-slate-200">
               <Mail className="size-3.5" aria-hidden="true" />
-              The TechPulse Brief
+              Buletin TechPulse
             </span>
             <h2
               id="newsletter-heading"
               className="mt-4 max-w-xl text-3xl font-extrabold leading-[1.15] tracking-[-0.03em] sm:text-4xl"
             >
-              One thoughtful tech briefing, every weekday.
+              Satu ringkasan teknologi yang matang, setiap hari kerja.
             </h2>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base">
-              A concise edit of the engineering stories that matter — written by
-              practitioners, not press releases.
+              Rangkuman ringkas dari kisah rekayasa yang penting — ditulis oleh
+              praktisi, bukan siaran pers.
             </p>
           </div>
           <div>
@@ -45,7 +45,7 @@ export function Newsletter() {
                 </>
               ) : null}
               <label htmlFor="newsletter-email" className="sr-only">
-                Email address
+                Alamat email
               </label>
               <input
                 id="newsletter-email"
@@ -68,10 +68,10 @@ export function Newsletter() {
                 title={
                   NEWSLETTER.enabled
                     ? undefined
-                    : "Newsletter delivery is not connected in this demo"
+                    : "Pengiriman buletin belum terhubung di demo ini"
                 }
               >
-                Subscribe
+                Berlangganan
               </button>
             </form>
             <p
@@ -82,16 +82,17 @@ export function Newsletter() {
               <span>
                 {NEWSLETTER.enabled ? (
                   <>
-                    You&apos;ll receive a confirmation email from Buttondown.
-                    Unsubscribe at any time, and we never sell your address.
+                    Anda akan menerima email konfirmasi dari Buttondown.
+                    Berhenti berlangganan kapan saja, dan alamat Anda tidak pernah
+                    kami jual.
                   </>
                 ) : (
                   <>
                     <strong className="font-semibold text-slate-200">
-                      Demo notice:
+                      Catatan demo:
                     </strong>{" "}
-                    newsletter delivery is not connected yet. This form does not
-                    send or store your email address.
+                    pengiriman buletin belum terhubung. Formulir ini tidak
+                    mengirim atau menyimpan alamat email Anda.
                   </>
                 )}
               </span>

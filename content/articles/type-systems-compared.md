@@ -1,78 +1,78 @@
 ---
-title: "Type Systems Compared: What Static Typing Actually Buys You"
+title: "Perbandingan Sistem Tipe: Apa yang Sebenarnya Anda Dapat dari Static Typing"
 slug: "type-systems-compared"
-description: "Soundness, inference, null safety, and algebraic data types — a practical comparison of what different type systems catch before your tests do."
-category: "Programming Languages"
+description: "Soundness, inferensi, null safety, dan tipe data aljabar — perbandingan praktis atas apa yang ditangkap sistem tipe berbeda sebelum tes Anda menangkapnya."
+category: "Bahasa Pemrograman"
 tags:
   - TypeScript
   - Rust
-  - Type Systems
-  - Software Design
+  - Sistem Tipe
+  - Desain Perangkat Lunak
 author: "TechPulse Admin"
 publishedAt: "2026-10-24"
 updatedAt: "2026-10-25"
 coverImage: "/images/articles/type-systems-compared.png"
-coverImageAlt: "Abstract syntax tree and type checker visualization"
+coverImageAlt: "Visualisasi pohon sintaks abstrak dan pemeriksa tipe"
 readingTime: 7
 draft: false
 ---
 
-# Type Systems Compared: What Static Typing Actually Buys You
+# Perbandingan Sistem Tipe: Apa yang Sebenarnya Anda Dapat dari Static Typing
 
-"Static typing catches bugs" is true in the same way that "tests catch bugs" is true. The useful question is which bugs, at what cost, and how much of your program the checker actually understands.
+"Static typing menangkap bug" benar dengan cara yang sama seperti "tes menangkap bug" benar. Pertanyaan yang berguna adalah bug mana, dengan biaya apa, dan seberapa besar bagian program Anda yang benar-benar dipahami pemeriksanya.
 
-Languages differ enormously in that answer. A type system is a design tool, and its value depends on how well it models the domain.
+Bahasa berbeda jauh dalam menjawab itu. Sistem tipe adalah alat desain, dan nilainya bergantung pada seberapa baik ia memodelkan domainnya.
 
-## Soundness is a spectrum
+## Soundness adalah spektrum
 
-A sound type system guarantees that well-typed programs do not get stuck at runtime, modulo explicit escape hatches. Very few mainstream languages are fully sound.
+Sistem tipe yang sound menjamin program bertipe baik tidak macet saat runtime, di luar jalan keluar eksplisit. Sangat sedikit bahasa mainstream yang sepenuhnya sound.
 
-- **Rust** aims for soundness in safe code and isolates unsafety behind `unsafe`.
-- **TypeScript** is intentionally unsound in several places for ergonomics and JavaScript compatibility.
-- **Python** type hints are checked by external tools and erased at runtime.
-- **Java** has soundness holes around arrays and null.
-- **Go** is simple and sound in narrow ways, without generics-heavy abstraction in its early design.
+- **Rust** menargetkan soundness di kode aman dan mengisolasi ketidakamanan di balik `unsafe`.
+- **TypeScript** sengaja tidak sound di beberapa tempat demi ergonomi dan kompatibilitas JavaScript.
+- **Python** type hint diperiksa alat eksternal dan dihapus saat runtime.
+- **Java** punya lubang soundness pada array dan null.
+- **Go** sederhana dan sound dalam arti sempit, tanpa abstraksi berat generik di desain awalnya.
 
-Unsoundness is not automatically bad. It is a trade-off between strictness and practicality. The mistake is assuming a checker proves more than it does.
+Ketidaksoundness tidak otomatis buruk. Ia trade-off antara kekakuan dan kepraktisan. Kesalahannya adalah mengasumsikan pemeriksa membuktikan lebih dari yang sebenarnya.
 
-## Inference changes the ergonomics
+## Inferensi mengubah ergonomi
 
-Verbose annotations discourage abstraction; too much inference hides intent. Languages land in different places.
+Anotasi bertele-tele menghambat abstraksi; inferensi berlebihan menyembunyikan niat. Bahasa-bahasa mendarat di tempat berbeda.
 
 ```ts
 const users = await fetchUsers();
-// TypeScript infers User[] from fetchUsers' return type
+// TypeScript menyimpulkan User[] dari tipe balik fetchUsers
 ```
 
 ```rust
 let users = fetch_users()?;
-// Rust infers Vec<User>, and ? propagates errors
+// Rust menyimpulkan Vec<User>, dan ? menyebarkan error
 ```
 
 ```python
 users: list[User] = fetch_users()
-# Python needs runtime validation for untrusted input
+# Python butuh validasi runtime untuk input tak terpercaya
 ```
 
-TypeScript's inference is excellent for local code, but it does not validate network data. Rust's inference pairs with exhaustive pattern matching. Python's annotations document intent but require a runtime validator at the boundary.
+Inferensi TypeScript sangat baik untuk kode lokal, tetapi tidak memvalidasi data jaringan. Inferensi Rust berpasangan dengan pencocokan pola ekshaustif. Anotasi Python mendokumentasikan niat tetapi membutuhkan validator runtime di batasnya.
 
-## Null safety is a feature, not a footnote
+## Null safety adalah fitur, bukan catatan kaki
 
-Tony Hoare called null his billion-dollar mistake. Languages have responded differently:
+Tony Hoare menyebut null kesalahan miliaran dolarnya. Bahasa merespons dengan cara berbeda:
 
-| Language | Approach | Practical effect |
+| Bahasa | Pendekatan | Efek praktis |
 | --- | --- | --- |
-| TypeScript | `strictNullChecks` | `null` and `undefined` become distinct types |
-| Rust | `Option<T>` | Absence is explicit and must be handled |
-| Kotlin | Nullable types `T?` | Safe calls and Elvis operator |
-| Java | `Optional<T>` | Opt-in, not enforced by the compiler |
-| Python | Optional hints | Not enforced at runtime |
+| TypeScript | `strictNullChecks` | `null` dan `undefined` menjadi tipe berbeda |
+| Rust | `Option<T>` | Ketidakhadiran eksplisit dan harus ditangani |
+| Kotlin | Tipe nullable `T?` | Safe call dan operator Elvis |
+| Java | `Optional<T>` | Opsional, tidak ditegakkan kompiler |
+| Python | Petunjuk opsional | Tidak ditegakkan saat runtime |
 
-The important difference is whether the compiler forces you to handle absence. `Optional<T>` in Java is a library type; `Option<T>` in Rust is the only way to represent a missing value in safe code.
+Perbedaan pentingnya adalah apakah kompiler memaksa Anda menangani ketidakhadiran. `Optional<T>` di Java adalah tipe library; `Option<T>` di Rust adalah satu-satunya cara merepresentasikan nilai hilang di kode aman.
 
-## Sum types model real states
+## Sum type memodelkan state nyata
 
-Algebraic data types let you describe alternatives directly. Instead of a struct with a status string and optional error fields, you describe the valid shapes.
+Tipe data aljabar memungkinkan Anda mendeskripsikan alternatif secara langsung. Alih-alih struct dengan string status dan field error opsional, Anda mendeskripsikan bentuk yang valid.
 
 ```rust
 enum Payment {
@@ -82,7 +82,7 @@ enum Payment {
 }
 ```
 
-Pattern matching then forces every branch to be handled. In TypeScript, discriminated unions provide a similar benefit:
+Pencocokan pola kemudian memaksa setiap cabang ditangani. Di TypeScript, union terdiskriminasi memberi manfaat serupa:
 
 ```ts
 type Payment =
@@ -93,44 +93,44 @@ type Payment =
 function describe(payment: Payment): string {
   switch (payment.status) {
     case "pending":
-      return `Pending ${payment.id}`;
+      return `Menunggu ${payment.id}`;
     case "captured":
-      return `Captured ${payment.id} — ${payment.receipt}`;
+      return `Tertangkap ${payment.id} — ${payment.receipt}`;
     case "failed":
-      return `Failed: ${payment.reason}`;
+      return `Gagal: ${payment.reason}`;
   }
 }
 ```
 
-This is often a bigger win than static typing itself: it changes how you design state.
+Ini sering kemenangan lebih besar daripada static typing itu sendiri: ia mengubah cara Anda merancang state.
 
-## What static typing does not catch
+## Yang tidak ditangkap static typing
 
-Types cannot tell you:
+Tipe tidak bisa memberi tahu Anda:
 
-- Whether a business rule is correct.
-- Whether a query returns the right rows.
-- Whether two services agree on a schema at runtime.
-- Whether a user experience is usable.
-- Whether a dependency is malicious.
+- Apakah aturan bisnisnya benar.
+- Apakah kueri mengembalikan baris yang tepat.
+- Apakah dua layanan sepakat soal skema saat runtime.
+- Apakah pengalaman penggunanya bisa dipakai.
+- Apakah sebuah dependensi berbahaya.
 
-Types eliminate a class of errors cheaply, but they do not replace integration tests, validation, or observability. Treat them as one layer.
+Tipe menghilangkan satu kelas error dengan murah, tetapi tidak menggantikan integration test, validasi, atau observabilitas. Perlakukan sebagai satu lapisan.
 
-## Gradual typing is a migration strategy
+## Gradual typing adalah strategi migrasi
 
-TypeScript and Python's type hints support incremental adoption. That is a strength: you can type the boundaries first and let the interior improve over time.
+TypeScript dan type hint Python mendukung adopsi bertahap. Itu kekuatan: Anda bisa mengetik batasnya lebih dulu dan membiarkan interiornya membaik seiring waktu.
 
-Start with:
+Mulai dari:
 
-1. Public function signatures.
-2. Data crossing network or process boundaries.
-3. State machines and domain models.
-4. Third-party API adapters.
+1. Tanda tangan fungsi publik.
+2. Data yang melintasi batas jaringan atau proses.
+3. State machine dan model domain.
+4. Adaptor API pihak ketiga.
 
-Avoid typing everything mechanically. `any` at a boundary is sometimes honest; a false sense of safety is worse.
+Hindari mengetik semuanya secara mekanis. `any` di sebuah batas kadang jujur; rasa aman yang palsu lebih buruk.
 
-## Choosing for a team
+## Memilih untuk sebuah tim
 
-Ask what failure mode hurts most. If runtime crashes from unexpected shapes are common, invest in boundary validation. If refactoring is slow, invest in expressive types and exhaustive matching. If onboarding is the bottleneck, favour simpler type features and clear conventions.
+Tanyakan mode kegagalan mana yang paling menyakitkan. Jika crash runtime akibat bentuk tak terduga sering terjadi, investasikan pada validasi batas. Jika refactoring lambat, investasikan pada tipe ekspresif dan pencocokan ekshaustif. Jika onboarding jadi hambatan, utamakan fitur tipe yang lebih sederhana dan konvensi yang jelas.
 
-The best type system is the one your team can use consistently. A modest checker applied everywhere beats an advanced one applied selectively — and both beat a type system that exists only in conference talks.
+Sistem tipe terbaik adalah yang bisa dipakai tim Anda secara konsisten. Pemeriksa sederhana yang diterapkan di mana-mana mengalahkan yang canggih yang diterapkan secara selektif — dan keduanya mengalahkan sistem tipe yang hanya ada di presentasi konferensi.

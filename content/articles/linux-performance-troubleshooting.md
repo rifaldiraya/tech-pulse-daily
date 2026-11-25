@@ -1,48 +1,48 @@
 ---
-title: "Linux Performance Troubleshooting with the Right Tools"
+title: "Troubleshooting Performa Linux dengan Alat yang Tepat"
 slug: "linux-performance-troubleshooting"
-description: "A calm, systematic approach to diagnosing slow Linux systems using load average, pressure stalls, per-process metrics, and targeted tracing."
+description: "Pendekatan tenang dan sistematis untuk mendiagnosis sistem Linux yang lambat memakai load average, pressure stall, metrik per proses, dan tracing bertarget."
 category: "Linux"
 tags:
   - Linux
-  - Performance
+  - Performa
   - Troubleshooting
-  - Observability
+  - Observabilitas
 author: "TechPulse Admin"
 publishedAt: "2026-10-27"
 updatedAt: "2026-10-28"
 coverImage: "/images/articles/linux-performance-troubleshooting.png"
-coverImageAlt: "Terminal showing system performance metrics"
+coverImageAlt: "Terminal menampilkan metrik performa sistem"
 readingTime: 8
 draft: false
 ---
 
-# Linux Performance Troubleshooting with the Right Tools
+# Troubleshooting Performa Linux dengan Alat yang Tepat
 
-Performance incidents reward restraint. The instinct is to open a profiler and stare at a flame graph, but most slow systems are limited by something far less exotic: a full disk, a memory leak, a noisy neighbour, or a service waiting on a dependency.
+Insiden performa memberi hadiah pada sikap menahan diri. Nalurinya adalah membuka profiler dan menatap flame graph, tetapi sebagian besar sistem yang lambat dibatasi oleh sesuatu yang jauh lebih biasa: disk penuh, kebocoran memori, tetangga berisik, atau layanan yang menunggu dependensi.
 
-A systematic method beats tool fluency. The USE method — utilisation, saturation, errors — gives you one.
+Metode sistematis mengalahkan kefasihan alat. Metode USE — utilisasi, saturasi, error — memberi Anda satu.
 
-## Start with the shape of the problem
+## Mulai dari bentuk masalahnya
 
-Ask three questions before running anything:
+Ajukan tiga pertanyaan sebelum menjalankan apa pun:
 
-1. Is the whole system slow, or one workload?
-2. Did it start at a specific time, or degrade gradually?
-3. Is it CPU, memory, disk, or network bound?
+1. Apakah seluruh sistem lambat, atau satu beban kerja?
+2. Apakah mulai pada waktu tertentu, atau memburuk bertahap?
+3. Apakah terbatas pada CPU, memori, disk, atau jaringan?
 
-`uptime` and `vmstat` provide a quick orientation.
+`uptime` dan `vmstat` memberi orientasi cepat.
 
 ```bash
 uptime
 vmstat 1 5
 ```
 
-Load average counts runnable and uninterruptible tasks. A load of 8 on a four-core machine may be fine if it is short-lived, and alarming if it persists. Uninterruptible tasks often indicate disk or network waits, not CPU demand.
+Load average menghitung tugas yang bisa dijalankan dan yang tak terinterupsi. Beban 8 pada mesin empat inti bisa wajar jika berumur pendek, dan mengkhawatirkan jika bertahan. Tugas tak terinterupsi sering menandakan penantian disk atau jaringan, bukan permintaan CPU.
 
-## Check pressure, not just utilisation
+## Periksa pressure, bukan hanya utilisasi
 
-Utilisation tells you how busy a resource is. Pressure tells you whether tasks are actually stalling. Linux exposes pressure stall information (PSI):
+Utilisasi memberi tahu seberapa sibuk sebuah sumber daya. Pressure memberi tahu apakah tugas benar-benar tersendat. Linux mengekspos pressure stall information (PSI):
 
 ```bash
 cat /proc/pressure/cpu
@@ -50,30 +50,30 @@ cat /proc/pressure/memory
 cat /proc/pressure/io
 ```
 
-The `some avg10` line shows the percentage of time at least one task was stalled. A CPU at 90% with low pressure can be healthy. A disk at 40% utilisation with high I/O pressure is not.
+Baris `some avg10` menunjukkan persentase waktu setidaknya satu tugas tersendat. CPU di 90% dengan pressure rendah bisa sehat. Disk di 40% utilisasi dengan pressure I/O tinggi tidak.
 
-> High utilisation is a fact. High pressure is a symptom.
+> Utilisasi tinggi adalah fakta. Pressure tinggi adalah gejala.
 
-## Memory: separate caching from leaking
+## Memori: pisahkan caching dari kebocoran
 
-Linux uses free memory for page cache, which is why `free -h` showing little "free" memory is normal. Look at `available` instead.
+Linux memakai memori bebas untuk page cache, itulah sebab `free -h` yang menunjukkan sedikit memori "free" itu normal. Lihat `available` sebagai gantinya.
 
 ```bash
 free -h
 cat /proc/meminfo | grep -E "MemAvailable|Dirty|Writeback"
 ```
 
-If available memory is shrinking and swap activity is rising, find the consumer:
+Jika memori tersedia menyusut dan aktivitas swap naik, cari konsumennya:
 
 ```bash
 ps -eo pid,comm,rss,pmem --sort=-rss | head -15
 ```
 
-RSS can overstate shared memory, so confirm with `smem` if it is installed. For a suspected leak, sample over time rather than trusting one snapshot.
+RSS bisa melebih-lebihkan memori bersama, jadi konfirmasi dengan `smem` jika tersedia. Untuk kebocoran yang dicurigai, ambil sampel dari waktu ke waktu alih-alih memercayai satu cuplikan.
 
-## Disk and filesystem
+## Disk dan sistem berkas
 
-I/O problems often look like application problems. Check latency and queue depth:
+Masalah I/O sering tampak seperti masalah aplikasi. Periksa latensi dan kedalaman antrean:
 
 ```bash
 iostat -xz 1 5
@@ -81,17 +81,17 @@ df -h
 df -i
 ```
 
-Key columns are `r_await`, `w_await`, and `aqu-sz`. Rising await with a full queue points to a saturated device. Also check inode exhaustion: a filesystem can have free space and no free inodes.
+Kolom kuncinya adalah `r_await`, `w_await`, dan `aqu-sz`. Await yang naik dengan antrean penuh menunjuk ke perangkat tersaturasi. Periksa juga kehabisan inode: sistem berkas bisa punya ruang bebas tanpa inode bebas.
 
-If a process is writing far more than expected, inspect open files:
+Jika sebuah proses menulis jauh lebih banyak dari perkiraan, periksa berkas yang terbuka:
 
 ```bash
 lsof -p <pid> | sort -k7 -n | tail
 ```
 
-## Network
+## Jaringan
 
-Start with socket states and interface errors:
+Mulai dari status soket dan error antarmuka:
 
 ```bash
 ss -s
@@ -99,43 +99,43 @@ ip -s link
 ss -tanp | awk 'NR>1 {print $1}' | sort | uniq -c
 ```
 
-A large `TIME_WAIT` count is usually normal for a busy web server. A growing `CLOSE_WAIT` count often means the application is not closing sockets. Packet loss and retransmits are visible in `nstat` or `ss -ti`.
+Jumlah `TIME_WAIT` besar biasanya normal untuk server web sibuk. Jumlah `CLOSE_WAIT` yang tumbuh sering berarti aplikasi tidak menutup soketnya. Paket hilang dan retransmisi terlihat di `nstat` atau `ss -ti`.
 
-For DNS issues, measure resolution time separately. A slow resolver can make every upstream call look slow.
+Untuk masalah DNS, ukur waktu resolusi secara terpisah. Resolver yang lambat bisa membuat setiap panggilan hulu tampak lambat.
 
-## CPU: find the actual consumer
+## CPU: temukan konsumen sebenarnya
 
 ```bash
 top -H -b -n 1 | head -30
 pidstat -u -p ALL 1 5
 ```
 
-Thread-level view matters for runtimes with worker pools. If one thread is pegged and others are idle, you may have a blocked event loop or a lock contention issue rather than insufficient capacity.
+Tampilan per thread penting untuk runtime dengan worker pool. Jika satu thread penuh dan yang lain menganggur, Anda mungkin punya event loop terblokir atau kontensi lock alih-alih kapasitas kurang.
 
-For short-lived spikes, use `perf top` or a sampling profiler. For production, prefer continuous profilers with low overhead over ad-hoc debugging.
+Untuk lonjakan berumur pendek, gunakan `perf top` atau profiler sampling. Untuk produksi, pilih profiler berkelanjutan dengan overhead rendah alih-alih debugging ad hoc.
 
-## Trace the boundary you suspect
+## Lacak batas yang Anda curigai
 
-When system metrics look healthy but requests are slow, trace the application. OpenTelemetry spans reveal whether time is spent in the database, an external API, or your own code.
+Ketika metrik sistem tampak sehat tetapi permintaan lambat, lacak aplikasinya. Span OpenTelemetry menyingkap apakah waktunya habis di basis data, API eksternal, atau kode Anda sendiri.
 
 ```bash
 strace -f -c -p <pid>
 ```
 
-`strace` is powerful and invasive; use it briefly and never as a permanent production habit. Attach with a timeout and capture the summary, then detach.
+`strace` kuat dan invasif; gunakan sebentar dan jangan pernah sebagai kebiasaan produksi permanen. Pasang dengan timeout dan tangkap ringkasannya, lalu lepaskan.
 
-## A troubleshooting checklist
+## Daftar periksa troubleshooting
 
-| Layer | First check | Escalate to |
+| Lapisan | Pemeriksaan pertama | Eskalasi ke |
 | --- | --- | --- |
 | CPU | `vmstat`, PSI | `perf`, profiler |
-| Memory | `free`, `ps` RSS | heap dump, `smem` |
-| Disk | `iostat`, `df -i` | `lsof`, filesystem trace |
-| Network | `ss`, `nstat` | packet capture, DNS timing |
-| Application | logs, traces | profiler, debugger |
+| Memori | `free`, RSS `ps` | heap dump, `smem` |
+| Disk | `iostat`, `df -i` | `lsof`, pelacakan sistem berkas |
+| Jaringan | `ss`, `nstat` | tangkapan paket, waktu DNS |
+| Aplikasi | log, trace | profiler, debugger |
 
-## Fix the cause, then the monitoring gap
+## Perbaiki penyebabnya, lalu celah pemantauannya
 
-After the incident, ask why the signal was not obvious sooner. Add the missing metric, alert on pressure rather than raw utilisation, and document the diagnostic path. The best troubleshooting tool is a system you can observe before it fails.
+Setelah insiden, tanyakan mengapa sinyalnya tidak jelas lebih awal. Tambahkan metrik yang hilang, beri peringatan pada pressure alih-alih utilisasi mentah, dan dokumentasikan jalur diagnostiknya. Alat troubleshooting terbaik adalah sistem yang bisa Anda amati sebelum ia gagal.
 
-Linux gives you extraordinary visibility. The discipline is choosing the smallest set of tools that answers the question in front of you.
+Linux memberi Anda visibilitas luar biasa. Disiplinnya adalah memilih rangkaian alat terkecil yang menjawab pertanyaan di depan Anda.

@@ -4,30 +4,30 @@ import { ArrowRight, Info, Mail, PenLine, ShieldCheck } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Kontak",
   description:
-    "How to reach the TechPulse editorial desk. This demonstration site has no connected inbox or contact form.",
+    "Cara menghubungi meja redaksi TechPulse. Situs demonstrasi ini tidak memiliki kotak masuk atau formulir kontak yang terhubung.",
   alternates: { canonical: "/contact" },
 };
 
 const CHANNELS = [
   {
     icon: PenLine,
-    title: "Editorial",
+    title: "Redaksi",
     address: "editorial@techpulse.example",
-    body: "Story ideas, corrections, and questions about our coverage and methodology.",
+    body: "Ide liputan, koreksi, dan pertanyaan tentang cakupan serta metodologi kami.",
   },
   {
     icon: ShieldCheck,
-    title: "Security disclosures",
+    title: "Pelaporan keamanan",
     address: "security@techpulse.example",
-    body: "Responsible disclosure for issues in this site or its dependencies. Please do not open a public issue for an unpatched vulnerability.",
+    body: "Pengungkapan bertanggung jawab untuk masalah pada situs ini atau dependensinya. Mohon jangan membuka issue publik untuk kerentanan yang belum ditambal.",
   },
   {
     icon: Mail,
-    title: "Partnerships",
+    title: "Kemitraan",
     address: "partners@techpulse.example",
-    body: "Licensing, syndication, and editorial collaboration enquiries.",
+    body: "Pertanyaan seputar lisensi, sindikasi, dan kolaborasi editorial.",
   },
 ];
 
@@ -35,12 +35,12 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Contact"
-        title="Talk to the desk."
-        description="Questions, corrections, and story ideas are welcome. This demonstration build does not include a connected inbox, so the addresses below are illustrative."
+        eyebrow="Kontak"
+        title="Bicara dengan redaksi."
+        description="Pertanyaan, koreksi, dan ide liputan sangat diterima. Versi demonstrasi ini tidak memiliki kotak masuk yang terhubung, sehingga alamat di bawah hanya ilustrasi."
         breadcrumbs={[
-          { name: "Home", href: "/" },
-          { name: "Contact", href: "/contact" },
+          { name: "Beranda", href: "/" },
+          { name: "Kontak", href: "/contact" },
         ]}
       />
 
@@ -49,14 +49,14 @@ export default function ContactPage() {
           <aside className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-6">
             <h2 className="inline-flex items-center gap-2 text-base font-bold text-ink">
               <Info className="size-4 text-amber-600" aria-hidden="true" />
-              No contact form is connected
+              Tidak ada formulir kontak yang terhubung
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              TechPulse is a static demonstration site with no backend, no
-              database, and no email service. Messages sent to the addresses
-              below will not be received or stored. The addresses use the
-              reserved <code className="font-mono text-xs">.example</code>{" "}
-              domain to make that explicit.
+              TechPulse adalah situs demonstrasi statis tanpa backend, tanpa basis
+              data, dan tanpa layanan email. Pesan yang dikirim ke alamat di bawah
+              tidak akan diterima atau disimpan. Alamat tersebut memakai domain
+              khusus <code className="font-mono text-xs">.example</code>{" "}
+              agar hal ini jelas.
             </p>
           </aside>
 
@@ -65,7 +65,7 @@ export default function ContactPage() {
               id="channels-heading"
               className="text-sm font-bold uppercase tracking-[0.14em] text-ink"
             >
-              Editorial contacts
+              Kontak redaksi
             </h2>
             <div className="mt-4 divide-y divide-hairline rounded-xl border border-hairline">
               {CHANNELS.map((channel) => (
@@ -88,7 +88,7 @@ export default function ContactPage() {
                     </p>
                   </div>
                   <span className="shrink-0 rounded-full border border-hairline px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-muted">
-                    Not monitored
+                    Tidak dipantau
                   </span>
                 </div>
               ))}
@@ -96,34 +96,34 @@ export default function ContactPage() {
           </section>
 
           <div className="article-prose mt-12">
-            <h2>For a production deployment</h2>
+            <h2>Untuk penerapan produksi</h2>
             <p>
-              A real publication would connect these contact points to a
-              monitored inbox or a form handler with spam protection, an
-              acknowledgement email, and a documented response window. Because
-              this project deliberately avoids backends and paid services, none
-              of that is simulated here. A fake success message would be worse
-              than an honest placeholder.
+              Publikasi sungguhan akan menghubungkan titik kontak ini ke kotak masuk
+              yang dipantau atau penangan formulir dengan perlindungan spam, email
+              konfirmasi, dan jendela respons yang terdokumentasi. Karena proyek ini
+              sengaja menghindari backend dan layanan berbayar, semua itu tidak
+              disimulasikan di sini. Pesan sukses palsu akan lebih buruk daripada
+              penanda yang jujur.
             </p>
             <p>
-              If you are adapting this repository, replace the addresses in
-              <code>app/contact/page.tsx</code> and
-              <code>lib/site.ts</code>, then add your preferred email routing or
-              form provider. Keep the privacy policy in sync with whatever data
-              that provider processes.
+              Jika Anda mengadaptasi repositori ini, ganti alamat di
+              <code>app/contact/page.tsx</code> dan
+              <code>lib/site.ts</code>, lalu tambahkan routing email atau penyedia
+              formulir pilihan Anda. Jaga kebijakan privasi tetap selaras dengan data
+              yang diproses penyedia tersebut.
             </p>
-            <h2>Corrections policy</h2>
+            <h2>Kebijakan koreksi</h2>
             <p>
-              For factual errors, include the article URL, the specific
-              sentence, and a source that supports the correction. Substantive
-              corrections are noted with an updated timestamp and a short note
-              in the article. Typographical fixes are made silently.
+              Untuk kesalahan faktual, sertakan URL artikel, kalimat yang
+              bersangkutan, dan sumber yang mendukung koreksi tersebut. Koreksi
+              substantif ditandai dengan timestamp pembaruan dan catatan singkat di
+              artikel. Perbaikan salah ketik dilakukan tanpa pemberitahuan.
             </p>
-            <h2>Security reports</h2>
+            <h2>Laporan keamanan</h2>
             <p>
-              Include a description of the issue, reproduction steps, and any
-              relevant logs. Please avoid including personal data or live
-              credentials. This demo has no bug bounty programme.
+              Sertakan deskripsi masalah, langkah reproduksi, dan log yang relevan.
+              Mohon hindari menyertakan data pribadi atau kredensial aktif. Demo ini
+              tidak memiliki program bug bounty.
             </p>
           </div>
 
@@ -132,13 +132,13 @@ export default function ContactPage() {
               href="/about"
               className="inline-flex items-center gap-2 rounded-full border border-hairline px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
             >
-              About TechPulse
+              Tentang TechPulse
             </Link>
             <Link
               href="/privacy-policy"
               className="inline-flex items-center gap-2 rounded-full border border-hairline px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
             >
-              Privacy policy
+              Kebijakan privasi
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>

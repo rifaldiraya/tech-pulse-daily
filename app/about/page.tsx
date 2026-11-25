@@ -7,27 +7,27 @@ import { HOME_SECTIONS } from "@/lib/categories";
 import { NEWSLETTER } from "@/lib/newsletter";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "Tentang",
   description:
-    "TechPulse is a demonstration technology magazine built with Next.js and Markdown. Learn about its editorial approach, coverage, and how the site works.",
+    "TechPulse adalah majalah teknologi demonstrasi yang dibangun dengan Next.js dan Markdown. Pelajari pendekatan editorial, cakupan, dan cara kerja situs ini.",
   alternates: { canonical: "/about" },
 };
 
 const STANDARDS = [
   {
     icon: PenLine,
-    title: "Explanation over amplification",
-    body: "We prefer clear, practical explanations to hype. Articles are written to help a working technologist understand a topic, not to chase a headline.",
+    title: "Penjelasan, bukan amplifikasi",
+    body: "Kami memilih penjelasan yang jelas dan praktis dibanding sensasi. Artikel ditulis untuk membantu praktisi teknologi memahami sebuah topik, bukan mengejar judul sensasional.",
   },
   {
     icon: ShieldCheck,
-    title: "Honest labelling",
-    body: "Educational analysis is kept separate from time-sensitive news. This demo also labels its limitations rather than simulating features that do not exist.",
+    title: "Pelabelan yang jujur",
+    body: "Analisis edukatif dipisahkan dari berita yang bergantung pada waktu. Demo ini juga menyatakan batasannya, bukan menyimulasikan fitur yang tidak ada.",
   },
   {
     icon: Layers,
-    title: "Built in the open",
-    body: "The publication is a static Next.js application. Every article lives as a Markdown file in the repository, so the content model is transparent and portable.",
+    title: "Dibangun secara terbuka",
+    body: "Publikasi ini adalah aplikasi Next.js statis. Setiap artikel tersimpan sebagai berkas Markdown di repositori, sehingga model kontennya transparan dan mudah dipindahkan.",
   },
 ];
 
@@ -35,12 +35,12 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="About"
-        title="Technology, decoded."
-        description="TechPulse is an independent technology magazine concept: clear reporting, practical engineering guides, and analysis for people who build and run software."
+        eyebrow="Tentang"
+        title="Teknologi, diterjemahkan."
+        description="TechPulse adalah konsep majalah teknologi independen: liputan yang jernih, panduan teknis yang praktis, dan analisis untuk orang yang membangun serta menjalankan perangkat lunak."
         breadcrumbs={[
-          { name: "Home", href: "/" },
-          { name: "About", href: "/about" },
+          { name: "Beranda", href: "/" },
+          { name: "Tentang", href: "/about" },
         ]}
       />
 
@@ -48,17 +48,19 @@ export default function AboutPage() {
         <div className="mx-auto max-w-4xl">
           <div className="article-prose">
             <p className="text-xl leading-relaxed text-ink">
-              Technology coverage is often either breathless or impenetrable.
-              TechPulse exists to be neither. We explain what changed, why it
-              matters, and what a thoughtful practitioner should do about it.
+              Liputan teknologi sering kali terlalu heboh atau terlalu rumit.
+              TechPulse hadir untuk menjadi keduanya. Kami menjelaskan apa yang
+              berubah, mengapa itu penting, dan apa yang sebaiknya dilakukan
+              seorang praktisi yang cermat.
             </p>
-            <h2>What we cover</h2>
+            <h2>Apa yang kami liput</h2>
             <p>
-              Our desks span the systems that modern software depends on — from
-              model evaluation and retrieval systems to rendering architecture,
-              identity, cloud cost, Linux performance, and mobile budgets. Each
-              section has a dedicated archive and a consistent editorial point
-              of view: practical, specific, and free of vendor deference.
+              Rubrik kami mencakup sistem yang menjadi fondasi perangkat lunak
+              modern — dari evaluasi model dan sistem retrieval hingga arsitektur
+              rendering, identitas, biaya cloud, performa Linux, dan anggaran
+              performa mobile. Setiap rubrik memiliki arsip sendiri dan sudut
+              pandang editorial yang konsisten: praktis, spesifik, dan tidak
+              menunduk pada vendor.
             </p>
           </div>
 
@@ -70,7 +72,7 @@ export default function AboutPage() {
                 className="group flex flex-col rounded-xl border border-hairline bg-canvas p-5 transition-colors hover:border-brand"
               >
                 <span className="text-xs font-bold uppercase tracking-[0.12em] text-brand">
-                  Desk
+                  Rubrik
                 </span>
                 <span className="mt-2 text-base font-bold text-ink transition-colors group-hover:text-brand">
                   {section.title}
@@ -79,7 +81,7 @@ export default function AboutPage() {
                   {section.description}
                 </span>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-ink">
-                  Visit section
+                  Kunjungi rubrik
                   <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </Link>
@@ -87,12 +89,12 @@ export default function AboutPage() {
           </div>
 
           <section aria-labelledby="standards-heading" className="mt-14">
-            <p className="eyebrow">Editorial standards</p>
+            <p className="eyebrow">Standar editorial</p>
             <h2
               id="standards-heading"
               className="mt-1.5 text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-3xl"
             >
-              How we work
+              Cara kami bekerja
             </h2>
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               {STANDARDS.map((standard) => (
@@ -118,41 +120,41 @@ export default function AboutPage() {
           <aside className="mt-12 rounded-2xl border border-brand/25 bg-brand/5 p-6 sm:p-7">
             <h2 className="inline-flex items-center gap-2 text-base font-bold text-ink">
               <Info className="size-4 text-brand" aria-hidden="true" />
-              A demonstration publication
+              Publikasi demonstrasi
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              This site is a portfolio and engineering demonstration, not a live
-              news organisation. The bylines are sample personas, the articles
-              are educational content written for this project, and no story
-              should be read as a real announcement or a report of current
-              events.{" "}
+              Situs ini adalah portofolio dan demonstrasi rekayasa, bukan organisasi
+              berita yang beroperasi. Nama penulis adalah persona contoh, artikel
+              merupakan konten edukatif yang ditulis untuk proyek ini, dan tidak ada
+              kisah yang boleh dibaca sebagai pengumuman resmi atau laporan peristiwa
+              terkini.{" "}
               {NEWSLETTER.enabled
-                ? "The newsletter form posts to an external mailing service (Buttondown) and requires a confirmation email before a subscription is active."
-                : "Newsletter delivery is not connected."}
+                ? "Formulir buletin mengirim data ke layanan surat eksternal (Buttondown) dan memerlukan email konfirmasi sebelum langganan aktif."
+                : "Pengiriman buletin belum terhubung."}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              The code is designed to be deployed as a fully static Next.js
-              site on Vercel, with Markdown files as the single source of
-              truth for all article content.
+              Kode ini dirancang untuk diterapkan sebagai situs Next.js statis
+              sepenuhnya di Vercel, dengan berkas Markdown sebagai satu-satunya
+              sumber kebenaran untuk seluruh konten artikel.
             </p>
           </aside>
 
           <div className="article-prose mt-12">
-            <h2>How the site is built</h2>
+            <h2>Bagaimana situs ini dibangun</h2>
             <p>
-              The application uses the Next.js App Router with React Server
-              Components, TypeScript, and Tailwind CSS. Articles are Markdown
-              files with validated frontmatter, read at build time with
-              <code>gray-matter</code> and rendered through a remark/rehype
-              pipeline. There is no database, no CMS, no authentication, and no
-              external content API. The result is a small, fast, cacheable site
-              that can be hosted anywhere serving static files.
+              Aplikasi ini menggunakan Next.js App Router dengan React Server
+              Component, TypeScript, dan Tailwind CSS. Artikel adalah berkas
+              Markdown dengan frontmatter yang divalidasi, dibaca saat build dengan
+              <code>gray-matter</code> dan dirender melalui pipeline remark/rehype.
+              Tidak ada basis data, CMS, autentikasi, maupun API konten eksternal.
+              Hasilnya adalah situs kecil, cepat, dan mudah di-cache yang dapat
+              dihosting di mana saja yang menyajikan berkas statis.
             </p>
             <p>
-              Search, reading progress, the table of contents, and theme
-              preference are the only meaningful pieces of client-side
-              JavaScript. Everything else — including the full article archive,
-              category pages, and structured data — is rendered ahead of time.
+              Pencarian, progres baca, daftar isi, dan preferensi tema adalah
+              satu-satunya bagian JavaScript sisi klien yang berarti. Selebihnya —
+              termasuk seluruh arsip artikel, halaman rubrik, dan data terstruktur —
+              dirender lebih dulu saat build.
             </p>
           </div>
 
@@ -161,14 +163,14 @@ export default function AboutPage() {
               href="/search"
               className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-strong"
             >
-              Browse the archive
+              Jelajahi arsip
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-full border border-hairline px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
             >
-              Contact the desk
+              Hubungi redaksi
             </Link>
           </div>
         </div>

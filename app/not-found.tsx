@@ -4,8 +4,8 @@ import { ArrowRight, Compass, Home, Search } from "lucide-react";
 import { getAllCategories } from "@/lib/articles";
 
 export const metadata: Metadata = {
-  title: "Page not found",
-  description: "The page you requested could not be found on TechPulse.",
+  title: "Halaman tidak ditemukan",
+  description: "Halaman yang Anda minta tidak ditemukan di TechPulse.",
   robots: { index: false, follow: false },
 };
 
@@ -19,11 +19,11 @@ export default function NotFound() {
           Error 404
         </p>
         <h1 className="mt-3 text-4xl font-extrabold tracking-[-0.04em] text-ink sm:text-6xl">
-          Off the record.
+          Tidak ada catatannya.
         </h1>
         <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-          This page does not exist, may have been moved, or the article is still
-          a draft. Try the archive instead.
+          Halaman ini tidak ada, mungkin sudah dipindahkan, atau artikelnya masih
+          berupa draf. Coba jelajahi arsip kami.
         </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -32,14 +32,14 @@ export default function NotFound() {
             className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-strong"
           >
             <Home className="size-4" aria-hidden="true" />
-            Back to homepage
+            Kembali ke beranda
           </Link>
           <Link
             href="/search"
             className="inline-flex items-center gap-2 rounded-full border border-hairline px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
           >
             <Search className="size-4" aria-hidden="true" />
-            Search the archive
+            Cari di arsip
           </Link>
         </div>
 
@@ -47,7 +47,7 @@ export default function NotFound() {
           <div className="mt-12 border-t border-hairline pt-8">
             <h2 className="inline-flex items-center gap-2 text-sm font-bold text-ink">
               <Compass className="size-4 text-brand" aria-hidden="true" />
-              Browse a section
+              Jelajahi rubrik
             </h2>
             <ul className="mt-4 flex flex-wrap justify-center gap-2">
               {categories.map((category) => (

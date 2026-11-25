@@ -38,7 +38,7 @@ export function HomeArchive({ page }: { page: number }) {
       <JsonLd data={buildWebsiteJsonLd()} />
 
       <h1 className="sr-only">
-        TechPulse — independent IT and technology news, explained
+        TechPulse — berita IT dan teknologi independen, dijelaskan
       </h1>
 
       <section
@@ -54,7 +54,7 @@ export function HomeArchive({ page }: { page: number }) {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60" />
               <span className="relative inline-flex size-2 rounded-full bg-brand" />
             </span>
-            Latest headlines
+            Berita utama
           </h2>
           <div className="ticker-viewport relative min-w-0 flex-1 overflow-hidden">
             <div className="ticker-track items-center">
@@ -85,7 +85,7 @@ export function HomeArchive({ page }: { page: number }) {
             href="/#latest"
             className="hidden shrink-0 text-xs font-semibold text-brand transition-colors hover:text-brand-strong sm:inline-flex"
           >
-            All stories
+            Semua berita
           </Link>
         </div>
       </section>
@@ -95,18 +95,18 @@ export function HomeArchive({ page }: { page: number }) {
           <p className="text-xs text-muted">
             {editionDate ? (
               <>
-                Latest edition{" "}
+                Edisi terbaru{" "}
                 <time dateTime={editionDate} className="font-semibold text-ink">
                   {formatDate(editionDate, "long")}
                 </time>
               </>
             ) : (
-              "Independent technology journalism"
+              "Jurnalisme teknologi independen"
             )}
           </p>
           <p className="text-xs text-muted">
-            {pluralise(getArticleCount(), "story", "stories")} ·{" "}
-            <span className="text-ink">Reader-supported, no paywall</span>
+            {pluralise(getArticleCount(), "berita")} ·{" "}
+            <span className="text-ink">Didukung pembaca, tanpa paywall</span>
           </p>
         </div>
 
@@ -114,16 +114,16 @@ export function HomeArchive({ page }: { page: number }) {
           <section aria-labelledby="featured-heading" className="pt-8 sm:pt-10">
             <div className="mb-5 flex items-end justify-between gap-4">
               <div>
-                <p className="eyebrow">The front page</p>
+                <p className="eyebrow">Halaman utama</p>
                 <h2
                   id="featured-heading"
                   className="mt-1 text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-3xl"
                 >
-                  Featured reporting
+                  Laporan pilihan
                 </h2>
               </div>
               <p className="hidden max-w-sm text-right text-xs leading-relaxed text-muted lg:block">
-                Analysis and practical guides, selected by the editorial desk.
+                Analisis dan panduan praktis, dipilih oleh meja redaksi.
               </p>
             </div>
 
@@ -151,7 +151,7 @@ export function HomeArchive({ page }: { page: number }) {
                     href="/search"
                     className="group flex items-center justify-between rounded-xl border border-hairline bg-subtle px-4 py-3 text-xs font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
                   >
-                    Browse the full archive
+                    Jelajahi seluruh arsip
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </div>
@@ -169,21 +169,21 @@ export function HomeArchive({ page }: { page: number }) {
         >
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow">Recently published</p>
+              <p className="eyebrow">Baru diterbitkan</p>
               <h2
                 id="latest-heading"
                 className="mt-1.5 text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-3xl"
               >
-                Latest news
+                Berita terbaru
                 {paginated.currentPage > 1 ? (
                   <span className="ml-2 text-base font-semibold text-muted">
-                    Page {paginated.currentPage}
+                    Halaman {paginated.currentPage}
                   </span>
                 ) : null}
               </h2>
             </div>
             <p className="text-xs text-muted">
-              Page {paginated.currentPage} of {paginated.totalPages}
+              Halaman {paginated.currentPage} dari {paginated.totalPages}
             </p>
           </div>
 
@@ -202,7 +202,7 @@ export function HomeArchive({ page }: { page: number }) {
             firstPagePath="/"
             mode="path"
             hash="latest"
-            label="Latest articles pagination"
+            label="Navigasi artikel terbaru"
           />
         </section>
 
@@ -215,17 +215,17 @@ export function HomeArchive({ page }: { page: number }) {
               <div>
                 <p className="eyebrow inline-flex items-center gap-1.5">
                   <Flame className="size-3.5" aria-hidden="true" />
-                  Editor-curated
+                  Kurasi editor
                 </p>
                 <h2
                   id="popular-heading"
                   className="mt-1.5 text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-3xl"
                 >
-                  Popular this week
+                  Populer minggu ini
                 </h2>
               </div>
               <p className="max-w-md text-right text-xs leading-relaxed text-muted">
-                Ranked by editorial signal — not inflated page views.
+                Diurutkan berdasarkan sinyal editorial — bukan angka tampilan yang digelembungkan.
               </p>
             </div>
 
@@ -253,7 +253,7 @@ export function HomeArchive({ page }: { page: number }) {
                         <time dateTime={article.publishedAt}>
                           {formatDate(article.publishedAt, "short")}
                         </time>{" "}
-                        · {article.readingTime} min read
+                        · {article.readingTime} menit baca
                       </span>
                     </span>
                     <ArrowRight

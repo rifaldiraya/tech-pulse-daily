@@ -32,7 +32,7 @@ export function ArticleMeta({
       {showReadingTime ? (
         <span className="inline-flex items-center gap-1.5">
           <Clock className="size-3.5" aria-hidden="true" />
-          {article.readingTime} min read
+          {article.readingTime} menit baca
         </span>
       ) : null}
     </div>

@@ -40,7 +40,7 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: "Article not found",
+      title: "Artikel tidak ditemukan",
       robots: { index: false, follow: false },
     };
   }
@@ -110,7 +110,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const shareUrl = absoluteUrl(`/articles/${article.slug}`);
   const isUpdated = article.updatedAt !== article.publishedAt;
   const breadcrumbs = [
-    { name: "Home", href: "/" },
+    { name: "Beranda", href: "/" },
     { name: article.category, href: `/category/${article.categorySlug}` },
     { name: article.title, href: `/articles/${article.slug}` },
   ];
@@ -122,7 +122,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         data={[
           buildArticleJsonLd(article),
           buildBreadcrumbJsonLd([
-            { name: "Home", path: "/" },
+            { name: "Beranda", path: "/" },
             {
               name: article.category,
               path: `/category/${article.categorySlug}`,
@@ -145,7 +145,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 {article.category}
               </Link>
               <span className="text-xs text-muted">
-                {article.readingTime} min read
+                {article.readingTime} menit baca
               </span>
             </div>
 
@@ -168,13 +168,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   <p className="text-sm font-semibold text-ink">
                     {article.author}
                   </p>
-                  <p className="text-xs text-muted">Editorial desk</p>
+                  <p className="text-xs text-muted">Meja redaksi</p>
                 </div>
               </div>
 
               <dl className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted">
                 <div>
-                  <dt className="sr-only">Published</dt>
+                  <dt className="sr-only">Diterbitkan</dt>
                   <dd>
                     <time dateTime={article.publishedAt}>
                       {formatDate(article.publishedAt, "long")}
@@ -183,9 +183,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 </div>
                 {isUpdated ? (
                   <div>
-                    <dt className="sr-only">Updated</dt>
+                    <dt className="sr-only">Diperbarui</dt>
                     <dd>
-                      Updated{" "}
+                      Diperbarui{" "}
                       <time dateTime={article.updatedAt}>
                         {formatDate(article.updatedAt, "long")}
                       </time>
@@ -194,8 +194,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 ) : null}
                 <div className="inline-flex items-center gap-1.5">
                   <Clock className="size-3.5" aria-hidden="true" />
-                  <dt className="sr-only">Reading time</dt>
-                  <dd>{article.readingTime} min read</dd>
+                  <dt className="sr-only">Waktu baca</dt>
+                  <dd>{article.readingTime} menit baca</dd>
                 </div>
               </dl>
             </div>
@@ -231,7 +231,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   href={`/category/${article.categorySlug}`}
                   className="text-xs font-semibold text-muted transition-colors hover:text-brand"
                 >
-                  More in {article.category}
+                  Lainnya di {article.category}
                 </Link>
               </div>
 
@@ -244,7 +244,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               {article.tags.length > 0 ? (
                 <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-hairline pt-6">
                   <span className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-muted">
-                    Filed under
+                    Tagar
                   </span>
                   {article.tags.map((tag) => (
                     <Link
@@ -261,18 +261,18 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-hairline bg-subtle p-5">
                 <div>
                   <p className="text-sm font-semibold text-ink">
-                    Written by {article.author}
+                    Ditulis oleh {article.author}
                   </p>
                   <p className="mt-1 max-w-md text-xs leading-relaxed text-muted">
-                    Reporting and analysis for TechPulse. This article is sample
-                    editorial content included with the demonstration site.
+                    Liputan dan analisis untuk TechPulse. Artikel ini adalah contoh
+                    konten editorial yang disertakan pada situs demonstrasi.
                   </p>
                 </div>
                 <ShareButtons url={shareUrl} title={article.title} compact />
               </div>
 
               <nav
-                aria-label="Article navigation"
+                aria-label="Navigasi artikel"
                 className="mt-10 grid gap-3 sm:grid-cols-2"
               >
                 {adjacent.previous ? (
@@ -283,7 +283,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   >
                     <span className="inline-flex items-center gap-1.5 text-[0.625rem] font-bold uppercase tracking-[0.14em] text-muted">
                       <ArrowLeft className="size-3" aria-hidden="true" />
-                      Previous story
+                      Artikel sebelumnya
                     </span>
                     <span className="mt-2 block text-sm font-semibold leading-snug text-ink transition-colors group-hover:text-brand">
                       {adjacent.previous.title}
@@ -299,7 +299,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     className="group rounded-xl border border-hairline p-4 text-right transition-colors hover:border-brand sm:col-start-2"
                   >
                     <span className="inline-flex items-center gap-1.5 text-[0.625rem] font-bold uppercase tracking-[0.14em] text-muted">
-                      Next story
+                      Artikel berikutnya
                       <ArrowRight className="size-3" aria-hidden="true" />
                     </span>
                     <span className="mt-2 block text-sm font-semibold leading-snug text-ink transition-colors group-hover:text-brand">
@@ -323,12 +323,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             className="container-page mt-14 border-t border-hairline py-12"
           >
             <div className="mx-auto max-w-5xl">
-              <p className="eyebrow">Keep reading</p>
+              <p className="eyebrow">Lanjut membaca</p>
               <h2
                 id="related-heading"
                 className="mt-1.5 text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-3xl"
               >
-                Related articles
+                Artikel terkait
               </h2>
               <ArticleGrid articles={related.map(toSummary)} className="mt-7" />
               <LeadsLeapAd ads={4} className="mt-10" />

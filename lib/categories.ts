@@ -7,87 +7,87 @@ import type { CategoryDefinition } from "@/types/article";
 export const CATEGORIES: CategoryDefinition[] = [
   {
     slug: "artificial-intelligence",
-    name: "Artificial Intelligence",
-    tagline: "Models, research and the people building them.",
+    name: "Kecerdasan Artifisial",
+    tagline: "Model, riset, dan orang-orang yang membangunnya.",
     description:
-      "Reporting and analysis on large language models, generative AI, AI governance and the research shaping how machines reason, create and assist.",
+      "Liputan dan analisis tentang model bahasa besar, AI generatif, tata kelola AI, serta riset yang membentuk cara mesin bernalar, berkarya, dan membantu manusia.",
   },
   {
     slug: "machine-learning",
     name: "Machine Learning",
-    tagline: "The engineering behind intelligent systems.",
+    tagline: "Rekayasa di balik sistem cerdas.",
     description:
-      "Practical coverage of model training, evaluation, MLOps, embeddings and the data infrastructure that turns experiments into reliable products.",
+      "Pembahasan praktis tentang pelatihan model, evaluasi, MLOps, embedding, dan infrastruktur data yang mengubah eksperimen menjadi produk yang andal.",
   },
   {
     slug: "nextjs-development",
-    name: "Next.js Development",
-    tagline: "The React framework, in production.",
+    name: "Pengembangan Next.js",
+    tagline: "Framework React, di jalur produksi.",
     description:
-      "Deep dives into the Next.js App Router, server components, caching, rendering strategies and the patterns that keep modern web applications fast.",
+      "Pembahasan mendalam tentang App Router Next.js, server component, caching, strategi rendering, dan pola yang menjaga aplikasi web modern tetap cepat.",
   },
   {
     slug: "react-ecosystem",
-    name: "React Ecosystem",
-    tagline: "Components, state and the wider React world.",
+    name: "Ekosistem React",
+    tagline: "Komponen, state, dan dunia React yang lebih luas.",
     description:
-      "Guides and commentary on React itself, the libraries around it, rendering performance, accessibility and the evolving component model.",
+      "Panduan dan ulasan tentang React, pustaka di sekitarnya, performa rendering, aksesibilitas, dan model komponen yang terus berkembang.",
   },
   {
     slug: "cybersecurity",
-    name: "Cybersecurity",
-    tagline: "Threats, defences and digital resilience.",
+    name: "Keamanan Siber",
+    tagline: "Ancaman, pertahanan, dan ketahanan digital.",
     description:
-      "Clear-eyed security reporting on vulnerabilities, identity, supply-chain risk and the defensive practices that actually reduce exposure.",
+      "Liputan keamanan yang jernih tentang kerentanan, identitas, risiko rantai pasok, dan praktik pertahanan yang benar-benar menurunkan risiko.",
   },
   {
     slug: "cloud-computing",
-    name: "Cloud Computing",
-    tagline: "Infrastructure without the hype.",
+    name: "Komputasi Awan",
+    tagline: "Infrastruktur tanpa gembar-gembor.",
     description:
-      "Analysis of cloud architecture, cost engineering, multi-cloud strategy and the platform services teams rely on to ship software.",
+      "Analisis arsitektur cloud, rekayasa biaya, strategi multi-cloud, dan layanan platform yang diandalkan tim untuk merilis perangkat lunak.",
   },
   {
     slug: "linux",
     name: "Linux",
-    tagline: "The open-source foundation.",
+    tagline: "Fondasi sumber terbuka.",
     description:
-      "Practical Linux coverage: distributions, the kernel, desktop environments, servers, tooling and the open-source communities behind them.",
+      "Liputan Linux yang praktis: distribusi, kernel, lingkungan desktop, server, perkakas, dan komunitas sumber terbuka di belakangnya.",
   },
   {
     slug: "programming-languages",
-    name: "Programming Languages",
-    tagline: "Design, tooling and trade-offs.",
+    name: "Bahasa Pemrograman",
+    tagline: "Desain, perkakas, dan kompromi.",
     description:
-      "Language design, type systems, compilers and the day-to-day ergonomics that determine how code is written, reviewed and maintained.",
+      "Desain bahasa, sistem tipe, kompilator, dan ergonomi sehari-hari yang menentukan bagaimana kode ditulis, ditinjau, dan dirawat.",
   },
   {
     slug: "mobile-technology",
-    name: "Mobile Technology",
-    tagline: "Platforms, devices and mobile engineering.",
+    name: "Teknologi Mobile",
+    tagline: "Platform, perangkat, dan rekayasa mobile.",
     description:
-      "Reporting on iOS, Android, cross-platform frameworks, mobile performance and the devices that put computing in everyone's pocket.",
+      "Liputan tentang iOS, Android, framework lintas platform, performa mobile, dan perangkat yang menaruh komputasi di saku semua orang.",
   },
   {
     slug: "hardware",
-    name: "Hardware",
-    tagline: "Silicon, systems and gadgets.",
+    name: "Perangkat Keras",
+    tagline: "Silikon, sistem, dan gadget.",
     description:
-      "Coverage of processors, laptops, peripherals, data-centre hardware and the engineering decisions inside the devices we use every day.",
+      "Liputan tentang prosesor, laptop, periferal, perangkat keras pusat data, dan keputusan rekayasa di dalam perangkat yang kita pakai setiap hari.",
   },
   {
     slug: "devops",
     name: "DevOps",
-    tagline: "Delivery, reliability and operations.",
+    tagline: "Pengiriman, keandalan, dan operasi.",
     description:
-      "Continuous delivery, observability, platform engineering and the operational practices that keep software dependable under real-world load.",
+      "Continuous delivery, observabilitas, platform engineering, dan praktik operasional yang menjaga perangkat lunak tetap andal di bawah beban nyata.",
   },
   {
     slug: "blockchain",
     name: "Blockchain",
-    tagline: "Distributed systems beyond the noise.",
+    tagline: "Sistem terdistribusi di luar kebisingan.",
     description:
-      "Technical and editorial coverage of distributed ledgers, smart contracts, cryptography and the real engineering constraints of decentralised systems.",
+      "Liputan teknis dan editorial tentang ledger terdistribusi, smart contract, kriptografi, dan batasan rekayasa nyata dari sistem terdesentralisasi.",
   },
 ];
 
@@ -103,37 +103,37 @@ export const HOME_SECTIONS: {
 }[] = [
   {
     title: "AI & Machine Learning",
-    description: "Models, research and the engineering behind intelligent products.",
+    description: "Model, riset, dan rekayasa di balik produk yang cerdas.",
     categorySlugs: ["artificial-intelligence", "machine-learning"],
     href: "/category/artificial-intelligence",
   },
   {
-    title: "Software Development",
-    description: "Frameworks, languages and the craft of building software.",
+    title: "Pengembangan Perangkat Lunak",
+    description: "Framework, bahasa, dan keahlian membangun perangkat lunak.",
     categorySlugs: ["nextjs-development", "react-ecosystem", "programming-languages"],
     href: "/category/nextjs-development",
   },
   {
-    title: "Cybersecurity",
-    description: "Threats, defences and the practices that reduce risk.",
+    title: "Keamanan Siber",
+    description: "Ancaman, pertahanan, dan praktik yang menurunkan risiko.",
     categorySlugs: ["cybersecurity"],
     href: "/category/cybersecurity",
   },
   {
-    title: "Hardware & Gadgets",
-    description: "Silicon, systems and the devices we actually use.",
+    title: "Perangkat Keras & Gadget",
+    description: "Silikon, sistem, dan perangkat yang benar-benar kita pakai.",
     categorySlugs: ["hardware"],
     href: "/category/hardware",
   },
   {
-    title: "Cloud Computing",
-    description: "Architecture, cost and the platforms teams build on.",
+    title: "Komputasi Awan",
+    description: "Arsitektur, biaya, dan platform tempat tim membangun.",
     categorySlugs: ["cloud-computing"],
     href: "/category/cloud-computing",
   },
   {
-    title: "Mobile Technology",
-    description: "Platforms, devices and mobile engineering.",
+    title: "Teknologi Mobile",
+    description: "Platform, perangkat, dan rekayasa mobile.",
     categorySlugs: ["mobile-technology"],
     href: "/category/mobile-technology",
   },

@@ -1,136 +1,136 @@
 ---
-title: "Smart Contract Security: The Bugs That Keep Repeating"
+title: "Keamanan Smart Contract: Bug yang Terus Berulang"
 slug: "smart-contract-security-recurring-bugs"
-description: "Reentrancy, broken access control, oracle assumptions, and upgrade traps — the recurring failure patterns behind smart contract losses, and how to design against them."
+description: "Reentrancy, kontrol akses rusak, asumsi oracle, dan jebakan upgrade — pola kegagalan berulang di balik kerugian smart contract, dan cara merancang untuk mencegahnya."
 category: "Blockchain"
 tags:
-  - Smart Contracts
+  - Smart Contract
   - Solidity
-  - Security
-  - Auditing
+  - Keamanan
+  - Audit
 author: "TechPulse Admin"
 publishedAt: "2026-10-12"
 updatedAt: "2026-10-13"
 coverImage: "/images/articles/smart-contract-security-recurring-bugs.png"
-coverImageAlt: "Smart contract code with security review annotations"
+coverImageAlt: "Kode smart contract dengan anotasi tinjauan keamanan"
 readingTime: 8
 draft: false
 ---
 
-# Smart Contract Security: The Bugs That Keep Repeating
+# Keamanan Smart Contract: Bug yang Terus Berulang
 
-Smart contract incidents are often described as novel exploits. In practice, most losses trace back to a small set of patterns that have been documented for years: reentrancy, missing access control, unsafe external calls, oracle manipulation, and upgrade mistakes.
+Insiden smart contract sering digambarkan sebagai eksploit baru. Dalam praktiknya, sebagian besar kerugian bermuara pada sekumpulan kecil pola yang telah didokumentasikan bertahun-tahun: reentrancy, kontrol akses yang hilang, panggilan eksternal tidak aman, manipulasi oracle, dan kesalahan upgrade.
 
-The technology is new; the failure modes are not.
+Teknologinya baru; mode kegagalannya tidak.
 
-## Reentrancy is still with us
+## Reentrancy masih bersama kita
 
-Reentrancy occurs when a contract calls an external address before finishing its own state updates. The external contract calls back in and observes an inconsistent state.
+Reentrancy terjadi ketika sebuah kontrak memanggil alamat eksternal sebelum menyelesaikan pembaruan state-nya sendiri. Kontrak eksternal memanggil balik dan mengamati state yang tidak konsisten.
 
-The classic fix is checks-effects-interactions: update your own state before making external calls.
+Perbaikan klasiknya adalah checks-effects-interactions: perbarui state Anda sendiri sebelum melakukan panggilan eksternal.
 
 ```solidity
 function withdraw(uint256 amount) external {
     uint256 balance = balances[msg.sender];
-    require(balance >= amount, "insufficient balance");
+    require(balance >= amount, "saldo tidak cukup");
 
-    // Effect first
+    // Efek lebih dulu
     balances[msg.sender] = balance - amount;
 
-    // Interaction last
+    // Interaksi terakhir
     (bool ok, ) = msg.sender.call{value: amount}("");
-    require(ok, "transfer failed");
+    require(ok, "transfer gagal");
 }
 ```
 
-Reentrancy guards help, but they are not a substitute for correct ordering. Cross-function and read-only reentrancy can bypass naive guards, especially when a contract exposes view functions that other protocols rely on.
+Guard reentrancy membantu, tetapi bukan pengganti urutan yang benar. Reentrancy lintas fungsi dan read-only bisa melewati guard naif, terutama ketika kontrak mengekspos fungsi view yang diandalkan protokol lain.
 
-## Access control is a design problem
+## Kontrol akses adalah masalah desain
 
-Many incidents come from a privileged function with no modifier, a role that is too broad, or an initializer that anyone can call.
+Banyak insiden berasal dari fungsi berhak istimewa tanpa modifier, peran yang terlalu luas, atau initializer yang bisa dipanggil siapa pun.
 
-Checklist:
+Daftar periksa:
 
-- Every state-changing function has an explicit authorisation model.
-- Roles follow least privilege and are documented.
-- Initializers are protected and can run only once.
-- Ownership transfers are two-step.
-- Emergency powers are time-locked or multisig-controlled.
+- Setiap fungsi yang mengubah state punya model otorisasi eksplisit.
+- Peran mengikuti hak istimewa paling sedikit dan didokumentasikan.
+- Initializer dilindungi dan hanya bisa berjalan sekali.
+- Transfer kepemilikan dilakukan dua langkah.
+- Kekuasaan darurat dibatasi timelock atau dikendalikan multisig.
 
 ```solidity
 modifier onlyRole(bytes32 role) {
-    require(hasRole(role, msg.sender), "unauthorised");
+    require(hasRole(role, msg.sender), "tidak berwenang");
     _;
 }
 
 function setFee(uint256 newFee) external onlyRole(FEE_ADMIN) {
-    require(newFee <= MAX_FEE, "fee too high");
+    require(newFee <= MAX_FEE, "biaya terlalu tinggi");
     fee = newFee;
 }
 ```
 
-A modifier is not enough if the role can be granted by a compromised key. Key management is part of the security model.
+Modifier tidak cukup jika perannya bisa diberikan oleh kunci yang dikompromikan. Manajemen kunci adalah bagian dari model keamanannya.
 
-## Oracle assumptions are protocol assumptions
+## Asumsi oracle adalah asumsi protokol
 
-If a contract trusts a price feed, it inherits that feed's failure modes: stale data, manipulation, decimal mismatches, and market gaps.
+Jika sebuah kontrak memercayai price feed, ia mewarisi mode kegagalan feed itu: data basi, manipulasi, ketidakcocokan desimal, dan celah pasar.
 
-Ask:
+Tanyakan:
 
-1. How is the price sourced and aggregated?
-2. How fresh is it, and what happens when it is stale?
-3. Can a single venue manipulate it within one transaction?
-4. Are decimals normalised correctly?
-5. Is there a circuit breaker for extreme moves?
+1. Bagaimana harganya bersumber dan diagregasi?
+2. Seberapa segar, dan apa yang terjadi ketika basi?
+3. Bisakah satu venue memanipulasinya dalam satu transaksi?
+4. Apakah desimalnya dinormalkan dengan benar?
+5. Apakah ada circuit breaker untuk pergerakan ekstrem?
 
-A lending protocol that liquidates on a manipulated price is not experiencing an oracle bug. It is experiencing a design assumption that was never validated.
+Protokol pinjaman yang melikuidasi pada harga termanipulasi bukan sedang mengalami bug oracle. Ia sedang mengalami asumsi desain yang tidak pernah divalidasi.
 
-> "Trusted" is not a security property. It is a description of what you have chosen to depend on.
+> "Terpercaya" bukan properti keamanan. Ia deskripsi tentang apa yang Anda pilih untuk diandalkan.
 
-## Arithmetic and precision
+## Aritmetika dan presisi
 
-Solidity 0.8+ checked arithmetic removes silent overflow, but precision loss remains. Division before multiplication, rounding in the wrong direction, and mismatched decimals create slow leaks and exploitable accounting errors.
+Aritmetika terperiksa Solidity 0.8+ menghapus overflow diam-diam, tetapi kehilangan presisi tetap ada. Pembagian sebelum perkalian, pembulatan ke arah yang salah, dan desimal yang tidak cocok menciptakan kebocoran lambat dan kesalahan akuntansi yang bisa dieksploitasi.
 
-Use explicit rounding rules and test with extreme values. For financial code, property-based tests and invariant checks catch more than example-based tests.
+Gunakan aturan pembulatan eksplisit dan uji dengan nilai ekstrem. Untuk kode keuangan, tes berbasis properti dan pemeriksaan invarian menangkap lebih banyak daripada tes berbasis contoh.
 
-## Upgrades are a backdoor by design
+## Upgrade adalah pintu belakang secara desain
 
-Proxy upgrades allow fixes, but they also allow catastrophic changes. Protect them accordingly.
+Upgrade proxy memungkinkan perbaikan, tetapi juga memungkinkan perubahan katastrofik. Lindungi sesuai proporsinya.
 
-- Store implementation addresses behind a timelock.
-- Require multisig approval for upgrades.
-- Verify storage layout compatibility.
-- Test the upgrade path on a fork with real state.
-- Publish upgrade intent before execution.
+- Simpan alamat implementasi di balik timelock.
+- Wajibkan persetujuan multisig untuk upgrade.
+- Verifikasi kompatibilitas tata letak penyimpanan.
+- Uji jalur upgrade di fork dengan state nyata.
+- Terbitkan niat upgrade sebelum eksekusi.
 
-An upgrade key that can change balances is equivalent to a central bank with no oversight. Users should know that before depositing funds.
+Kunci upgrade yang bisa mengubah saldo setara dengan bank sentral tanpa pengawasan. Pengguna harus tahu itu sebelum menyetor dana.
 
-## Testing beyond unit tests
+## Pengujian melampaui unit test
 
-Smart contract security needs several layers:
+Keamanan smart contract butuh beberapa lapisan:
 
-| Layer | Catches |
+| Lapisan | Menangkap |
 | --- | --- |
-| Unit tests | Basic logic and access control |
-| Fuzz tests | Unexpected inputs and boundaries |
-| Invariant tests | Broken accounting across sequences |
-| Fork tests | Integration with real protocols |
-| Formal verification | Specific properties, expensive but precise |
-| External audit | Assumptions the team stopped seeing |
+| Unit test | Logika dasar dan kontrol akses |
+| Fuzz test | Input tak terduga dan batas |
+| Invariant test | Akuntansi rusak lintas urutan |
+| Fork test | Integrasi dengan protokol nyata |
+| Verifikasi formal | Properti spesifik, mahal tetapi presisi |
+| Audit eksternal | Asumsi yang berhenti dilihat tim |
 
-No single layer is sufficient. The goal is independent ways of being wrong.
+Tidak ada satu lapisan yang cukup. Tujuannya adalah cara-cara independen untuk salah.
 
-## A pre-deployment checklist
+## Daftar periksa pra-deployment
 
-1. Enumerate every external call and its trust assumptions.
-2. Verify state updates precede interactions.
-3. Confirm every privileged function has a role and a delay.
-4. Test oracle failure and stale-price behaviour.
-5. Run invariant tests over long sequences.
-6. Simulate upgrades against real state.
-7. Prepare a monitored pause or circuit breaker.
-8. Publish the audit and the residual risks.
+1. Enumerasi setiap panggilan eksternal dan asumsi kepercayaannya.
+2. Verifikasi pembaruan state mendahului interaksi.
+3. Pastikan setiap fungsi berhak istimewa punya peran dan jeda.
+4. Uji kegagalan oracle dan perilaku harga basi.
+5. Jalankan invariant test atas urutan panjang.
+6. Simulasikan upgrade terhadap state nyata.
+7. Siapkan pause atau circuit breaker yang terpantau.
+8. Terbitkan audit dan risiko residualnya.
 
-## Security is a maintenance property
+## Keamanan adalah properti pemeliharaan
 
-Deployment is the beginning of the attack surface, not the end. Monitor events, track admin actions, and rehearse incident response. The recurring bugs persist because teams treat security as a pre-launch checkbox. The teams that avoid them treat it as an ongoing engineering practice.
+Deployment adalah awal permukaan serangan, bukan akhir. Pantau peristiwa, lacak tindakan admin, dan latih respons insiden. Bug berulang tetap ada karena tim memperlakukan keamanan sebagai kotak centang pra-rilis. Tim yang menghindarinya memperlakukannya sebagai praktik rekayasa berkelanjutan.

@@ -18,7 +18,7 @@ export function SearchBar({
   value,
   onChange,
   onSubmit,
-  placeholder = "Search articles, topics, and tags…",
+  placeholder = "Cari artikel, topik, dan tagar…",
   autoFocus = false,
   id = "search-input",
   className,
@@ -34,7 +34,7 @@ export function SearchBar({
       className={cn("relative", className)}
     >
       <label htmlFor={id} className="sr-only">
-        Search articles
+        Cari artikel
       </label>
       <Search
         className={cn(
@@ -61,7 +61,7 @@ export function SearchBar({
         <button
           type="button"
           onClick={() => onChange("")}
-          aria-label="Clear search"
+          aria-label="Hapus pencarian"
           className="absolute right-3 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted transition-colors hover:bg-subtle hover:text-ink"
         >
           <X className="size-4" aria-hidden="true" />

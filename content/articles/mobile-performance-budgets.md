@@ -1,10 +1,10 @@
 ---
-title: "Mobile Performance Budgets That Survive Real Devices"
+title: "Anggaran Performa Mobile yang Bertahan di Perangkat Nyata"
 slug: "mobile-performance-budgets"
-description: "Set budgets for startup, rendering, network, and memory that reflect mid-range hardware — then enforce them in CI before users notice."
-category: "Mobile Technology"
+description: "Tetapkan anggaran untuk startup, rendering, jaringan, dan memori yang mencerminkan perangkat kelas menengah — lalu tegakkan di CI sebelum pengguna menyadarinya."
+category: "Teknologi Mobile"
 tags:
-  - Mobile Performance
+  - Performa Mobile
   - Android
   - iOS
   - Core Web Vitals
@@ -12,50 +12,50 @@ author: "TechPulse Admin"
 publishedAt: "2026-10-21"
 updatedAt: "2026-10-22"
 coverImage: "/images/articles/mobile-performance-budgets.png"
-coverImageAlt: "Smartphone with performance timeline and budget markers"
+coverImageAlt: "Ponsel dengan garis waktu performa dan penanda anggaran"
 readingTime: 7
 draft: false
 ---
 
-# Mobile Performance Budgets That Survive Real Devices
+# Anggaran Performa Mobile yang Bertahan di Perangkat Nyata
 
-Performance budgets often fail because they are set on the wrong device. A flagship phone on office Wi-Fi makes almost any app feel fast. The budget that matters is the one measured on the mid-range hardware and congested networks your users actually have.
+Anggaran performa sering gagal karena ditetapkan pada perangkat yang salah. Ponsel flagship di Wi-Fi kantor membuat hampir semua aplikasi terasa cepat. Anggaran yang penting adalah yang diukur pada perangkat keras kelas menengah dan jaringan padat yang benar-benar dimiliki pengguna Anda.
 
-## Choose a reference device, not an average
+## Pilih perangkat referensi, bukan rata-rata
 
-Averages hide the tail. Pick a concrete reference device for each platform and keep it for a year:
+Rata-rata menyembunyikan ekornya. Pilih perangkat referensi konkret untuk setiap platform dan pertahankan selama setahun:
 
-- A mid-range Android phone with 4–6 GB RAM and a 60 Hz display.
-- An older iPhone supported by your minimum OS version.
-- A throttled network profile that reflects mobile data.
+- Ponsel Android kelas menengah dengan RAM 4–6 GB dan layar 60 Hz.
+- iPhone lama yang didukung versi OS minimum Anda.
+- Profil jaringan terbatas yang mencerminkan data seluler.
 
-Document the device, OS version, and test procedure. A budget without a reference is an opinion.
+Dokumentasikan perangkat, versi OS, dan prosedur pengujiannya. Anggaran tanpa referensi hanyalah opini.
 
-## Budget the user-visible milestones
+## Anggarkan tonggak yang terlihat pengguna
 
-Startup is not one number. Break it into milestones users can feel:
+Startup bukan satu angka. Pecah menjadi tonggak yang bisa dirasakan pengguna:
 
-| Milestone | Target | Why it matters |
+| Tonggak | Target | Mengapa penting |
 | --- | --- | --- |
-| First frame | < 400 ms | Confirms the app is responding |
-| Interactive shell | < 1.5 s | Navigation becomes usable |
-| Cached content | < 2 s | Returning users see value |
-| Fresh content | < 3 s | Network-dependent data arrives |
-| Jank-free scroll | 95% frames < 16 ms | Scrolling feels native |
+| Frame pertama | < 400 ms | Memastikan aplikasi merespons |
+| Shell interaktif | < 1,5 dtk | Navigasi menjadi bisa dipakai |
+| Konten dari cache | < 2 dtk | Pengguna berulang melihat nilai |
+| Konten segar | < 3 dtk | Data bergantung jaringan tiba |
+| Scroll tanpa jank | 95% frame < 16 ms | Scroll terasa native |
 
-Targets vary by product, but the structure does not. Measure each milestone separately so a regression points to a cause.
+Targetnya bervariasi per produk, tetapi strukturnya tidak. Ukur setiap tonggak secara terpisah agar regresi menunjuk ke penyebabnya.
 
-## Startup is mostly I/O and initialisation
+## Startup sebagian besar adalah I/O dan inisialisasi
 
-Cold start often spends more time loading configuration, opening databases, and initialising SDKs than rendering the first screen. Audit what runs before the first frame.
+Cold start sering menghabiskan lebih banyak waktu memuat konfigurasi, membuka basis data, dan menginisialisasi SDK daripada merender layar pertama. Audit apa yang berjalan sebelum frame pertama.
 
-- Defer analytics and crash reporting initialisation.
-- Lazy-load feature modules.
-- Avoid synchronous disk reads on the main thread.
-- Cache the last-known good state.
-- Remove duplicate network calls from competing SDKs.
+- Tunda inisialisasi analitik dan pelaporan crash.
+- Muat modul fitur secara lazy.
+- Hindari pembacaan disk sinkron di thread utama.
+- Cache state terakhir yang diketahui baik.
+- Hapus panggilan jaringan duplikat dari SDK yang bersaing.
 
-On Android, use Macrobenchmark and StartupTimingMetric. On iOS, use Instruments' App Launch template. On the web, measure with WebPageTest and real-user monitoring.
+Di Android, gunakan Macrobenchmark dan StartupTimingMetric. Di iOS, gunakan template App Launch di Instruments. Di web, ukur dengan WebPageTest dan real-user monitoring.
 
 ```kotlin
 @get:Rule
@@ -73,21 +73,21 @@ fun coldStartup() = benchmarkRule.measureRepeated(
 }
 ```
 
-## JavaScript and main-thread work
+## JavaScript dan pekerjaan thread utama
 
-For React Native and web views, the JS thread is a common bottleneck. Long tasks block input and animation. Keep individual tasks under 50 ms and move heavy parsing off the critical path.
+Untuk React Native dan web view, thread JS adalah hambatan umum. Tugas panjang memblokir input dan animasi. Jaga setiap tugas di bawah 50 ms dan pindahkan parsing berat dari jalur kritis.
 
-Practical rules:
+Aturan praktis:
 
-1. Parse large JSON in a worker or native module.
-2. Virtualise lists; do not render hundreds of rows.
-3. Memoise expensive selectors, but measure before optimising.
-4. Avoid layout thrashing by batching reads and writes.
-5. Use native-driven animations for gestures.
+1. Parse JSON besar di worker atau modul native.
+2. Virtualisasikan daftar; jangan render ratusan baris.
+3. Memoisasi selektor mahal, tetapi ukur sebelum mengoptimalkan.
+4. Hindari layout thrashing dengan mengelompokkan baca dan tulis.
+5. Gunakan animasi berbasis native untuk gestur.
 
-## Images are usually the biggest payload
+## Gambar biasanya menjadi muatan terbesar
 
-A single unoptimised hero image can exceed an entire JavaScript bundle. Serve responsive sizes, modern formats, and explicit dimensions.
+Satu gambar hero yang tidak dioptimalkan bisa melebihi seluruh bundel JavaScript. Sajikan ukuran responsif, format modern, dan dimensi eksplisit.
 
 ```html
 <img
@@ -96,28 +96,28 @@ A single unoptimised hero image can exceed an entire JavaScript bundle. Serve re
   sizes="(max-width: 640px) 100vw, 640px"
   width="1280"
   height="720"
-  alt="Product dashboard"
+  alt="Dasbor produk"
   loading="lazy"
   decoding="async"
 />
 ```
 
-Do not lazy-load the first viewport image. Do reserve its space to avoid layout shift.
+Jangan lazy-load gambar viewport pertama. Tetapi cadangkan ruangnya agar tidak terjadi pergeseran tata letak.
 
-## Memory budgets prevent quiet crashes
+## Anggaran memori mencegah crash diam-diam
 
-Memory pressure rarely produces a clean error. It produces background terminations, jank, and OS-level kills. Set a budget for steady-state memory and test long sessions.
+Tekanan memori jarang menghasilkan error yang bersih. Ia menghasilkan penghentian latar belakang, jank, dan pembunuhan oleh OS. Tetapkan anggaran untuk memori kondisi stabil dan uji sesi panjang.
 
-Watch for:
+Amati:
 
-- Image caches without eviction.
-- Listeners and observers that are never removed.
-- Growing arrays of analytics events.
-- Large object graphs retained by closures.
+- Cache gambar tanpa pengusiran.
+- Listener dan observer yang tidak pernah dilepas.
+- Array peristiwa analitik yang tumbuh.
+- Graf objek besar yang ditahan closure.
 
-## Enforce budgets in CI
+## Tegakkan anggaran di CI
 
-A budget that is not enforced is a wish. Add a performance job that fails on regression:
+Anggaran yang tidak ditegakkan hanyalah harapan. Tambahkan job performa yang gagal saat terjadi regresi:
 
 ```yaml
 performance:
@@ -128,18 +128,18 @@ performance:
     - run: ./scripts/check-budgets.ts --baseline budgets.json
 ```
 
-Allow a small variance for noisy CI machines, and require an explicit approval to raise a budget. Make the diff visible in the pull request.
+Izinkan variansi kecil untuk mesin CI yang berisik, dan wajibkan persetujuan eksplisit untuk menaikkan anggaran. Buat diff-nya terlihat di pull request.
 
-> A performance regression should be as visible as a failing unit test.
+> Regresi performa harus sama terlihatnya dengan unit test yang gagal.
 
-## Monitor real users
+## Pantau pengguna nyata
 
-Lab tests catch regressions; real-user monitoring catches distribution. Track startup percentiles by device tier, network type, and app version. A p95 that doubles while the median is flat usually means a specific device class or region is suffering.
+Tes lab menangkap regresi; pemantauan pengguna nyata menangkap distribusinya. Lacak persentil startup berdasarkan kelas perangkat, jenis jaringan, dan versi aplikasi. p95 yang berlipat dua sementara mediannya datar biasanya berarti kelas perangkat atau wilayah tertentu sedang menderita.
 
-Set alerts on user-centric metrics: slow startup rate, ANR rate, frozen frames, and crash-free sessions. Pair them with release markers so you can connect a change to an outcome.
+Pasang peringatan pada metrik yang berpusat pada pengguna: tingkat startup lambat, tingkat ANR, frame beku, dan sesi tanpa crash. Pasangkan dengan penanda rilis agar Anda bisa menghubungkan perubahan dengan hasilnya.
 
-## The budget is a product decision
+## Anggaran adalah keputusan produk
 
-Performance work competes with features. A budget makes the trade-off explicit: this release can add 100 KB of JavaScript, or it can keep the startup target. Teams that write that trade-off down make better decisions than teams that discover it in App Store reviews.
+Pekerjaan performa bersaing dengan fitur. Anggaran membuat trade-off-nya eksplisit: rilis ini boleh menambah 100 KB JavaScript, atau mempertahankan target startup. Tim yang menuliskan trade-off itu membuat keputusan lebih baik daripada tim yang menemukannya di ulasan App Store.
 
-Start with one reference device, four milestones, and a CI check. Expand only when the basics are stable.
+Mulai dari satu perangkat referensi, empat tonggak, dan satu pemeriksaan CI. Perluas hanya setelah dasarnya stabil.

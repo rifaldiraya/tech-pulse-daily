@@ -18,7 +18,7 @@ export function CategorySection({ category, articles, href }: CategorySectionPro
     <section aria-labelledby={`section-${category.slug}`} className="border-t border-hairline py-12">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">Section</p>
+          <p className="eyebrow">Rubrik</p>
           <h2
             id={`section-${category.slug}`}
             className="mt-1.5 text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-3xl"
@@ -33,7 +33,7 @@ export function CategorySection({ category, articles, href }: CategorySectionPro
           href={viewAllHref}
           className="inline-flex items-center gap-1.5 rounded-full border border-hairline px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
         >
-          View all
+          Lihat semua
           <ArrowRight className="size-3.5" aria-hidden="true" />
         </Link>
       </div>

@@ -1,112 +1,112 @@
 ---
-title: "Cloud Cost Engineering: A Practical Playbook"
+title: "Cloud Cost Engineering: Playbook yang Praktis"
 slug: "cloud-cost-engineering-playbook"
-description: "How to make cloud spending legible, allocate it to the teams who control it, and reduce waste without slowing delivery."
-category: "Cloud Computing"
+description: "Cara membuat belanja cloud terbaca, mengalokasikannya ke tim yang mengendalikannya, dan mengurangi pemborosan tanpa memperlambat pengiriman."
+category: "Komputasi Awan"
 tags:
   - FinOps
   - AWS
   - Kubernetes
-  - Cost Optimisation
+  - Optimasi Biaya
 author: "TechPulse Admin"
 publishedAt: "2026-10-30"
 updatedAt: "2026-10-31"
 coverImage: "/images/articles/cloud-cost-engineering-playbook.png"
-coverImageAlt: "Cloud infrastructure cost dashboard with usage graphs"
+coverImageAlt: "Dasbor biaya infrastruktur cloud dengan grafik pemakaian"
 readingTime: 8
 draft: false
 ---
 
-# Cloud Cost Engineering: A Practical Playbook
+# Cloud Cost Engineering: Playbook yang Praktis
 
-Cloud bills rarely explode because of one dramatic mistake. They drift: a forgotten staging cluster, an oversized database, snapshots retained forever, and a data transfer path nobody modelled. Cost engineering is the discipline of making that drift visible and giving the people who create it the tools to correct it.
+Tagihan cloud jarang meledak karena satu kesalahan dramatis. Ia bergeser perlahan: klaster staging yang terlupakan, basis data kelebihan ukuran, snapshot yang disimpan selamanya, dan jalur transfer data yang tidak dimodelkan siapa pun. Cost engineering adalah disiplin membuat pergeseran itu terlihat dan memberi orang yang menyebabkannya alat untuk memperbaikinya.
 
-## Measure unit economics first
+## Ukur ekonomi unit lebih dulu
 
-A total monthly bill is a poor steering metric. It grows when the business grows, which may be healthy. Tie spend to a unit that reflects value:
+Total tagihan bulanan adalah metrik kemudi yang buruk. Ia tumbuh ketika bisnis tumbuh, yang mungkin sehat. Kaitkan belanja ke unit yang mencerminkan nilai:
 
-- Cost per active user.
-- Cost per thousand API requests.
-- Cost per build minute.
-- Cost per processed gigabyte.
+- Biaya per pengguna aktif.
+- Biaya per seribu permintaan API.
+- Biaya per menit build.
+- Biaya per gigabyte yang diproses.
 
-When unit cost is stable or falling while usage grows, the architecture is scaling sensibly. When unit cost rises, you have a concrete investigation.
+Ketika biaya unit stabil atau turun sementara pemakaian tumbuh, arsitekturnya berskala dengan wajar. Ketika biaya unit naik, Anda punya penyelidikan yang konkret.
 
-## Allocation is the foundation
+## Alokasi adalah fondasinya
 
-You cannot optimise what you cannot attribute. Tag resources consistently and enforce the tags at provisioning time.
+Anda tidak bisa mengoptimalkan apa yang tidak bisa Anda atribusikan. Beri tag sumber daya secara konsisten dan tegakkan tag itu saat provisioning.
 
-| Tag | Example | Purpose |
+| Tag | Contoh | Tujuan |
 | --- | --- | --- |
-| `team` | `payments` | Ownership |
-| `service` | `checkout-api` | Cost grouping |
-| `environment` | `prod` | Waste detection |
-| `cost-center` | `cc-1042` | Finance reporting |
+| `team` | `payments` | Kepemilikan |
+| `service` | `checkout-api` | Pengelompokan biaya |
+| `environment` | `prod` | Deteksi pemborosan |
+| `cost-center` | `cc-1042` | Pelaporan keuangan |
 
-Use infrastructure-as-code policy to reject untagged resources. For shared costs such as networking and observability, define an allocation rule and publish it. An unallocated bill is a political problem disguised as a technical one.
+Gunakan kebijakan infrastructure-as-code untuk menolak sumber daya tanpa tag. Untuk biaya bersama seperti jaringan dan observabilitas, tetapkan aturan alokasi dan terbitkan. Tagihan yang tidak teralokasi adalah masalah politik yang menyamar sebagai masalah teknis.
 
-## Find waste before optimising rates
+## Temukan pemborosan sebelum mengoptimalkan tarif
 
-The fastest savings usually come from removing things you do not need:
+Penghematan tercepat biasanya datang dari menghapus hal yang tidak Anda butuhkan:
 
-1. Idle non-production environments outside working hours.
-2. Unattached block storage and old snapshots.
-3. Over-provisioned replicas with low utilisation.
-4. Orphaned load balancers and elastic IPs.
-5. Logs retained at full fidelity forever.
-6. Duplicate observability agents.
+1. Lingkungan non-produksi yang menganggur di luar jam kerja.
+2. Block storage tak terpasang dan snapshot lama.
+3. Replika kelebihan penyediaan dengan utilisasi rendah.
+4. Load balancer dan elastic IP yang terabaikan.
+5. Log yang disimpan pada kesetiaan penuh selamanya.
+6. Agen observabilitas yang duplikat.
 
-Automate the safe ones. For anything ambiguous, notify the owner and set a deletion date rather than deleting silently.
+Otomatiskan yang aman. Untuk apa pun yang ambigu, beri tahu pemiliknya dan tetapkan tanggal penghapusan alih-alih menghapus diam-diam.
 
-## Rightsizing needs percentile data
+## Rightsizing butuh data persentil
 
-Average CPU is misleading. A service that sits at 5% CPU but spikes to 80% during checkout may be correctly sized. Use p95 and p99 utilisation, memory pressure, and latency SLOs together.
+Rata-rata CPU menyesatkan. Layanan yang berada di 5% CPU tetapi melonjak ke 80% saat checkout mungkin sudah berukuran benar. Gunakan utilisasi p95 dan p99, tekanan memori, dan SLO latensi secara bersamaan.
 
 ```bash
 kubectl top pods --namespace checkout --containers
 ```
 
-For Kubernetes, compare requests and limits with actual usage over at least two weeks. Then adjust in small steps and watch error budgets. Rightsizing is an experiment, not a one-time spreadsheet.
+Untuk Kubernetes, bandingkan request dan limit dengan pemakaian nyata selama minimal dua pekan. Lalu sesuaikan bertahap dan pantau anggaran error. Rightsizing adalah eksperimen, bukan spreadsheet sekali jalan.
 
-> The cheapest instance is the one you do not run. The second cheapest is the one sized for the work it actually does.
+> Instance termurah adalah yang tidak Anda jalankan. Yang kedua termurah adalah yang berukuran sesuai pekerjaan yang benar-benar ia lakukan.
 
-## Storage and egress deserve their own review
+## Penyimpanan dan egress layak ditinjau sendiri
 
-Storage costs accumulate quietly. Lifecycle policies should move infrequently accessed objects to cheaper tiers and expire what is no longer needed.
+Biaya penyimpanan terakumulasi diam-diam. Kebijakan siklus hidup harus memindahkan objek yang jarang diakses ke tingkat lebih murah dan mengedaluwarsakan yang tidak lagi dibutuhkan.
 
-Data transfer is harder because it is architectural. Keep chatty services in the same region and availability zone where appropriate. Cache assets at the edge. Avoid architectures that repeatedly copy large datasets across boundaries.
+Transfer data lebih sulit karena bersifat arsitektural. Jaga layanan yang banyak bicara di region dan zona ketersediaan yang sama bila sesuai. Cache aset di tepi. Hindari arsitektur yang berulang kali menyalin dataset besar melintasi batas.
 
-## Commit deliberately, not reflexively
+## Berkomitmen dengan sengaja, bukan refleks
 
-Reserved capacity and savings plans can reduce rates significantly, but they are a bet on stable baseline usage. Commit only after you have removed waste and understand the floor. A three-year commitment on an oversized fleet locks in the wrong shape.
+Kapasitas reserved dan savings plan bisa menurunkan tarif secara signifikan, tetapi itu taruhan pada pemakaian baseline yang stabil. Berkomitmenlah hanya setelah Anda menghapus pemborosan dan memahami lantainya. Komitmen tiga tahun pada armada kelebihan ukuran mengunci bentuk yang salah.
 
-A practical sequence:
+Urutan yang praktis:
 
-1. Eliminate waste.
-2. Rightsize workloads.
-3. Establish a stable baseline for three months.
-4. Commit to 60–70% of that baseline.
-5. Keep the rest on-demand for flexibility.
+1. Hilangkan pemborosan.
+2. Rightsize beban kerja.
+3. Tetapkan baseline stabil selama tiga bulan.
+4. Berkomitmen pada 60–70% dari baseline itu.
+5. Biarkan sisanya on-demand untuk fleksibilitas.
 
-## Make cost visible to engineers
+## Buat biaya terlihat oleh engineer
 
-Finance dashboards are too late and too aggregated. Put cost next to the signals engineers already use: service dashboards, pull requests, and deployment tools.
+Dasbor keuangan terlalu terlambat dan terlalu teragregasi. Letakkan biaya di samping sinyal yang sudah dipakai engineer: dasbor layanan, pull request, dan alat deployment.
 
-Useful practices include:
+Praktik yang berguna antara lain:
 
-- A weekly cost delta per service posted in the team channel.
-- Cost estimates on infrastructure pull requests.
-- Anomaly alerts with an owner, not just a threshold.
-- A monthly review of the top three cost drivers per team.
+- Delta biaya mingguan per layanan yang diposting di kanal tim.
+- Estimasi biaya pada pull request infrastruktur.
+- Peringatan anomali dengan pemilik, bukan hanya ambang.
+- Tinjauan bulanan atas tiga pemicu biaya teratas per tim.
 
-Avoid shaming. The goal is informed trade-offs, not a race to zero.
+Hindari mempermalukan. Tujuannya adalah trade-off yang terinformasi, bukan perlombaan menuju nol.
 
-## Guardrails beat committees
+## Guardrail mengalahkan komite
 
-Policy-as-code can prevent the most expensive mistakes without slowing teams:
+Policy-as-code bisa mencegah kesalahan termahal tanpa memperlambat tim:
 
 ```hcl
-# Example policy intent: block public database endpoints in production
+# Contoh niat kebijakan: blokir endpoint basis data publik di produksi
 resource "aws_db_instance" "main" {
   publicly_accessible = false
   storage_encrypted   = true
@@ -114,13 +114,13 @@ resource "aws_db_instance" "main" {
 }
 ```
 
-Combine technical guardrails with a clear escalation path. If a team genuinely needs an exception, they should be able to get one quickly and have it recorded.
+Gabungkan guardrail teknis dengan jalur eskalasi yang jelas. Jika sebuah tim benar-benar butuh pengecualian, mereka harus bisa mendapatkannya dengan cepat dan tercatat.
 
-## A 30-day starting plan
+## Rencana awal 30 hari
 
-- Week 1: enforce tags, build an allocation view, identify untagged spend.
-- Week 2: schedule non-production shutdowns, delete orphans, review snapshots.
-- Week 3: rightsize the top five services using percentile data.
-- Week 4: publish unit costs, set anomaly alerts, and agree on a monthly review.
+- Pekan 1: tegakkan tag, bangun tampilan alokasi, identifikasi belanja tanpa tag.
+- Pekan 2: jadwalkan pematian non-produksi, hapus yang terabaikan, tinjau snapshot.
+- Pekan 3: rightsize lima layanan teratas memakai data persentil.
+- Pekan 4: terbitkan biaya unit, pasang peringatan anomali, dan sepakati tinjauan bulanan.
 
-Cloud cost is an engineering outcome. Treat it like latency or reliability: measure it, assign ownership, and improve it incrementally.
+Biaya cloud adalah hasil rekayasa. Perlakukan seperti latensi atau keandalan: ukur, tetapkan kepemilikan, dan tingkatkan secara bertahap.

@@ -15,7 +15,7 @@ export function Breadcrumbs({
   className?: string;
 }) {
   return (
-    <nav aria-label="Breadcrumb" className={cn("text-xs text-muted", className)}>
+    <nav aria-label="Remah roti" className={cn("text-xs text-muted", className)}>
       <ol className="flex flex-wrap items-center gap-1.5">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

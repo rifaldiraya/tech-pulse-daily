@@ -1,129 +1,129 @@
 ---
-title: "A Threat Model for Small Engineering Teams"
+title: "Threat Model untuk Tim Rekayasa Kecil"
 slug: "threat-model-for-small-teams"
-description: "A lightweight, repeatable threat modelling process for teams without a dedicated security department — with a worked example and a one-page template."
-category: "Cybersecurity"
+description: "Proses threat modelling yang ringan dan bisa diulang untuk tim tanpa departemen keamanan khusus — dengan contoh nyata dan templat satu halaman."
+category: "Keamanan Siber"
 tags:
   - Threat Modeling
   - AppSec
   - STRIDE
-  - Risk
+  - Risiko
 author: "TechPulse Admin"
 publishedAt: "2026-10-06"
 updatedAt: "2026-10-07"
 coverImage: "/images/articles/threat-model-for-small-teams.png"
-coverImageAlt: "Whiteboard threat model with assets, actors, and mitigations"
+coverImageAlt: "Threat model di papan tulis dengan aset, aktor, dan mitigasi"
 readingTime: 7
 draft: false
 ---
 
-# A Threat Model for Small Engineering Teams
+# Threat Model untuk Tim Rekayasa Kecil
 
-Threat modelling has a reputation for being heavyweight: weeks of workshops, a giant diagram, and a document nobody reads again. Small teams cannot afford that, and they do not need it.
+Threat modelling punya reputasi berat: berminggu-minggu workshop, diagram raksasa, dan dokumen yang tak pernah dibaca lagi. Tim kecil tidak mampu membayar itu, dan mereka tidak membutuhkannya.
 
-A useful threat model can be built in ninety minutes and reviewed every quarter. Its purpose is not to enumerate every possible attack. It is to make the team's security assumptions explicit.
+Threat model yang berguna bisa dibuat dalam sembilan puluh menit dan ditinjau setiap kuartal. Tujuannya bukan menghitung setiap kemungkinan serangan. Tujuannya membuat asumsi keamanan tim menjadi eksplisit.
 
-## Define the system in one page
+## Definisikan sistemnya dalam satu halaman
 
-Start with a simple diagram: users, entry points, services, data stores, and external dependencies. Include trust boundaries — places where data or control crosses from one party to another.
+Mulai dari diagram sederhana: pengguna, titik masuk, layanan, penyimpanan data, dan dependensi eksternal. Sertakan batas kepercayaan — tempat data atau kendali berpindah dari satu pihak ke pihak lain.
 
-For each element, note:
+Untuk setiap elemen, catat:
 
-- What it does.
-- Who can reach it.
-- What data it handles.
-- What happens if it fails.
+- Apa fungsinya.
+- Siapa yang bisa mencapainya.
+- Data apa yang ditanganinya.
+- Apa yang terjadi jika ia gagal.
 
-Keep the diagram honest. If a service has an admin endpoint exposed to the internet, draw it.
+Jaga diagramnya jujur. Jika sebuah layanan punya endpoint admin yang terekspos ke internet, gambarlah.
 
-## Ask the four questions
+## Ajukan empat pertanyaan
 
-The classic framework is still the best starting point:
+Kerangka klasiknya masih titik awal terbaik:
 
-1. What are we building?
-2. What can go wrong?
-3. What are we going to do about it?
-4. Did we do a good job?
+1. Apa yang sedang kita bangun?
+2. Apa yang bisa salah?
+3. Apa yang akan kita lakukan tentang itu?
+4. Apakah kita melakukannya dengan baik?
 
-The second question is where structured prompts help. STRIDE is a practical checklist:
+Pertanyaan kedua adalah tempat prompt terstruktur membantu. STRIDE adalah daftar periksa praktis:
 
-| Threat | Question | Example |
+| Ancaman | Pertanyaan | Contoh |
 | --- | --- | --- |
-| Spoofing | Can someone pretend to be another identity? | Stolen session cookie |
-| Tampering | Can data be changed in transit or at rest? | Unsigned webhook payload |
-| Repudiation | Can an action be denied later? | Missing audit log |
-| Information disclosure | Can data leak? | Verbose error messages |
-| Denial of service | Can availability be degraded? | Unbounded query endpoint |
-| Elevation of privilege | Can a user gain more access? | Missing authorisation check |
+| Spoofing | Bisakah seseorang berpura-pura menjadi identitas lain? | Cookie sesi dicuri |
+| Tampering | Bisakah data diubah saat transit atau saat diam? | Payload webhook tanpa tanda tangan |
+| Repudiation | Bisakah suatu tindakan disangkal kemudian? | Log audit hilang |
+| Pengungkapan informasi | Bisakah data bocor? | Pesan error terlalu detail |
+| Denial of service | Bisakah ketersediaan diturunkan? | Endpoint kueri tanpa batas |
+| Eskalasi hak istimewa | Bisakah pengguna mendapat akses lebih? | Pemeriksaan otorisasi hilang |
 
-Not every category applies to every component. The value is in the conversation, not the table.
+Tidak setiap kategori berlaku untuk setiap komponen. Nilainya ada pada percakapannya, bukan tabelnya.
 
-## Worked example: a file upload feature
+## Contoh nyata: fitur unggah file
 
-**Assets:** user files, malware scanning results, storage credentials, file metadata.
+**Aset:** file pengguna, hasil pemindaian malware, kredensial penyimpanan, metadata file.
 
-**Actors:** authenticated users, anonymous visitors, administrators, external scanner service.
+**Aktor:** pengguna terautentikasi, pengunjung anonim, administrator, layanan pemindai eksternal.
 
-**Trust boundaries:** browser to API, API to object storage, API to scanner, scanner to API callback.
+**Batas kepercayaan:** browser ke API, API ke object storage, API ke pemindai, pemindai ke callback API.
 
-Threats and mitigations:
+Ancaman dan mitigasi:
 
-1. **Malicious file upload.** Validate content type, limit size, scan asynchronously, store outside the web root, serve with `Content-Disposition: attachment` where appropriate.
-2. **Path traversal.** Never build storage keys from user input; use generated identifiers.
-3. **Unauthorised access.** Check ownership on every download, not just in the UI.
-4. **Scanner callback spoofing.** Sign callbacks and verify signatures with a rotating secret.
-5. **Storage exhaustion.** Enforce per-user quotas and retention policies.
-6. **Metadata leakage.** Strip EXIF data unless there is a product reason to keep it.
+1. **Unggahan file berbahaya.** Validasi tipe konten, batasi ukuran, pindai secara asinkron, simpan di luar web root, sajikan dengan `Content-Disposition: attachment` bila sesuai.
+2. **Path traversal.** Jangan pernah membangun kunci penyimpanan dari input pengguna; gunakan pengenal yang dihasilkan.
+3. **Akses tidak sah.** Periksa kepemilikan pada setiap unduhan, bukan hanya di UI.
+4. **Pemalsuan callback pemindai.** Tandatangani callback dan verifikasi tanda tangan dengan secret yang dirotasi.
+5. **Penyimpanan penuh.** Terapkan kuota per pengguna dan kebijakan retensi.
+6. **Kebocoran metadata.** Hapus data EXIF kecuali ada alasan produk untuk menyimpannya.
 
-Each mitigation should have an owner and a test. "Validate content type" is not done until there is a test that proves it.
+Setiap mitigasi harus punya pemilik dan tes. "Validasi tipe konten" belum selesai sampai ada tes yang membuktikannya.
 
-> A threat model without tests is a wish list with better formatting.
+> Threat model tanpa tes adalah daftar keinginan dengan format lebih rapi.
 
-## Prioritise with likelihood and impact
+## Prioritaskan dengan kemungkinan dan dampak
 
-A simple 3×3 matrix is enough for most teams. Score each threat qualitatively, then choose a response:
+Matriks 3×3 sederhana cukup untuk sebagian besar tim. Nilai setiap ancaman secara kualitatif, lalu pilih respons:
 
-- **Mitigate:** reduce likelihood or impact.
-- **Transfer:** insurance or a third-party control.
-- **Avoid:** remove the feature or the exposure.
-- **Accept:** document the risk and revisit it.
+- **Mitigasi:** kurangi kemungkinan atau dampak.
+- **Transfer:** asuransi atau kontrol pihak ketiga.
+- **Hindari:** hapus fiturnya atau paparannya.
+- **Terima:** dokumentasikan risikonya dan tinjau kembali.
 
-Acceptance is legitimate, but it must be explicit. An undocumented accepted risk is indistinguishable from an oversight.
+Penerimaan itu sah, tetapi harus eksplisit. Risiko diterima yang tidak terdokumentasi tidak bisa dibedakan dari kelalaian.
 
-## Review triggers, not just dates
+## Pemicu tinjauan, bukan hanya tanggal
 
-Quarterly reviews are useful, but certain changes should trigger a review immediately:
+Tinjauan kuartalan berguna, tetapi perubahan tertentu harus memicu tinjauan segera:
 
-- A new public endpoint.
-- A new third-party integration.
-- A change to authentication or authorisation.
-- A new data category, especially personal or payment data.
-- An architecture change that moves a trust boundary.
+- Endpoint publik baru.
+- Integrasi pihak ketiga baru.
+- Perubahan pada autentikasi atau otorisasi.
+- Kategori data baru, terutama data pribadi atau pembayaran.
+- Perubahan arsitektur yang memindahkan batas kepercayaan.
 
-Add these triggers to the pull request template. Security review becomes part of delivery rather than a separate ceremony.
+Tambahkan pemicu ini ke templat pull request. Tinjauan keamanan menjadi bagian dari pengiriman alih-alih seremoni terpisah.
 
-## Keep the artefact alive
+## Jaga artefaknya tetap hidup
 
-Store the threat model next to the code, in Markdown, and link it from the service README. Update it when the design changes.
+Simpan threat model di samping kode, dalam Markdown, dan tautkan dari README layanan. Perbarui ketika desainnya berubah.
 
-A minimal template:
+Templat minimal:
 
 ```markdown
 # Threat model: <service>
 
-## Purpose
-## Data handled
-## Trust boundaries
-## Threats
-| Threat | Likelihood | Impact | Mitigation | Owner | Test |
-## Accepted risks
-## Review history
+## Tujuan
+## Data yang ditangani
+## Batas kepercayaan
+## Ancaman
+| Ancaman | Kemungkinan | Dampak | Mitigasi | Pemilik | Tes |
+## Risiko yang diterima
+## Riwayat tinjauan
 ```
 
-The table should be short enough to read in five minutes. If it grows beyond that, split it by component.
+Tabelnya harus cukup pendek untuk dibaca dalam lima menit. Jika tumbuh melebihi itu, pecah per komponen.
 
-## Measure whether it helps
+## Ukur apakah ia membantu
 
-Track the number of threats with a verified mitigation, the time from identification to fix, and the share of changes that triggered a review. These are more meaningful than the number of workshops held.
+Lacak jumlah ancaman dengan mitigasi terverifikasi, waktu dari identifikasi ke perbaikan, dan proporsi perubahan yang memicu tinjauan. Ini lebih bermakna daripada jumlah workshop yang diadakan.
 
-Threat modelling is not a security team deliverable. It is a design habit: understand what you are building, ask what could go wrong, and prove that your response works. Small teams can do that well precisely because their systems are small enough to describe honestly.
+Threat modelling bukan deliverable tim keamanan. Ia kebiasaan desain: pahami apa yang Anda bangun, tanyakan apa yang bisa salah, dan buktikan bahwa respons Anda bekerja. Tim kecil bisa melakukannya dengan baik justru karena sistemnya cukup kecil untuk dideskripsikan secara jujur.

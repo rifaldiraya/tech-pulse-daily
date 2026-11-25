@@ -45,7 +45,7 @@ export function Pagination({
   query = {},
   hash,
   className,
-  label = "Pagination",
+  label = "Navigasi halaman",
 }: PaginationProps) {
   if (totalPages <= 1) return null;
 
@@ -74,7 +74,7 @@ export function Pagination({
         <Link
           href={buildHref(currentPage - 1)}
           rel="prev"
-          aria-label="Previous page"
+          aria-label="Halaman sebelumnya"
           className={cn(linkBase, "border-hairline text-ink hover:border-brand hover:text-brand")}
         >
           <ChevronLeft className="size-4" aria-hidden="true" />
@@ -97,7 +97,7 @@ export function Pagination({
           <Link
             key={page}
             href={buildHref(page)}
-            aria-label={`Page ${page}`}
+            aria-label={`Halaman ${page}`}
             aria-current={page === currentPage ? "page" : undefined}
             className={cn(
               linkBase,
@@ -115,7 +115,7 @@ export function Pagination({
         <Link
           href={buildHref(currentPage + 1)}
           rel="next"
-          aria-label="Next page"
+          aria-label="Halaman berikutnya"
           className={cn(linkBase, "border-hairline text-ink hover:border-brand hover:text-brand")}
         >
           <ChevronRight className="size-4" aria-hidden="true" />

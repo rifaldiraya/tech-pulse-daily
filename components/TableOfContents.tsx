@@ -91,17 +91,17 @@ export function TableOfContents({ headings, className }: TableOfContentsProps) {
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-ink">
           <span className="inline-flex items-center gap-2">
             <List className="size-4 text-brand" aria-hidden="true" />
-            On this page
+            Di halaman ini
           </span>
-          <span className="text-xs text-muted group-open:hidden">Show</span>
-          <span className="hidden text-xs text-muted group-open:inline">Hide</span>
+          <span className="text-xs text-muted group-open:hidden">Tampilkan</span>
+          <span className="hidden text-xs text-muted group-open:inline">Sembunyikan</span>
         </summary>
         <div className="mt-3">{list}</div>
       </details>
 
-      <aside className="hidden lg:block" aria-label="Table of contents">
+      <aside className="hidden lg:block" aria-label="Daftar isi">
         <p className="mb-3 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-muted">
-          On this page
+          Di halaman ini
         </p>
         {list}
       </aside>

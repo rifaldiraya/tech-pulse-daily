@@ -8,14 +8,14 @@ export function cn(...classes: (string | false | null | undefined)[]): string {
   return classes.filter(Boolean).join(" ");
 }
 
-const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
+const DATE_FORMATTER = new Intl.DateTimeFormat("id-ID", {
   year: "numeric",
   month: "long",
   day: "numeric",
   timeZone: "UTC",
 });
 
-const SHORT_DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
+const SHORT_DATE_FORMATTER = new Intl.DateTimeFormat("id-ID", {
   year: "numeric",
   month: "short",
   day: "numeric",
@@ -74,8 +74,9 @@ export function truncate(value: string, length = 160): string {
   return `${value.slice(0, length - 1).trimEnd()}…`;
 }
 
-export function pluralise(count: number, singular: string, plural = `${singular}s`): string {
-  return `${count} ${count === 1 ? singular : plural}`;
+/** Indonesian nouns are not inflected for plural, so the noun stays as given. */
+export function pluralise(count: number, singular: string): string {
+  return `${count} ${singular}`;
 }
 
 /** Reader-friendly byline initials for avatar chips. */

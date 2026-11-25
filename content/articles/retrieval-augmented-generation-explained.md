@@ -1,13 +1,13 @@
 ---
-title: "How Retrieval-Augmented Generation Actually Works"
+title: "Cara Kerja Retrieval-Augmented Generation Sebenarnya"
 slug: "retrieval-augmented-generation-explained"
-description: "A grounded tour of RAG pipelines, from chunking and embeddings to evaluation and the failure modes that quietly break production systems."
-category: "Artificial Intelligence"
+description: "Panduan mendasar atas pipeline RAG, dari chunking dan embedding hingga evaluasi dan mode kegagalan yang diam-diam merusak sistem produksi."
+category: "Kecerdasan Artifisial"
 tags:
   - RAG
   - LLM
-  - Embeddings
-  - Search
+  - Embedding
+  - Pencarian
 author: "TechPulse Admin"
 publishedAt: "2026-11-10"
 updatedAt: "2026-11-11"
@@ -15,43 +15,43 @@ featured: true
 popular: true
 popularRank: 1
 coverImage: "/images/articles/retrieval-augmented-generation-explained.png"
-coverImageAlt: "Abstract illustration of documents flowing into a neural network"
+coverImageAlt: "Ilustrasi abstrak dokumen mengalir ke jaringan neural"
 readingTime: 9
 draft: false
 ---
 
-# How Retrieval-Augmented Generation Actually Works
+# Cara Kerja Retrieval-Augmented Generation Sebenarnya
 
-Retrieval-augmented generation, or RAG, is often described as giving a language model "access to your documents." That description is technically true and practically misleading. A RAG system is a search engine, a prompt assembler, and a language model working together under a latency budget. When it disappoints, the cause is usually retrieval, not generation.
+Retrieval-augmented generation, atau RAG, sering digambarkan sebagai memberi model bahasa "akses ke dokumen Anda." Deskripsi itu benar secara teknis dan menyesatkan secara praktis. Sistem RAG adalah mesin pencari, penyusun prompt, dan model bahasa yang bekerja bersama di bawah anggaran latensi. Ketika ia mengecewakan, penyebabnya biasanya retrieval, bukan generation.
 
-This guide walks through the architecture as engineers actually build it, with the trade-offs that matter in production.
+Panduan ini menelusuri arsitekturnya sebagaimana engineer benar-benar membangunnya, dengan trade-off yang penting di produksi.
 
-## The pipeline, without the marketing
+## Pipeline-nya, tanpa pemasaran
 
-A typical RAG request has five stages:
+Permintaan RAG yang khas punya lima tahap:
 
-1. **Normalise the question.** Rewrite follow-ups into a standalone query and expand obvious synonyms.
-2. **Retrieve candidates.** Run lexical and vector search, then merge the result sets.
-3. **Rerank.** Score a shortlist with a cross-encoder or a smaller domain model.
-4. **Assemble context.** Select passages, deduplicate them, and attach source metadata.
-5. **Generate with citations.** Ask the model to answer only from the supplied context and to name its sources.
+1. **Normalkan pertanyaannya.** Tulis ulang pertanyaan lanjutan menjadi kueri mandiri dan perluas sinonim yang jelas.
+2. **Ambil kandidat.** Jalankan pencarian leksikal dan vektor, lalu gabungkan hasilnya.
+3. **Rerank.** Nilai daftar pendek dengan cross-encoder atau model domain yang lebih kecil.
+4. **Susun konteks.** Pilih petikan, buang duplikatnya, dan lampirkan metadata sumber.
+5. **Hasilkan dengan sitasi.** Minta model menjawab hanya dari konteks yang diberikan dan menyebut sumbernya.
 
-Each stage has a measurable failure rate. If you only evaluate the final answer, you cannot tell whether the model ignored a good passage or never received one.
+Setiap tahap punya tingkat kegagalan terukur. Jika Anda hanya mengevaluasi jawaban akhir, Anda tidak bisa membedakan apakah model mengabaikan petikan bagus atau tidak pernah menerimanya.
 
-> A RAG system is only as good as the context you hand it. Generation quality is downstream of retrieval quality.
+> Sistem RAG hanya sebaik konteks yang Anda berikan. Kualitas generation berada di hilir kualitas retrieval.
 
-## Chunking is a product decision
+## Chunking adalah keputusan produk
 
-Chunk size controls what a retrieved passage can explain. Small chunks improve precision but strip away the surrounding definitions. Large chunks preserve context but dilute the embedding and waste tokens.
+Ukuran chunk mengendalikan apa yang bisa dijelaskan sebuah petikan. Chunk kecil meningkatkan presisi tetapi mencabut definisi di sekitarnya. Chunk besar menjaga konteks tetapi mengencerkan embedding dan memboroskan token.
 
-| Strategy | Strength | Weakness |
+| Strategi | Kekuatan | Kelemahan |
 | --- | --- | --- |
-| Fixed 300-token windows | Simple, predictable cost | Splits tables and code |
-| Heading-aware sections | Keeps semantic units intact | Uneven lengths |
-| Sentence windows with overlap | Good recall on prose | Duplicate context |
-| Parent-child chunks | Precise retrieval, rich context | More index complexity |
+| Jendela tetap 300 token | Sederhana, biaya terprediksi | Memotong tabel dan kode |
+| Bagian sadar judul | Menjaga unit semantik utuh | Panjangnya tidak seragam |
+| Jendela kalimat dengan tumpang tindih | Recall baik pada prosa | Konteks duplikat |
+| Chunk induk-anak | Retrieval presisi, konteks kaya | Indeks lebih kompleks |
 
-For documentation, heading-aware chunks usually outperform fixed windows. For support tickets and chat logs, smaller windows with overlap tend to work better because the useful answer is local.
+Untuk dokumentasi, chunk sadar judul biasanya mengalahkan jendela tetap. Untuk tiket dukungan dan log obrolan, jendela lebih kecil dengan tumpang tindih cenderung lebih baik karena jawaban bergunanya bersifat lokal.
 
 ```python
 def chunk_by_heading(markdown: str, max_tokens: int = 400) -> list[dict]:
@@ -74,43 +74,43 @@ def chunk_by_heading(markdown: str, max_tokens: int = 400) -> list[dict]:
     ]
 ```
 
-Character slicing is a rough proxy for tokens. In production, measure tokens with the same tokenizer the model uses.
+Pengirisan berdasarkan karakter hanyalah proksi kasar untuk token. Di produksi, ukur token dengan tokenizer yang sama yang dipakai modelnya.
 
-## Hybrid retrieval earns its complexity
+## Retrieval hibrida membenarkan kompleksitasnya
 
-Dense embeddings are good at paraphrase. Keyword search is good at exact identifiers: error codes, product names, function signatures. Most real corpora need both.
+Embedding padat bagus untuk parafrase. Pencarian kata kunci bagus untuk pengenal persis: kode error, nama produk, tanda tangan fungsi. Sebagian besar korpus nyata butuh keduanya.
 
-A practical default is reciprocal rank fusion (RRF), which combines ranked lists without needing calibrated scores:
+Default yang praktis adalah reciprocal rank fusion (RRF), yang menggabungkan daftar berperingkat tanpa perlu skor terkalibrasi:
 
 ```text
 score(d) = Σ 1 / (k + rank_i(d))
 ```
 
-Use `k = 60` as a starting point, retrieve 50 candidates from each retriever, and rerank the top 20. This is cheap, robust, and easy to explain to the rest of the team.
+Gunakan `k = 60` sebagai titik awal, ambil 50 kandidat dari setiap retriever, dan rerank 20 teratas. Ini murah, tangguh, dan mudah dijelaskan ke anggota tim lain.
 
-## Evaluate retrieval before you tune prompts
+## Evaluasi retrieval sebelum menyetel prompt
 
-Build a small evaluation set from real questions. For each question, label the documents that contain the answer. Then measure:
+Bangun kumpulan evaluasi kecil dari pertanyaan nyata. Untuk setiap pertanyaan, tandai dokumen yang memuat jawabannya. Lalu ukur:
 
-- **Recall@k** — did the correct passage appear in the top *k* results?
-- **Mean reciprocal rank** — how high did the first correct passage rank?
-- **Answer groundedness** — does every claim map to a retrieved source?
-- **Abstention rate** — how often does the system correctly say it does not know?
+- **Recall@k** — apakah petikan yang benar muncul di *k* hasil teratas?
+- **Mean reciprocal rank** — seberapa tinggi peringkat petikan benar yang pertama?
+- **Kedasan jawaban** — apakah setiap klaim memetakan ke sumber yang diambil?
+- **Tingkat abstensi** — seberapa sering sistem dengan benar mengatakan tidak tahu?
 
-A prompt change that improves eloquence while lowering recall is not an improvement. Track the stages separately.
+Perubahan prompt yang meningkatkan kefasihan sambil menurunkan recall bukan peningkatan. Lacak setiap tahap secara terpisah.
 
-## The failure modes that matter
+## Mode kegagalan yang penting
 
-**Context dilution.** Ten mediocre passages can bury the one that matters. Reranking and a hard context budget fix more systems than a larger model.
+**Pengenceran konteks.** Sepuluh petikan biasa-biasa saja bisa mengubur satu yang penting. Reranking dan anggaran konteks yang ketat memperbaiki lebih banyak sistem daripada model yang lebih besar.
 
-**Stale indexes.** Documents change and deletions are missed. Treat ingestion as a pipeline with observability, not a one-off script.
+**Indeks basi.** Dokumen berubah dan penghapusan terlewat. Perlakukan ingestion sebagai pipeline dengan observabilitas, bukan skrip sekali jalan.
 
-**Citation theatre.** A citation that does not support the sentence is worse than no citation. Validate that quoted spans actually appear in the source.
+**Teater sitasi.** Sitasi yang tidak mendukung kalimatnya lebih buruk daripada tanpa sitasi. Validasi bahwa rentang yang dikutip benar-benar muncul di sumbernya.
 
-**Unanswerable questions.** If the corpus lacks the answer, the correct behaviour is abstention. Add an explicit instruction and test it.
+**Pertanyaan tak terjawab.** Jika korpus tidak memuat jawabannya, perilaku yang benar adalah abstensi. Tambahkan instruksi eksplisit dan ujilah.
 
-## A pragmatic starting point
+## Titik awal yang pragmatis
 
-Ship the simplest version that can be evaluated: heading-aware chunks, hybrid retrieval, RRF, a reranker, and five to ten source passages. Instrument every stage. Only then consider query rewriting, graph retrieval, or fine-tuning.
+Rilis versi paling sederhana yang bisa dievaluasi: chunk sadar judul, retrieval hibrida, RRF, satu reranker, dan lima sampai sepuluh petikan sumber. Instrumentasikan setiap tahap. Baru setelah itu pertimbangkan penulisan ulang kueri, retrieval graf, atau fine-tuning.
 
-RAG is not a feature you bolt onto a model. It is a retrieval product with a generation interface. Teams that treat it that way get answers they can defend — and users notice the difference.
+RAG bukan fitur yang Anda tempelkan ke model. Ia adalah produk retrieval dengan antarmuka generation. Tim yang memperlakukannya begitu mendapat jawaban yang bisa mereka pertahankan — dan pengguna merasakan bedanya.

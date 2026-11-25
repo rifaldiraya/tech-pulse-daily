@@ -1,40 +1,40 @@
 ---
-title: "Progressive Delivery Without the Complexity"
+title: "Progressive Delivery Tanpa Kerumitan"
 slug: "progressive-delivery-without-complexity"
-description: "Canary releases, feature flags, and automated rollback explained as a layered strategy — with the metrics and guardrails that make them trustworthy."
+description: "Canary release, feature flag, dan rollback otomatis dijelaskan sebagai strategi berlapis — dengan metrik dan guardrail yang membuatnya bisa dipercaya."
 category: "DevOps"
 tags:
   - DevOps
   - Deployment
-  - Feature Flags
-  - Observability
+  - Feature Flag
+  - Observabilitas
 author: "TechPulse Admin"
 publishedAt: "2026-10-15"
 updatedAt: "2026-10-16"
 coverImage: "/images/articles/progressive-delivery-without-complexity.png"
-coverImageAlt: "Deployment pipeline with canary traffic percentages"
+coverImageAlt: "Pipeline deployment dengan persentase trafik canary"
 readingTime: 7
 draft: false
 ---
 
-# Progressive Delivery Without the Complexity
+# Progressive Delivery Tanpa Kerumitan
 
-Deployment used to be binary: the new version replaced the old one, and you hoped. Progressive delivery replaces hope with a sequence of controlled exposures. It does not require a service mesh, a platform team, or a dozen tools.
+Dulu deployment bersifat biner: versi baru menggantikan yang lama, dan Anda berharap. Progressive delivery menggantikan harapan dengan rangkaian paparan terkendali. Ia tidak membutuhkan service mesh, tim platform, atau selusin alat.
 
-The core idea is simple: expose a change to a small audience, observe, and expand only when the signals are healthy.
+Gagasan intinya sederhana: paparkan perubahan ke audiens kecil, amati, dan perluas hanya ketika sinyalnya sehat.
 
-## Separate deployment from release
+## Pisahkan deployment dari release
 
-Deployment puts code on servers. Release exposes behaviour to users. Confusing the two forces unnecessary risk.
+Deployment menaruh kode di server. Release memaparkan perilaku ke pengguna. Mencampur keduanya memaksakan risiko yang tidak perlu.
 
-- **Deploy** behind a flag with the feature off.
-- **Release** to internal users, then a small percentage, then everyone.
+- **Deploy** di balik flag dengan fitur mati.
+- **Release** ke pengguna internal, lalu persentase kecil, lalu semua orang.
 
-This separation lets you test the artefact in production without changing the user experience. It also makes rollback a configuration change rather than a redeploy.
+Pemisahan ini memungkinkan Anda menguji artefaknya di produksi tanpa mengubah pengalaman pengguna. Ia juga membuat rollback menjadi perubahan konfigurasi alih-alih deploy ulang.
 
-## Layer one: health-gated rollout
+## Lapis pertama: rollout bergerbang kesehatan
 
-Before canaries, ensure the new version can start and serve traffic. Readiness probes, startup probes, and a smoke test are the foundation.
+Sebelum canary, pastikan versi baru bisa start dan melayani trafik. Readiness probe, startup probe, dan smoke test adalah fondasinya.
 
 ```yaml
 readinessProbe:
@@ -45,89 +45,89 @@ readinessProbe:
   failureThreshold: 3
 ```
 
-A readiness endpoint should check dependencies that are required to serve traffic, without becoming a fragile checklist of every downstream service.
+Endpoint readiness harus memeriksa dependensi yang diperlukan untuk melayani trafik, tanpa menjadi daftar periksa rapuh atas setiap layanan hilir.
 
-## Layer two: canary by traffic
+## Lapis kedua: canary berdasarkan trafik
 
-Send a small share of traffic to the new version and compare it with the baseline. Start at 1–5%, then increase in steps.
+Kirim sebagian kecil trafik ke versi baru dan bandingkan dengan baseline. Mulai dari 1–5%, lalu naikkan bertahap.
 
-The important part is the comparison. Define signals before the rollout:
+Bagian pentingnya adalah perbandingan. Tetapkan sinyal sebelum rollout:
 
-| Signal | Example guardrail |
+| Sinyal | Contoh guardrail |
 | --- | --- |
-| Error rate | New version < baseline + 0.5% |
-| Latency p95 | New version < baseline + 15% |
-| Saturation | CPU and memory within limits |
-| Business metric | Conversion or signup rate not worse |
+| Tingkat error | Versi baru < baseline + 0,5% |
+| Latensi p95 | Versi baru < baseline + 15% |
+| Saturasi | CPU dan memori dalam batas |
+| Metrik bisnis | Konversi atau tingkat pendaftaran tidak memburuk |
 
-Automate promotion and rollback where possible. A human watching a dashboard at 2 a.m. is not a strategy.
+Otomatiskan promosi dan rollback bila memungkinkan. Manusia yang menatap dasbor pukul dua pagi bukanlah strategi.
 
-## Layer three: feature flags
+## Lapis ketiga: feature flag
 
-Flags decouple release from deploy and allow targeting by cohort. They are also a source of debt if left unchecked.
+Flag memisahkan release dari deploy dan memungkinkan penargetan per kohort. Ia juga sumber utang jika dibiarkan tanpa kendali.
 
-Good flag hygiene:
+Higiene flag yang baik:
 
-1. Every flag has an owner and an expiry date.
-2. Flags default to off in production.
-3. Removal is part of the definition of done.
-4. Flag evaluation is logged for debugging.
-5. Critical paths do not depend on a remote flag service being available.
+1. Setiap flag punya pemilik dan tanggal kedaluwarsa.
+2. Flag default mati di produksi.
+3. Penghapusan adalah bagian dari definisi selesai.
+4. Evaluasi flag dicatat untuk debugging.
+5. Jalur kritis tidak bergantung pada ketersediaan layanan flag jarak jauh.
 
-Avoid using flags as a permanent configuration system. They are temporary switches, not a database.
+Hindari memakai flag sebagai sistem konfigurasi permanen. Ia sakelar sementara, bukan basis data.
 
-## Rollback must be boring
+## Rollback harus membosankan
 
-A rollback plan that has never been exercised is a rumour. Test it in staging and, where safe, in production with a no-op change.
+Rencana rollback yang tidak pernah dilatih hanyalah kabar burung. Ujilah di staging dan, bila aman, di produksi dengan perubahan no-op.
 
-Rollback options, in order of speed:
+Opsi rollback, berurutan menurut kecepatan:
 
-1. Turn the feature flag off.
-2. Shift traffic back to the previous version.
-3. Redeploy the previous artefact.
-4. Roll forward with a fix.
+1. Matikan feature flag-nya.
+2. Alihkan trafik kembali ke versi sebelumnya.
+3. Deploy ulang artefak sebelumnya.
+4. Roll forward dengan perbaikan.
 
-The first option should almost always be available. Design migrations so the old and new versions can run simultaneously.
+Opsi pertama hampir selalu harus tersedia. Rancang migrasi agar versi lama dan baru bisa berjalan bersamaan.
 
-> If a database migration prevents rollback, you have a one-way deployment, not a progressive one.
+> Jika migrasi basis data menghalangi rollback, Anda punya deployment satu arah, bukan progressive.
 
-## Observability is the control plane
+## Observabilitas adalah control plane-nya
 
-Progressive delivery depends on trustworthy telemetry. At minimum, track request rate, error rate, latency, saturation, and one business signal — sliced by version.
+Progressive delivery bergantung pada telemetri yang bisa dipercaya. Minimal, lacak laju permintaan, tingkat error, latensi, saturasi, dan satu sinyal bisnis — diiris per versi.
 
-Use consistent labels so comparisons are possible:
+Gunakan label yang konsisten agar perbandingan mungkin:
 
 ```text
 http_requests_total{service="checkout",version="v42",status="500"}
 ```
 
-Cardinality is a real risk. Avoid user IDs and unbounded request parameters as labels. Use exemplars or traces for high-cardinality debugging.
+Kardinalitas adalah risiko nyata. Hindari user ID dan parameter permintaan tak terbatas sebagai label. Gunakan exemplar atau trace untuk debugging kardinalitas tinggi.
 
-## Keep the pipeline simple
+## Jaga pipeline-nya sederhana
 
-A workable setup can be small:
+Pengaturan yang bisa bekerja bisa kecil:
 
-1. Build an immutable artefact.
-2. Deploy to a canary pool.
-3. Run smoke tests.
-4. Compare guardrail metrics for a fixed window.
-5. Promote or roll back automatically.
-6. Remove the flag after full release.
+1. Build artefak imutabel.
+2. Deploy ke kolam canary.
+3. Jalankan smoke test.
+4. Bandingkan metrik guardrail untuk jendela waktu tetap.
+5. Promosikan atau rollback otomatis.
+6. Hapus flag setelah rilis penuh.
 
-You can implement this with a CI pipeline, a load balancer, and a metrics query. A service mesh adds capability, not magic.
+Anda bisa mengimplementasikannya dengan pipeline CI, load balancer, dan satu kueri metrik. Service mesh menambah kemampuan, bukan sihir.
 
-## Common failure modes
+## Mode kegagalan yang umum
 
-**Canary with no traffic.** A 1% canary on a low-traffic service may see ten requests. Wait for statistical significance or use a feature flag with synthetic tests.
+**Canary tanpa trafik.** Canary 1% pada layanan berlalu lintas rendah mungkin hanya melihat sepuluh permintaan. Tunggu signifikansi statistik atau gunakan feature flag dengan tes sintetis.
 
-**Metrics that mix versions.** If your dashboard aggregates all instances, a canary regression hides in the average. Always slice by version.
+**Metrik yang mencampur versi.** Jika dasbor Anda mengagregasi semua instance, regresi canary tersembunyi di rata-rata. Selalu iris per versi.
 
-**Flags that never die.** Treat stale flags as bugs. Report on flags older than 90 days.
+**Flag yang tidak pernah mati.** Perlakukan flag basi sebagai bug. Laporkan flag yang lebih tua dari 90 hari.
 
-**Rollback that loses data.** Migrations must be backward compatible. Add columns before using them; remove them later.
+**Rollback yang kehilangan data.** Migrasi harus kompatibel ke belakang. Tambahkan kolom sebelum dipakai; hapus kemudian.
 
-## Start with one service
+## Mulai dari satu layanan
 
-Pick a service with good tests and clear metrics. Add a canary stage, define three guardrails, and practise a rollback. Then expand.
+Pilih layanan dengan tes bagus dan metrik jelas. Tambahkan tahap canary, tetapkan tiga guardrail, dan latih rollback. Lalu perluas.
 
-Progressive delivery is not about tooling sophistication. It is about making exposure reversible and evidence-based. Teams that master that reduce both incident frequency and incident duration — without adding a platform roadmap.
+Progressive delivery bukan soal kecanggihan perkakas. Ia soal membuat paparan bisa dibalik dan berbasis bukti. Tim yang menguasainya mengurangi frekuensi dan durasi insiden — tanpa menambah roadmap platform.

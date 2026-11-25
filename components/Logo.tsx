@@ -6,7 +6,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <Link
       href="/"
-      aria-label="TechPulse home"
+      aria-label="Beranda TechPulse"
       className={cn(
         "group inline-flex items-center gap-2.5 rounded-md focus-visible:outline-offset-4",
         className,

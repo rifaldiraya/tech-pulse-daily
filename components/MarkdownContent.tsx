@@ -13,7 +13,7 @@ export function MarkdownContent({ html, className }: MarkdownContentProps) {
   if (!html) {
     return (
       <p className="rounded-xl border border-dashed border-hairline bg-subtle p-6 text-sm text-muted">
-        This article does not have any content yet.
+        Artikel ini belum memiliki konten.
       </p>
     );
   }

@@ -24,7 +24,7 @@ export function ArticleGrid({
   if (articles.length === 0) {
     return (
       <p className="rounded-xl border border-dashed border-hairline bg-subtle px-6 py-10 text-center text-sm text-muted">
-        No articles have been published in this section yet.
+        Belum ada artikel yang diterbitkan di rubrik ini.
       </p>
     );
   }

@@ -1,42 +1,42 @@
 ---
-title: "React State in 2026: Choosing the Right Tool"
+title: "State di React 2026: Memilih Alat yang Tepat"
 slug: "react-state-choosing-the-right-tool"
-description: "Local state, URL state, server state, and shared client state are different problems. A decision framework for keeping React applications predictable."
-category: "React Ecosystem"
+description: "State lokal, state URL, state server, dan state klien bersama adalah masalah berbeda. Kerangka keputusan untuk menjaga aplikasi React tetap bisa diprediksi."
+category: "Ekosistem React"
 tags:
   - React
-  - State Management
-  - Architecture
+  - Manajemen State
+  - Arsitektur
   - TypeScript
 author: "TechPulse Admin"
 publishedAt: "2026-11-04"
 updatedAt: "2026-11-05"
 coverImage: "/images/articles/react-state-choosing-the-right-tool.png"
-coverImageAlt: "Layered diagram representing different kinds of application state"
+coverImageAlt: "Diagram berlapis yang mewakili berbagai jenis state aplikasi"
 readingTime: 7
 draft: false
 ---
 
-# React State in 2026: Choosing the Right Tool
+# State di React 2026: Memilih Alat yang Tepat
 
-React applications rarely suffer from a lack of state management options. They suffer from putting the wrong state in the wrong place. A filter that belongs in the URL ends up in a context; a server response gets copied into a global store; a modal's open flag becomes a public API.
+Aplikasi React jarang menderita karena kurang pilihan manajemen state. Mereka menderita karena menempatkan state yang salah di tempat yang salah. Filter yang seharusnya ada di URL berakhir di context; respons server disalin ke store global; flag buka-tutup modal menjadi API publik.
 
-The fix is not another library. It is a short classification exercise before writing any state code.
+Perbaikannya bukan library lain. Ia adalah latihan klasifikasi singkat sebelum menulis kode state apa pun.
 
-## Four kinds of state
+## Empat jenis state
 
-Most application state falls into one of four buckets:
+Sebagian besar state aplikasi jatuh ke salah satu dari empat keranjang:
 
-1. **Local UI state** — a dropdown is open, a tab is selected.
-2. **URL state** — search terms, filters, pagination, sort order.
-3. **Server state** — data owned by an API, with its own lifecycle.
-4. **Shared client state** — drafts, selections, and workflows spanning components.
+1. **State UI lokal** — dropdown terbuka, tab dipilih.
+2. **State URL** — kata pencarian, filter, paginasi, urutan.
+3. **State server** — data milik API, dengan siklus hidupnya sendiri.
+4. **State klien bersama** — draf, pilihan, dan alur kerja yang melintasi komponen.
 
-Each has a natural home. Mixing them creates synchronisation bugs that no amount of memoisation will fix.
+Masing-masing punya rumah alaminya. Mencampurnya menciptakan bug sinkronisasi yang tidak bisa diperbaiki memoisation sebanyak apa pun.
 
-## Local state should stay local
+## State lokal sebaiknya tetap lokal
 
-If only one component and its children need a value, use `useState` or `useReducer`. Do not lift it "just in case". Lifting state is cheap later; debugging unnecessary global state is not.
+Jika hanya satu komponen dan anak-anaknya yang butuh sebuah nilai, gunakan `useState` atau `useReducer`. Jangan angkat ke atas "untuk berjaga-jaga". Mengangkat state nanti itu murah; men-debug state global yang tidak perlu tidak.
 
 ```tsx
 function Disclosure({ title, children }: { title: string; children: React.ReactNode }) {
@@ -57,48 +57,48 @@ function Disclosure({ title, children }: { title: string; children: React.ReactN
 }
 ```
 
-`useReducer` is a better fit when transitions have names and rules. A reducer makes invalid states harder to represent and gives you a testable pure function.
+`useReducer` lebih cocok ketika transisinya punya nama dan aturan. Reducer membuat state tidak valid lebih sulit direpresentasikan dan memberi Anda fungsi murni yang bisa diuji.
 
-## URL state is underrated
+## State URL kurang dihargai
 
-Filters, search queries, and pagination should usually live in the URL. Benefits are immediate:
+Filter, kueri pencarian, dan paginasi biasanya harus hidup di URL. Manfaatnya langsung terasa:
 
-- Links are shareable.
-- Back and forward behave correctly.
-- Server components can read the same state.
-- Analytics can measure real user intent.
+- Tautannya bisa dibagikan.
+- Tombol kembali dan maju berperilaku benar.
+- Komponen server bisa membaca state yang sama.
+- Analitik bisa mengukur niat pengguna yang sebenarnya.
 
-In the App Router, read `searchParams` on the server and update the URL with the router on the client. Avoid copying URL state into React state and syncing it back; pick one source of truth.
+Di App Router, baca `searchParams` di server dan perbarui URL dengan router di klien. Hindari menyalin state URL ke state React lalu menyinkronkannya balik; pilih satu sumber kebenaran.
 
-> If a user would expect a refresh to preserve it, it probably belongs in the URL.
+> Jika pengguna mengharapkan refresh mempertahankannya, ia mungkin memang milik URL.
 
-## Server state is not global state
+## State server bukan state global
 
-Data fetched from an API has concerns that a plain store ignores: caching, revalidation, background refresh, request deduplication, and error retries. Treat it as a separate category.
+Data yang diambil dari API punya persoalan yang diabaikan store biasa: caching, revalidasi, penyegaran latar belakang, deduplikasi permintaan, dan retry error. Perlakukan sebagai kategori terpisah.
 
-With server components, much of this disappears. Fetch on the server, render HTML, and use client-side fetching only for genuinely interactive data. When you do need a client cache, choose a tool designed for server state rather than hand-rolling one in a context.
+Dengan komponen server, banyak dari ini menghilang. Ambil data di server, render HTML, dan gunakan pengambilan sisi klien hanya untuk data yang benar-benar interaktif. Ketika Anda memang butuh cache klien, pilih alat yang dirancang untuk state server alih-alih membuatnya sendiri di dalam context.
 
-## Shared client state has a high bar
+## State klien bersama punya ambang tinggi
 
-Global state is justified when distant components edit the same model: a multi-step editor, a shopping cart, a canvas with toolbars. Even then, prefer the smallest primitive that works.
+State global dibenarkan ketika komponen yang berjauhan menyunting model yang sama: editor bertahap, keranjang belanja, kanvas dengan toolbar. Bahkan saat itu, pilih primitif terkecil yang bekerja.
 
-| Need | Default choice |
+| Kebutuhan | Pilihan default |
 | --- | --- |
-| Toggle inside one component | `useState` |
-| Related transitions | `useReducer` |
-| Deep prop drilling of static config | Context |
-| Filters and pagination | URL search params |
-| Remote data cache | Server components or a query library |
-| Cross-page workflow | Small external store |
+| Toggle di dalam satu komponen | `useState` |
+| Transisi yang saling terkait | `useReducer` |
+| Konfigurasi statis yang dioper dalam | Context |
+| Filter dan paginasi | Search params URL |
+| Cache data jarak jauh | Komponen server atau library query |
+| Alur kerja lintas halaman | Store eksternal kecil |
 
-Context is a dependency injection mechanism, not a performance optimisation. Every consumer re-renders when the context value changes, so split contexts by update frequency.
+Context adalah mekanisme injeksi dependensi, bukan optimasi performa. Setiap konsumen re-render ketika nilai context berubah, jadi pisahkan context berdasarkan frekuensi pembaruan.
 
-## Model states, not booleans
+## Modelkan state, bukan boolean
 
-A common source of bugs is a cluster of booleans that can contradict each other:
+Sumber bug yang umum adalah sekelompok boolean yang bisa saling bertentangan:
 
 ```ts
-// Easy to get wrong
+// Mudah salah
 type RequestState = {
   isLoading: boolean;
   isError: boolean;
@@ -106,7 +106,7 @@ type RequestState = {
 };
 ```
 
-A discriminated union makes impossible states impossible:
+Union terdiskriminasi membuat state yang mustahil menjadi mustahil:
 
 ```ts
 type RequestState =
@@ -116,11 +116,11 @@ type RequestState =
   | { status: "success"; data: User };
 ```
 
-The compiler now forces every consumer to handle each case. This is one of the highest-leverage refactors in a React codebase.
+Kompiler kini memaksa setiap konsumen menangani tiap kasus. Ini salah satu refactor dengan daya ungkit tertinggi di basis kode React.
 
-## Derive instead of synchronise
+## Turunkan, jangan sinkronkan
 
-If a value can be computed from existing state, compute it during render. `useEffect` that copies state into other state is a smell: it adds a render, can flicker, and creates two sources of truth.
+Jika sebuah nilai bisa dihitung dari state yang ada, hitung saat render. `useEffect` yang menyalin state ke state lain adalah bau: ia menambah satu render, bisa berkedip, dan menciptakan dua sumber kebenaran.
 
 ```tsx
 const visibleArticles = useMemo(
@@ -129,15 +129,15 @@ const visibleArticles = useMemo(
 );
 ```
 
-`useMemo` is for expensive derivations, not correctness. Simple filters can run on every render without harm.
+`useMemo` untuk derivasi yang mahal, bukan untuk kebenaran. Filter sederhana bisa dijalankan setiap render tanpa masalah.
 
-## A decision checklist
+## Daftar periksa keputusan
 
-- Can this state be derived? Then do not store it.
-- Should it survive a refresh? Put it in the URL.
-- Is it owned by a server? Fetch it on the server.
-- Does only one subtree care? Keep it local.
-- Does it coordinate distant editors? Use a small store with explicit actions.
-- Can invalid combinations exist? Replace booleans with a union.
+- Bisakah state ini diturunkan? Maka jangan simpan.
+- Haruskah ia bertahan setelah refresh? Taruh di URL.
+- Apakah ia milik server? Ambil di server.
+- Apakah hanya satu subtree yang peduli? Biarkan lokal.
+- Apakah ia mengoordinasikan editor yang berjauhan? Gunakan store kecil dengan aksi eksplisit.
+- Bisakah kombinasi tidak valid muncul? Ganti boolean dengan union.
 
-State management is mostly placement. Put each piece where it naturally belongs, and the libraries become implementation details rather than architectural decisions.
+Manajemen state sebagian besar soal penempatan. Taruh setiap bagian di tempat yang alaminya, dan library menjadi detail implementasi alih-alih keputusan arsitektur.

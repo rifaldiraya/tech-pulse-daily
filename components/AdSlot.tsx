@@ -78,7 +78,7 @@ interface AdSlotProps {
 }
 
 /** Fixed-size banner (300x250, or an explicit size when needed). */
-export function AdSlot({ unit, label = "Advertisement", className }: AdSlotProps) {
+export function AdSlot({ unit, label = "Iklan", className }: AdSlotProps) {
   const config = AD_UNITS[unit];
   if (!config.key) return null;
 
@@ -97,7 +97,7 @@ export function AdSlot({ unit, label = "Advertisement", className }: AdSlotProps
  * hidden size never counts as a served impression.
  */
 export function LeaderboardAd({
-  label = "Advertisement",
+  label = "Iklan",
   className,
 }: {
   label?: string;

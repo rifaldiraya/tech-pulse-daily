@@ -18,18 +18,18 @@ export default function ErrorBoundary({
     <div className="container-page py-20 sm:py-28">
       <div className="mx-auto max-w-xl text-center">
         <p className="font-mono text-sm font-bold uppercase tracking-[0.2em] text-brand">
-          Something went wrong
+          Terjadi kesalahan
         </p>
         <h1 className="mt-3 text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
-          This page hit an unexpected error.
+          Halaman ini mengalami kesalahan tak terduga.
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-muted">
-          The rest of the site should still work. Try loading this page again. If
-          the problem persists, the article data may need to be rebuilt.
+          Bagian situs lainnya seharusnya masih berfungsi. Coba muat ulang halaman
+          ini. Jika masalah berlanjut, data artikel mungkin perlu dibangun ulang.
         </p>
         {error.digest ? (
           <p className="mt-3 font-mono text-xs text-muted">
-            Reference: {error.digest}
+            Referensi: {error.digest}
           </p>
         ) : null}
         <button
@@ -38,7 +38,7 @@ export default function ErrorBoundary({
           className="mt-7 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-strong"
         >
           <RotateCcw className="size-4" aria-hidden="true" />
-          Try again
+          Coba lagi
         </button>
       </div>
     </div>

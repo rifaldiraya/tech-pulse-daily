@@ -1,98 +1,98 @@
 ---
-title: "When Capacity Disappears: Designing Systems That Degrade Instead of Collapse"
+title: "Ketika Kapasitas Hilang: Merancang Sistem yang Melemah, Bukan Runtuh"
 slug: "cloud-capacity-failure-design"
-description: "Microsoft's outage was a capacity problem, not a traffic problem. That distinction changes how you design load shedding, backpressure and recovery."
+description: "Gangguan Microsoft adalah masalah kapasitas, bukan masalah trafik. Perbedaan itu mengubah cara Anda merancang load shedding, backpressure, dan pemulihan."
 category: "DevOps"
 tags:
-  - Reliability
-  - Capacity Planning
-  - Incident Response
-  - Graceful Degradation
+  - Keandalan
+  - Perencanaan Kapasitas
+  - Respons Insiden
+  - Degradasi Anggun
   - SRE
 author: "TechPulse Admin"
 publishedAt: "2026-11-15"
 featured: true
 coverImage: "/images/articles/cloud-capacity-failure-design.png"
-coverImageAlt: "Risograph illustration of a server rack shedding load, printed in navy and orange on cream paper"
+coverImageAlt: "Ilustrasi risograf rak server yang melepaskan beban, dicetak biru laut dan oranye di atas kertas krem"
 readingTime: 9
 draft: false
 ---
 
-# When Capacity Disappears: Designing Systems That Degrade Instead of Collapse
+# Ketika Kapasitas Hilang: Merancang Sistem yang Melemah, Bukan Runtuh
 
-On Thursday afternoon, Microsoft told customers its productivity cloud was under elevated load. Hours later the company corrected itself: the load was not more people, it was fewer servers. "The elevated load isn't driven by an increase in traffic, but by a number of servers being unexpectedly unavailable," the advisory said, straining the infrastructure that remained.
+Pada Kamis sore, Microsoft memberi tahu pelanggan bahwa cloud produktivitas mereka berada di bawah beban tinggi. Beberapa jam kemudian perusahaan mengoreksi diri: bebannya bukan lebih banyak orang, melainkan lebih sedikit server. "Beban tinggi ini bukan disebabkan peningkatan trafik, melainkan sejumlah server yang tiba-tiba tidak tersedia," kata pengumumannya, membebani infrastruktur yang tersisa.
 
-That revision deserves more attention than the outage timeline. A traffic spike and a capacity loss look identical from the outside — latency climbs, errors spread, queues grow — but they demand opposite responses. Traffic you can shed, because the capacity is still there, waiting. Capacity you cannot shed your way out of, because the thing you would shed onto is gone too.
+Koreksi itu layak mendapat perhatian lebih daripada kronologi gangguannya. Lonjakan trafik dan hilangnya kapasitas tampak identik dari luar — latensi naik, error menyebar, antrean tumbuh — tetapi keduanya menuntut respons yang berlawanan. Trafik bisa Anda buang, karena kapasitasnya masih ada, menunggu. Kapasitas tidak bisa Anda buang jalan keluarnya, karena tempat Anda membuangnya juga hilang.
 
-Most systems are designed for the first case and quietly assume the second never happens.
+Sebagian besar sistem dirancang untuk kasus pertama dan diam-diam mengasumsikan yang kedua tidak pernah terjadi.
 
-## The assumption that breaks first
+## Asumsi yang pertama patah
 
-"Elastic" is the word the industry uses for cloud capacity, and it is accurate only under conditions nobody writes down:
+"Elastis" adalah kata yang dipakai industri untuk kapasitas cloud, dan itu akurat hanya dalam kondisi yang tidak pernah ditulis siapa pun:
 
-- the control plane that launches replacements is healthy
-- quota and address space are available in the target zone
-- the machine image, package registry and secret store still answer
-- the dependency graph behind the service is not degraded in the same way
+- control plane yang meluncurkan pengganti dalam keadaan sehat
+- kuota dan ruang alamat tersedia di zona target
+- image mesin, registri paket, dan penyimpanan rahasia masih menjawab
+- graf dependensi di belakang layanan tidak terdegradasi dengan cara yang sama
 
-When a slice of the fleet disappears at once, those conditions fail together. Autoscaling sends a request into the system that is already struggling. Replacement nodes boot, pull images, register with service discovery and warm their caches — which is work, not capacity. The fleet shrinks faster than it can heal, and every recovery action competes with the traffic it is trying to serve.
+Ketika sebagian armada hilang sekaligus, kondisi-kondisi itu gagal bersamaan. Autoscaling mengirim permintaan ke sistem yang sudah kepayahan. Node pengganti boot, menarik image, mendaftar ke service discovery, dan memanaskan cache — itu pekerjaan, bukan kapasitas. Armada menyusut lebih cepat daripada kemampuannya pulih, dan setiap tindakan pemulihan bersaing dengan trafik yang coba dilayaninya.
 
-There is a second asymmetry. A traffic spike is bounded: the campaign ends, the game launches, the television ad finishes, and pressure falls. Capacity loss has no end date until someone finds the fault and reverses it. Systems tuned for short spikes are usually tuned to wait things out. That instinct is fatal here, because waiting is what drains the queues.
+Ada asimetri kedua. Lonjakan trafik terbatas: kampanyenya berakhir, game-nya rilis, iklan televisinya selesai, dan tekanannya turun. Hilangnya kapasitas tidak punya tanggal akhir sampai seseorang menemukan kerusakannya dan membalikkannya. Sistem yang disetel untuk lonjakan pendek biasanya disetel untuk menunggu sampai keadaan membaik. Naluri itu fatal di sini, karena menunggu justru yang menguras antrean.
 
-## Four ways capacity loss becomes an outage
+## Empat cara kapasitas hilang menjadi gangguan
 
-| Failure mode | What it looks like | Why it compounds |
+| Mode kegagalan | Tampilannya | Mengapa ia berlipat |
 | --- | --- | --- |
-| Quota exhaustion | New instances fail to schedule; `InsufficientCapacity` errors | The replacement path is blocked exactly when needed |
-| Dependency saturation | Shared identity, storage or DNS layer slows for every caller | Blast radius grows beyond the failed component |
-| Retry amplification | Error rates climb faster than actual failure | Clients multiply load by retrying in sync |
-| Recovery debt | Queues, caches and connection pools all refill at once | The fix generates the next incident |
+| Kuota habis | Instance baru gagal dijadwalkan; error `InsufficientCapacity` | Jalur penggantian terblokir tepat saat dibutuhkan |
+| Saturasi dependensi | Lapisan identitas, penyimpanan, atau DNS bersama melambat bagi semua pemanggil | Radius dampak melebihi komponen yang gagal |
+| Amplifikasi retry | Tingkat error naik lebih cepat daripada kegagalan sebenarnya | Klien melipatgandakan beban dengan mencoba ulang serempak |
+| Utang pemulihan | Antrean, cache, dan connection pool mengisi ulang bersamaan | Perbaikannya menghasilkan insiden berikutnya |
 
-### Quota and control-plane exhaustion
+### Kuota dan kehabisan control plane
 
-Every cloud account has ceilings: vCPU quotas, IP addresses, disk IOPS, load balancer limits, API rate limits on the control plane itself. They are invisible until you need them at scale. An autoscaling group that must replace 40% of its capacity in ten minutes will discover every one of those ceilings at the same time.
+Setiap akun cloud punya plafon: kuota vCPU, alamat IP, IOPS disk, batas load balancer, batas laju API pada control plane itu sendiri. Semuanya tak terlihat sampai Anda membutuhkannya dalam skala. Autoscaling group yang harus mengganti 40% kapasitasnya dalam sepuluh menit akan menemukan setiap plafon itu pada saat bersamaan.
 
-The fix is boring and must happen in advance: pre-warm capacity, keep a headroom buffer sized to your worst single-zone loss, and raise quotas before the incident. Check them quarterly. A quota increase is a five-minute change on a quiet Tuesday and an impossible one during an outage.
+Perbaikannya membosankan dan harus dilakukan di muka: panaskan kapasitas lebih dulu, pertahankan buffer headroom seukuran kehilangan satu zona terburuk Anda, dan naikkan kuota sebelum insiden. Periksa tiap kuartal. Kenaikan kuota adalah perubahan lima menit pada Selasa yang tenang dan hal mustahil saat gangguan.
 
-### Dependency saturation
+### Saturasi dependensi
 
-Large SaaS outages are rarely one broken feature. They are shared dependencies — identity, directory, storage, networking, deployment pipelines — behaving badly for everyone at once. Microsoft 365 is dozens of services authenticating against the same layers, which is why customers experience a partial failure as "everything is down."
+Gangguan SaaS besar jarang berupa satu fitur yang rusak. Itu adalah dependensi bersama — identitas, direktori, penyimpanan, jaringan, pipeline deployment — yang berperilaku buruk bagi semua orang sekaligus. Microsoft 365 adalah puluhan layanan yang mengautentikasi ke lapisan yang sama, itulah sebab pelanggan mengalami kegagalan sebagian sebagai "semuanya mati."
 
-Map the shared dependencies your own services inherit. If your incident tooling, your status page and your authentication all live behind the same provider, they are one dependency, not three.
+Petakan dependensi bersama yang diwarisi layanan Anda sendiri. Jika perkakas insiden Anda, halaman status Anda, dan autentikasi Anda semuanya berada di belakang penyedia yang sama, mereka adalah satu dependensi, bukan tiga.
 
-### Retry amplification
+### Amplifikasi retry
 
-Retries are the most common way a small capacity problem becomes a total one. A client with three retries and no jitter multiplies failing requests by four, in lockstep, at the precise moment the server has the least room to absorb them.
+Retry adalah cara paling umum masalah kapasitas kecil menjadi total. Klien dengan tiga retry tanpa jitter melipatgandakan permintaan yang gagal menjadi empat kali, serempak, tepat pada saat server punya ruang paling sedikit untuk menyerapnya.
 
-Retries are only safe when three things hold: the operation is idempotent, the retry budget is bounded, and the delay is jittered. If any of those is missing, retries are a load generator you shipped.
+Retry hanya aman ketika tiga hal berlaku: operasinya idempoten, anggaran retry-nya terbatas, dan jedanya diberi jitter. Jika salah satunya hilang, retry adalah pembangkit beban yang Anda kirim ke produksi.
 
-### Queue growth and recovery debt
+### Pertumbuhan antrean dan utang pemulihan
 
-Queues preserve work during a failure, which is why they are useful — and why they hide the size of the problem. Exchange kept accepting mail while mailbox servers were unreachable, extended its delivery timeout to 48 hours, and users eventually received delayed messages in bursts. The queue did its job. It also converted an availability incident into a multi-day backlog.
+Antrean menjaga pekerjaan selama kegagalan, itulah gunanya — dan itulah sebabnya ia menyembunyikan besarnya masalah. Exchange tetap menerima surat saat server mailbox tidak terjangkau, memperpanjang timeout pengirimannya menjadi 48 jam, dan pengguna akhirnya menerima pesan tertunda secara bergelombang. Antreannya bekerja. Ia juga mengubah insiden ketersediaan menjadi tumpukan selama berhari-hari.
 
-The arithmetic is unforgiving. If a queue grows at 1,000 messages per second and drains at 700, it is not "catching up slowly"; it is losing ground by 300 per second, and the drain rate falls further as the workers that process it compete with reconnecting clients.
+Aritmetikanya tidak kenal ampun. Jika antrean tumbuh 1.000 pesan per detik dan terkuras 700, ia bukan "menyusul perlahan"; ia kehilangan 300 per detik, dan laju pengurasannya turun lebih jauh saat worker yang memprosesnya bersaing dengan klien yang menyambung ulang.
 
-## Give the system a behaviour at every capacity level
+## Beri sistem perilaku di setiap tingkat kapasitas
 
-The organising principle is simple: your system should have a defined, deliberate behaviour at 100% of capacity, 60%, 30% — not just at "enough." Most teams have only designed the last one.
+Prinsip pengorganisasiannya sederhana: sistem Anda harus punya perilaku yang jelas dan disengaja pada 100% kapasitas, 60%, 30% — bukan hanya pada "cukup." Sebagian besar tim hanya merancang yang terakhir.
 
-Start by naming tiers explicitly. A useful default:
+Mulailah dengan menamai tingkatannya secara eksplisit. Default yang berguna:
 
-| Tier | Examples | Behaviour when capacity is short |
+| Tingkat | Contoh | Perilaku saat kapasitas kurang |
 | --- | --- | --- |
-| Safety-critical | Authentication, payments, audit writes | Never shed; reserve capacity |
-| Revenue | Checkout, search, core API reads | Degrade quality, keep serving |
-| Interactive | Recommendations, avatars, activity feeds | Serve stale or omit |
-| Background | Analytics, indexing, thumbnail generation | Pause entirely |
+| Kritis keselamatan | Autentikasi, pembayaran, penulisan audit | Jangan pernah dibuang; cadangkan kapasitas |
+| Pendapatan | Checkout, pencarian, pembacaan API inti | Turunkan kualitas, tetap layani |
+| Interaktif | Rekomendasi, avatar, feed aktivitas | Sajikan versi basi atau hilangkan |
+| Latar belakang | Analitik, pengindeksan, pembuatan thumbnail | Jeda sepenuhnya |
 
-Write the table down, get the business to agree to it, and then make the code honour it. A tier document nobody implemented is a wish.
+Tuliskan tabelnya, dapatkan persetujuan bisnis, lalu buat kodenya mematuhinya. Dokumen tingkat yang tidak diimplementasikan siapa pun hanyalah harapan.
 
-### Load shedding by tier
+### Load shedding per tingkat
 
-Shedding has to happen at the edge and per tier, not from a shared pool where an analytics job can starve checkout. Concurrency limits per route are the cheapest control you have:
+Pembuangan beban harus terjadi di tepi dan per tingkat, bukan dari kolam bersama di mana pekerjaan analitik bisa membuat checkout kelaparan. Batas konkurensi per rute adalah kontrol termurah yang Anda miliki:
 
 ```nginx
-# Ingress: protect checkout even when the fleet is smaller than usual
+# Ingress: lindungi checkout bahkan saat armada lebih kecil dari biasanya
 limit_conn_zone $binary_remote_addr zone=per_client:10m;
 limit_req_zone  $binary_remote_addr zone=per_client_rps:10m rate=20r/s;
 
@@ -104,92 +104,92 @@ server {
 
         proxy_read_timeout 15s;
         proxy_next_upstream error timeout http_502 http_503;
-        proxy_next_upstream_tries 2;   # bounded retries, never a storm
+        proxy_next_upstream_tries 2;   # retry terbatas, jangan pernah badai
         proxy_pass http://checkout_upstream;
     }
 }
 ```
 
-Return `429` with `Retry-After` and jittered delay hints. A fast, honest rejection is kinder than a request that occupies a worker for thirty seconds before timing out, and it gives the client something to obey.
+Kembalikan `429` dengan `Retry-After` dan petunjuk jeda berjitter. Penolakan yang cepat dan jujur lebih baik daripada permintaan yang menempati worker selama tiga puluh detik sebelum timeout, dan ia memberi klien sesuatu untuk dipatuhi.
 
-### Backpressure, not unbounded buffering
+### Backpressure, bukan buffering tanpa batas
 
-Every queue needs a maximum, and every producer needs to feel it. A queue with no bound is not a buffer; it is an outage scheduled for later, with interest.
+Setiap antrean butuh maksimum, dan setiap produsen harus merasakannya. Antrean tanpa batas bukan buffer; ia gangguan yang dijadwalkan belakangan, dengan bunga.
 
-- Set a queue depth limit derived from drain time, not from available memory.
-- Reject at the producer when the limit is reached, and let the caller decide.
-- Alert on drain-time estimate, not depth alone.
+- Tetapkan batas kedalaman antrean yang diturunkan dari waktu pengurasan, bukan dari memori yang tersedia.
+- Tolak di produsen ketika batas tercapai, dan biarkan pemanggil memutuskan.
+- Beri peringatan berdasarkan estimasi waktu pengurasan, bukan kedalaman saja.
 
-Keep the arithmetic visible. Depth divided by drain rate is the only number that answers "when will this be healthy again":
+Jaga aritmetikanya tetap terlihat. Kedalaman dibagi laju pengurasan adalah satu-satunya angka yang menjawab "kapan ini sehat lagi":
 
 ```bash
 depth=$(redis-cli LLEN jobs:default)
 rate=$(redis-cli --raw GET metrics:jobs:drained_per_minute)
 awk -v d="$depth" -v r="$rate" \
-  'BEGIN { printf "%.0f minutes to drain\n", (r > 0 ? d / r : -1) }'
+  'BEGIN { printf "%.0f menit untuk menguras\n", (r > 0 ? d / r : -1) }'
 ```
 
-### Bulkheads
+### Sekat
 
-Isolate pools per dependency and per tenant class, so one saturated dependency cannot consume every worker thread. This is the difference between a feature getting slower and the product going down. Worker pools for the payments path should not share a thread pool with thumbnail generation, and a noisy tenant should hit a per-tenant limit before it hits everyone else's latency.
+Isolasi kolam per dependensi dan per kelas tenant, sehingga satu dependensi tersaturasi tidak bisa menghabiskan setiap thread worker. Inilah perbedaan antara sebuah fitur yang melambat dan produk yang mati. Kolam worker untuk jalur pembayaran tidak boleh berbagi thread pool dengan pembuatan thumbnail, dan tenant berisik harus menabrak batas per tenant sebelum menabrak latensi semua orang.
 
-### Degraded modes
+### Mode terdegradasi
 
-Some of the most valuable functionality is optional, and saying so out loud is a design decision:
+Sebagian fungsi paling berharga bersifat opsional, dan mengatakannya terang-terangan adalah keputusan desain:
 
-- serve cached reads while writes are unavailable
-- skip recommendation and personalisation enrichment
-- drop non-essential telemetry and analytics
-- disable search facets, keeping core results
+- sajikan pembacaan dari cache saat penulisan tidak tersedia
+- lewati pengayaan rekomendasi dan personalisasi
+- buang telemetri dan analitik yang tidak esensial
+- matikan facet pencarian, pertahankan hasil inti
 
-Build these as flags you can flip in seconds, and test them on a schedule. A degraded mode that has never been exercised in a year is a hypothesis, not a control.
+Bangun ini sebagai flag yang bisa Anda balik dalam hitungan detik, dan uji secara berkala. Mode terdegradasi yang tidak pernah dijalankan dalam setahun hanyalah hipotesis, bukan kontrol.
 
-## Recovery is a load event
+## Pemulihan adalah peristiwa beban
 
-The half of the problem most teams under-plan is the way back. Restarting servers, replaying queues, reconnecting clients and refilling caches all generate work. Systems that fail under load routinely fail again on the way up.
+Separuh masalah yang paling kurang direncanakan tim adalah jalan kembalinya. Menyalakan ulang server, memutar ulang antrean, menyambung ulang klien, dan mengisi ulang cache semuanya menghasilkan pekerjaan. Sistem yang gagal di bawah beban rutin gagal lagi dalam perjalanan naik.
 
-Ramp deliberately:
+Naikkan secara sengaja:
 
-| Minute | Ingress | Action |
+| Menit | Ingress | Tindakan |
 | --- | --- | --- |
-| 0–4 | 10% | Confirm error rate and saturation are flat at low load |
-| 5–9 | 25% | Watch p99 latency and queue drain rate |
-| 10–19 | 50% | Pre-warm caches; keep background jobs paused |
-| 20–29 | 75% | Enable one background class at a time |
-| 30+ | 100% | Resume scheduled work, then close the incident |
+| 0–4 | 10% | Pastikan tingkat error dan saturasi datar pada beban rendah |
+| 5–9 | 25% | Pantau latensi p99 dan laju pengurasan antrean |
+| 10–19 | 50% | Panaskan cache; biarkan pekerjaan latar belakang dijeda |
+| 20–29 | 75% | Aktifkan satu kelas latar belakang sekaligus |
+| 30+ | 100% | Lanjutkan pekerjaan terjadwal, lalu tutup insidennya |
 
-Two rules make the ramp safe. First, hold each step long enough to observe a trend rather than a single sample. Second, define the abort condition in advance — for example, "return to 25% if p99 exceeds 800 ms for two minutes" — so the decision is not made by an exhausted on-call engineer at 4 a.m.
+Dua aturan membuat kenaikan bertahap ini aman. Pertama, tahan setiap langkah cukup lama untuk mengamati tren, bukan satu sampel. Kedua, tetapkan kondisi pembatalan di muka — misalnya, "kembali ke 25% jika p99 melewati 800 ms selama dua menit" — sehingga keputusannya tidak dibuat oleh engineer on-call yang kelelahan pada pukul empat pagi.
 
-Clients deserve the same guidance. Publish backoff expectations, keep the jitter, and do not let a mobile app's launch sequence stampede the API the moment it reconnects.
+Klien layak mendapat panduan yang sama. Terbitkan ekspektasi backoff, pertahankan jitter-nya, dan jangan biarkan urutan peluncuran aplikasi mobile membanjiri API begitu ia tersambung kembali.
 
-## Measure headroom, not uptime
+## Ukur headroom, bukan uptime
 
-Uptime dashboards are the last things to change and the least useful during a capacity incident. By the time availability falls, the useful signal is already minutes old. Track the numbers that describe how close you are to the edge:
+Dasbor uptime adalah hal terakhir yang berubah dan paling tidak berguna selama insiden kapasitas. Saat ketersediaan turun, sinyal bergunanya sudah berumur beberapa menit. Lacak angka yang menggambarkan seberapa dekat Anda dengan tepi:
 
-| Signal | Question it answers | Warning sign |
+| Sinyal | Pertanyaan yang dijawab | Tanda peringatan |
 | --- | --- | --- |
-| Hottest dependency saturation | Which layer is closest to its limit? | Sustained above 70% |
-| Capacity headroom | Can we lose a zone and keep serving? | Below one zone's worth |
-| Node replacement time | How fast does the fleet heal? | Longer than your error budget |
-| Queue drain estimate | Are we catching up or falling behind? | Trend rising for 10 minutes |
-| Quota usage | What blocks scale-out? | Above 80% of any ceiling |
-| Retry ratio | Are clients amplifying failures? | Above 1.2× request volume |
+| Saturasi dependensi terpanas | Lapisan mana yang paling dekat batasnya? | Bertahan di atas 70% |
+| Headroom kapasitas | Bisakah kita kehilangan satu zona dan tetap melayani? | Di bawah setara satu zona |
+| Waktu penggantian node | Seberapa cepat armada pulih? | Lebih lama dari anggaran error Anda |
+| Estimasi pengurasan antrean | Kita menyusul atau tertinggal? | Tren naik selama 10 menit |
+| Pemakaian kuota | Apa yang menghambat scale-out? | Di atas 80% dari plafon mana pun |
+| Rasio retry | Apakah klien memperbesar kegagalan? | Di atas 1,2× volume permintaan |
 
-One further metric is worth building even though it looks like documentation: a blast-radius map. For each critical dependency, write down what stops working when it fails, and who owns the fallback. You will discover overlaps you did not know existed — and that is the point.
+Satu metrik lain layak dibangun meski tampak seperti dokumentasi: peta radius dampak. Untuk setiap dependensi kritis, tuliskan apa yang berhenti bekerja ketika ia gagal, dan siapa pemilik fallback-nya. Anda akan menemukan tumpang tindih yang tidak Anda ketahui — dan itulah intinya.
 
-## Practise losing capacity
+## Latih kehilangan kapasitas
 
-Chaos experiments that kill one pod teach you that Kubernetes restarts pods. They do not teach you what happens when a third of the fleet is unavailable for six hours. Remove capacity, not instances:
+Eksperimen chaos yang mematikan satu pod mengajari Anda bahwa Kubernetes menyalakan ulang pod. Itu tidak mengajari Anda apa yang terjadi ketika sepertiga armada tidak tersedia selama enam jam. Hilangkan kapasitas, bukan instance:
 
-- take an entire zone out of service during business hours
-- throttle a dependency to 30% of normal throughput
-- block the image registry for ten minutes and observe the rollout path
-- induce a retry storm deliberately, with a client you control
+- keluarkan satu zona penuh dari layanan pada jam kerja
+- batasi dependensi ke 30% dari throughput normal
+- blokir registri image selama sepuluh menit dan amati jalur rollout
+- picu badai retry dengan sengaja, dengan klien yang Anda kendalikan
 
-Run these with a stop condition and a hypothesis. "The checkout tier should stay under 500 ms p99 while recommendations disappear" is a testable claim. "Let's see what happens" is not.
+Jalankan ini dengan kondisi berhenti dan hipotesis. "Tingkat checkout harus tetap di bawah p99 500 ms sementara rekomendasi menghilang" adalah klaim yang bisa diuji. "Mari lihat apa yang terjadi" bukan.
 
-## What to take from this week
+## Yang bisa diambil dari pekan ini
 
-Microsoft's outage is still being explained, and the root cause may turn out to be something nobody modelled. The lesson stands regardless: losing servers is harder to manage than gaining users, because the usual levers assume a healthy place to scale into.
+Gangguan Microsoft masih dijelaskan, dan akar masalahnya mungkin ternyata sesuatu yang tidak dimodelkan siapa pun. Pelajarannya tetap berlaku: kehilangan server lebih sulit dikelola daripada mendapat pengguna, karena tuas biasanya mengasumsikan ada tempat sehat untuk tumbuh.
 
-Treat capacity as a property of the architecture rather than a line on an invoice. Decide what your system does when it has half the machines it expected. Write the tiers down, bound the queues, cap the retries, and rehearse the ramp back. Cloud is not an infinite supply of machines; it is a supply of machines you have not accounted for yet. The teams that stay online are the ones that planned for the day the supply stops.
+Perlakukan kapasitas sebagai properti arsitektur alih-alih baris di faktur. Putuskan apa yang sistem Anda lakukan ketika ia hanya punya separuh mesin dari yang diharapkan. Tuliskan tingkatannya, batasi antreannya, batasi retry-nya, dan latih kenaikan bertahapnya. Cloud bukan pasokan mesin tanpa batas; ia adalah pasokan mesin yang belum Anda perhitungkan. Tim yang tetap online adalah yang merencanakan hari ketika pasokannya berhenti.

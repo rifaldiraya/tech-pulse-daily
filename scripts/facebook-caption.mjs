@@ -72,14 +72,14 @@ function link(article) {
 }
 
 function longCaption(article) {
-  const reading = article.readingTime ? `${article.readingTime} min read` : "read";
+  const reading = article.readingTime ? `${article.readingTime} menit baca` : "baca";
 
   return [
     article.title,
     "",
     article.description,
     "",
-    `Full breakdown (${reading}):`,
+    `Ulasan lengkap (${reading}):`,
     `👉 ${link(article)}`,
     "",
     tagsFor(article),
@@ -104,26 +104,26 @@ const selected = slug
   : articles.slice(0, count);
 
 if (selected.length === 0) {
-  console.error(`No published article found${slug ? ` for slug "${slug}"` : ""}.`);
+  console.error(`Artikel terbit tidak ditemukan${slug ? ` untuk slug "${slug}"` : ""}.`);
   process.exit(1);
 }
 
 const blocks = selected.map((article) =>
   [
     `<!-- ${article.file} · ${article.publishedAt ?? article.date} -->`,
-    "## Long caption",
+    "## Caption panjang",
     "```text",
     longCaption(article),
     "```",
     "",
-    "## Short caption",
+    "## Caption pendek",
     "```text",
     shortCaption(article),
     "```",
   ].join("\n"),
 );
 
-const output = `# Facebook captions\n\n${blocks.join("\n\n---\n\n")}\n`;
+const output = `# Caption Facebook\n\n${blocks.join("\n\n---\n\n")}\n`;
 
 if (out) {
   const target = resolve(ROOT, out);

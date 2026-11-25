@@ -1,77 +1,77 @@
 ---
-title: "Zero Trust Is an Architecture, Not a Product"
+title: "Zero Trust Adalah Arsitektur, Bukan Produk"
 slug: "zero-trust-is-an-architecture"
-description: "What zero trust actually changes about identity, network access, and logging — and why buying a vendor appliance is not the same as adopting the model."
-category: "Cybersecurity"
+description: "Apa yang sebenarnya diubah zero trust pada identitas, akses jaringan, dan pencatatan log — dan mengapa membeli perangkat vendor tidak sama dengan mengadopsi modelnya."
+category: "Keamanan Siber"
 tags:
   - Zero Trust
-  - Identity
-  - Network Security
-  - Access Control
+  - Identitas
+  - Keamanan Jaringan
+  - Kontrol Akses
 author: "TechPulse Admin"
 publishedAt: "2026-11-02"
 updatedAt: "2026-11-03"
 popular: true
 popularRank: 4
 coverImage: "/images/articles/zero-trust-is-an-architecture.png"
-coverImageAlt: "Identity checks and segmented network paths illustration"
+coverImageAlt: "Ilustrasi pemeriksaan identitas dan jalur jaringan tersegmentasi"
 readingTime: 8
 draft: false
 ---
 
-# Zero Trust Is an Architecture, Not a Product
+# Zero Trust Adalah Arsitektur, Bukan Produk
 
-"Zero trust" has become a procurement category. That is unfortunate, because the idea is architectural: no request is trusted because of where it came from. Every request is authenticated, authorised, and evaluated against policy, ideally with the least privilege required to complete the task.
+"Zero trust" telah menjadi kategori pengadaan. Itu sayang, karena gagasannya bersifat arsitektural: tidak ada permintaan yang dipercaya karena asal-usulnya. Setiap permintaan diautentikasi, diotorisasi, dan dievaluasi terhadap kebijakan, idealnya dengan hak istimewa paling sedikit yang diperlukan untuk menyelesaikan tugasnya.
 
-You cannot install that. You can only design for it.
+Anda tidak bisa menginstal itu. Anda hanya bisa merancangnya.
 
-## What zero trust replaces
+## Apa yang digantikan zero trust
 
-Traditional perimeter security assumed a trusted interior. Once inside the VPN, a user or attacker could often reach many systems. Zero trust removes the implied trust that comes with network location.
+Keamanan perimeter tradisional mengasumsikan interior yang terpercaya. Begitu berada di dalam VPN, pengguna atau penyerang sering bisa menjangkau banyak sistem. Zero trust menghapus kepercayaan tersirat yang menyertai lokasi jaringan.
 
-The practical shifts are:
+Pergeseran praktisnya adalah:
 
-- Identity becomes the primary control plane.
-- Access is granted per application or resource, not per network.
-- Devices are evaluated, not just users.
-- Sessions are short-lived and continuously assessed.
-- Logs record decisions, not only connections.
+- Identitas menjadi control plane utama.
+- Akses diberikan per aplikasi atau sumber daya, bukan per jaringan.
+- Perangkat dievaluasi, bukan hanya pengguna.
+- Sesi berumur pendek dan dinilai terus-menerus.
+- Log mencatat keputusan, bukan hanya koneksi.
 
-This is a direction of travel, not a binary state. Most organisations operate a hybrid for years.
+Ini arah perjalanan, bukan keadaan biner. Sebagian besar organisasi beroperasi hibrida selama bertahun-tahun.
 
-## Start with an inventory you trust
+## Mulai dari inventaris yang Anda percaya
 
-You cannot protect what you cannot name. Build an inventory of applications, data stores, service accounts, and the humans and machines that use them. Include the boring systems: build servers, internal wikis, backup consoles, and the jump host nobody remembers provisioning.
+Anda tidak bisa melindungi apa yang tidak bisa Anda sebut namanya. Bangun inventaris aplikasi, penyimpanan data, akun layanan, serta manusia dan mesin yang memakainya. Sertakan sistem yang membosankan: server build, wiki internal, konsol cadangan, dan jump host yang tidak ada yang ingat siapa yang menyediakannya.
 
-For each resource, record:
+Untuk setiap sumber daya, catat:
 
-1. Owner and business purpose.
-2. Data classification.
-3. Authentication method.
-4. Authorised groups and service identities.
-5. Network path and dependencies.
+1. Pemilik dan tujuan bisnis.
+2. Klasifikasi data.
+3. Metode autentikasi.
+4. Grup berwenang dan identitas layanan.
+5. Jalur jaringan dan dependensinya.
 
-The inventory will expose shadow IT. That is the point.
+Inventaris itu akan menyingkap shadow IT. Itulah intinya.
 
-## Identity is the new perimeter
+## Identitas adalah perimeter baru
 
-Strong authentication is necessary but not sufficient. Authorisation deserves equal attention.
+Autentikasi yang kuat perlu tetapi tidak cukup. Otorisasi layak mendapat perhatian setara.
 
-- Enforce phishing-resistant MFA for administrators and high-risk roles.
-- Remove standing privileges; issue time-bound access with approval.
-- Separate human and machine identities.
-- Review group membership on a schedule.
-- Treat identity providers as tier-zero infrastructure.
+- Tegakkan MFA yang tahan phishing untuk administrator dan peran berisiko tinggi.
+- Hapus hak istimewa permanen; terbitkan akses berbatas waktu dengan persetujuan.
+- Pisahkan identitas manusia dan mesin.
+- Tinjau keanggotaan grup secara berkala.
+- Perlakukan penyedia identitas sebagai infrastruktur tingkat nol.
 
-A compromised identity provider can impersonate everyone. Protect its administrators, audit configuration changes, and test recovery procedures.
+Penyedia identitas yang dikompromikan bisa menyamar sebagai siapa pun. Lindungi administratornya, audit perubahan konfigurasi, dan uji prosedur pemulihannya.
 
-> If an attacker can authenticate as an administrator, network segmentation will not save you.
+> Jika penyerang bisa mengautentikasi sebagai administrator, segmentasi jaringan tidak akan menyelamatkan Anda.
 
-## Segment by application, not by VLAN nostalgia
+## Segmentasi per aplikasi, bukan nostalgia VLAN
 
-Microsegmentation is often sold as a network product, but the design question is simpler: which workloads genuinely need to talk to each other?
+Mikrosegmentasi sering dijual sebagai produk jaringan, tetapi pertanyaan desainnya lebih sederhana: beban kerja mana yang benar-benar perlu saling berbicara?
 
-Start with default-deny between application tiers, then add explicit allow rules. Observe traffic first to avoid breaking production. Label workloads by service and environment, and make policy reviewable in code.
+Mulai dengan default-deny antar tingkat aplikasi, lalu tambahkan aturan izin eksplisit. Amati trafik lebih dulu agar tidak merusak produksi. Beri label beban kerja berdasarkan layanan dan lingkungan, dan buat kebijakannya bisa ditinjau dalam kode.
 
 ```yaml
 apiVersion: networking.k8s.io/v1
@@ -93,41 +93,41 @@ spec:
           port: 5432
 ```
 
-This is a narrow example, but the principle scales: the policy states the intended conversation instead of trusting a subnet.
+Ini contoh sempit, tetapi prinsipnya berskala: kebijakan itu menyatakan percakapan yang dimaksudkan alih-alih memercayai sebuah subnet.
 
-## Device posture belongs in the decision
+## Postur perangkat termasuk dalam keputusan
 
-A valid session on an unmanaged device is still a risk. Device posture can include OS patch level, disk encryption, screen lock, and endpoint protection status. Use it as a signal, not a single gate.
+Sesi valid di perangkat tak terkelola tetap berisiko. Postur perangkat bisa mencakup tingkat patch OS, enkripsi disk, kunci layar, dan status perlindungan endpoint. Gunakan sebagai sinyal, bukan satu gerbang tunggal.
 
-Avoid designs where a failed posture check locks a user out of everything, including the page explaining how to fix it. Provide a remediation path.
+Hindari desain di mana pemeriksaan postur yang gagal mengunci pengguna dari segalanya, termasuk halaman yang menjelaskan cara memperbaikinya. Sediakan jalur remediasi.
 
-## Logging and detection must follow access
+## Logging dan deteksi harus mengikuti akses
 
-Zero trust generates a lot of decisions. Log them consistently:
+Zero trust menghasilkan banyak keputusan. Catat semuanya secara konsisten:
 
-- Who requested access?
-- What resource?
-- Which device and location?
-- What policy was evaluated?
-- Allow or deny, and why?
-- What happened afterwards?
+- Siapa yang meminta akses?
+- Sumber daya apa?
+- Perangkat dan lokasi mana?
+- Kebijakan apa yang dievaluasi?
+- Izinkan atau tolak, dan mengapa?
+- Apa yang terjadi setelahnya?
 
-Centralise these events and alert on patterns such as repeated denials followed by success, impossible travel, or access from an unexpected service account. Detection without identity context is guesswork.
+Pusatkan peristiwa ini dan beri peringatan pada pola seperti penolakan berulang yang diikuti keberhasilan, perjalanan mustahil, atau akses dari akun layanan yang tak terduga. Deteksi tanpa konteks identitas hanyalah dugaan.
 
-## A realistic rollout
+## Peluncuran yang realistis
 
-1. **Pick one high-value application.** Move it behind identity-aware access.
-2. **Inventory its dependencies.** Include service accounts and batch jobs.
-3. **Remove standing access.** Start with contractors and administrators.
-4. **Add device checks.** Begin in monitor mode.
-5. **Segment the application.** Observe, then enforce.
-6. **Document the exceptions.** Every exception needs an owner and an expiry date.
-7. **Repeat.** Expand by risk, not by vendor roadmap.
+1. **Pilih satu aplikasi bernilai tinggi.** Pindahkan ke belakang akses sadar identitas.
+2. **Inventariskan dependensinya.** Sertakan akun layanan dan pekerjaan batch.
+3. **Hapus akses permanen.** Mulai dari kontraktor dan administrator.
+4. **Tambahkan pemeriksaan perangkat.** Mulai dalam mode pantau.
+5. **Segmentasikan aplikasinya.** Amati, lalu tegakkan.
+6. **Dokumentasikan pengecualiannya.** Setiap pengecualian butuh pemilik dan tanggal kedaluwarsa.
+7. **Ulangi.** Perluas berdasarkan risiko, bukan roadmap vendor.
 
-Do not attempt a big-bang migration. Zero trust is a series of small reductions in implicit trust.
+Jangan mencoba migrasi sekaligus. Zero trust adalah rangkaian pengurangan kecil atas kepercayaan tersirat.
 
-## How to tell whether it is working
+## Cara mengetahui apakah ia bekerja
 
-Measure denied access to resources that should not be reachable, time to revoke a compromised identity, percentage of administrative actions with just-in-time access, and coverage of identity-aware logs. These metrics reflect architecture. Licence counts do not.
+Ukur akses yang ditolak ke sumber daya yang seharusnya tidak terjangkau, waktu untuk mencabut identitas yang dikompromikan, persentase tindakan administratif dengan akses just-in-time, dan cakupan log sadar identitas. Metrik ini mencerminkan arsitektur. Jumlah lisensi tidak.
 
-Zero trust is not a product you buy or a project you finish. It is a habit of asking, for every request: who is asking, on what device, for what purpose, and with what evidence? Systems that answer those questions consistently are more resilient than systems that simply bought the right appliance.
+Zero trust bukan produk yang Anda beli atau proyek yang Anda selesaikan. Ia adalah kebiasaan bertanya, untuk setiap permintaan: siapa yang meminta, di perangkat apa, untuk tujuan apa, dan dengan bukti apa? Sistem yang menjawab pertanyaan itu secara konsisten lebih tangguh daripada sistem yang sekadar membeli perangkat yang tepat.

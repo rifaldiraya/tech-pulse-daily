@@ -1,8 +1,8 @@
 ---
-title: "Edge Rendering in Practice"
+title: "Edge Rendering dalam Praktik"
 slug: "edge-rendering-in-practice"
-description: "A draft exploration of when edge rendering helps, what it costs, and how to decide whether your application needs it."
-category: "Next.js Development"
+description: "Eksplorasi draf tentang kapan edge rendering membantu, berapa biayanya, dan bagaimana memutuskan apakah aplikasi Anda membutuhkannya."
+category: "Pengembangan Next.js"
 tags:
   - Next.js
   - Edge
@@ -11,19 +11,19 @@ author: "TechPulse Admin"
 publishedAt: "2026-11-12"
 updatedAt: "2026-11-12"
 coverImage: "/images/articles/edge-rendering-in-practice.png"
-coverImageAlt: "Global edge network diagram"
+coverImageAlt: "Diagram jaringan edge global"
 readingTime: 6
 draft: true
 ---
 
-# Edge Rendering in Practice
+# Edge Rendering dalam Praktik
 
-This article is a draft and must never appear on public pages.
+Artikel ini adalah draf dan tidak boleh pernah muncul di halaman publik.
 
-## The promise of the edge
+## Janji edge
 
-Edge rendering moves computation closer to users. For some workloads that reduces latency; for others it adds complexity without a measurable benefit.
+Edge rendering memindahkan komputasi lebih dekat ke pengguna. Untuk sebagian beban kerja itu mengurangi latensi; untuk yang lain ia menambah kompleksitas tanpa manfaat yang terukur.
 
-## A decision framework
+## Kerangka keputusan
 
-Measure first. Then decide.
+Ukur dulu. Baru putuskan.

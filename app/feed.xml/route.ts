@@ -42,7 +42,7 @@ export function GET() {
     <title>${escapeXml(SITE.title)}</title>
     <link>${escapeXml(absoluteUrl("/"))}</link>
     <description>${escapeXml(SITE.description)}</description>
-    <language>en-us</language>
+    <language>${escapeXml(SITE.language)}</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${escapeXml(absoluteUrl("/feed.xml"))}" rel="self" type="application/rss+xml" />
 ${items}

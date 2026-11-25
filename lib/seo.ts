@@ -59,7 +59,7 @@ export function buildWebsiteJsonLd(): JsonLd {
     alternateName: SITE.title,
     url,
     description: SITE.description,
-    inLanguage: "en-US",
+    inLanguage: SITE.language,
     publisher: publisher(),
     potentialAction: {
       "@type": "SearchAction",
@@ -101,7 +101,7 @@ export function buildArticleJsonLd(article: Article | ArticleSummary): JsonLd {
     url,
     articleSection: article.category,
     keywords: article.tags.join(", "),
-    inLanguage: "en-US",
+    inLanguage: SITE.language,
     isAccessibleForFree: true,
   };
 }

@@ -1,115 +1,115 @@
 ---
-title: "FBI Says Hackers Are Using AI to Cut Breaches Down to Three Hours"
+title: "FBI: Peretas Memakai AI untuk Memangkas Waktu Breach Jadi Tiga Jam"
 slug: "fbi-artex-ai-cyberattack-speed"
-description: "An FBI flash advisory names ARTEX, an open-source agent framework that moved attackers from target selection to privileged access in under three hours — behind a 2,250-tenant ConnectWise spill and breaches at South Korean banks."
-category: "Cybersecurity"
+description: "Advisory kilat FBI menyebut ARTEX, kerangka agent open-source yang membawa penyerang dari pemilihan target ke akses berhak istimewa dalam waktu kurang dari tiga jam — di balik kebocoran ConnectWise pada 2.250 tenant dan breach di bank-bank Korea Selatan."
+category: "Keamanan Siber"
 tags:
   - FBI
   - ARTEX
-  - AI Agents
-  - Cyberattack
+  - Agent AI
+  - Serangan Siber
   - ConnectWise
-  - Incident Response
+  - Respons Insiden
 author: "TechPulse Admin"
 publishedAt: "2026-11-18"
 updatedAt: "2026-11-18"
 featured: true
 popular: false
 coverImage: "/images/articles/fbi-artex-ai-cyberattack-speed.png"
-coverImageAlt: "Technical diagram of an AI-agent intrusion timeline running from target selection to domain administrator in under three hours, with ARTEX planner and worker stages"
+coverImageAlt: "Diagram teknis linimasa intrusi berbantuan agent AI dari pemilihan target hingga menjadi administrator domain dalam waktu kurang dari tiga jam, dengan tahap planner dan worker ARTEX"
 readingTime: 9
 draft: false
 schemaType: NewsArticle
 ---
 
-# FBI Says Hackers Are Using AI to Cut Breaches Down to Three Hours
+# FBI: Peretas Memakai AI untuk Memangkas Waktu Breach Jadi Tiga Jam
 
-The most important number in the FBI's new cyber advisory is not a victim count. It is a duration: **under three hours**.
+Angka terpenting dalam advisory siber baru FBI bukanlah jumlah korban. Melainkan durasi: **di bawah tiga jam**.
 
-That is how quickly the bureau says some intrusions moved from picking a target to holding privileged access inside it, using an open-source AI agent framework called ARTEX. The advisory, published on Friday 13 November as a flash bulletin through the IC3 portal, describes campaigns against banks, government agencies, technology companies, defence contractors, telecoms and law firms. It reached a much wider audience this week, after a weekend of speculation that tied the attacks to the Microsoft 365 outage, the FAA ground stop and a Chase banking disruption. The FBI says there is no evidence of that connection.
+Begitu cepatnya biro tersebut menyebut sebagian intrusi bergerak dari memilih target hingga memegang akses berhak istimewa di dalamnya, menggunakan kerangka agent AI open-source bernama ARTEX. Advisory itu, diterbitkan Jumat 13 November sebagai buletin kilat melalui portal IC3, mendeskripsikan kampanye terhadap bank, instansi pemerintah, perusahaan teknologi, kontraktor pertahanan, telekomunikasi, dan firma hukum. Ia menjangkau audiens yang jauh lebih luas pekan ini, setelah sepekan spekulasi yang mengaitkan serangan tersebut dengan gangguan Microsoft 365, penghentian penerbangan FAA, dan gangguan perbankan Chase. FBI menyatakan tidak ada bukti keterkaitan itu.
 
-The distinction matters. This is not a story about AI breaking encryption or inventing a new class of vulnerability. It is a story about the economics of attack changing, because the boring parts — scanning, enumerating, trying credentials, moving sideways, packaging what was found — can now be done by software that does not sleep, does not get bored and does not bill by the hour.
+Perbedaannya penting. Ini bukan cerita tentang AI yang memecahkan enkripsi atau menemukan kelas kerentanan baru. Ini cerita tentang ekonomi serangan yang berubah, karena bagian-bagian membosankan — memindai, mengenumerasi, mencoba kredensial, bergerak menyamping, mengemas apa yang ditemukan — kini bisa dikerjakan perangkat lunak yang tidak tidur, tidak bosan, dan tidak menagih per jam.
 
-## What the FBI actually published
+## Apa yang sebenarnya diterbitkan FBI
 
-The bulletin is a flash advisory, the bureau's format for time-sensitive threat information that defenders need before a full report exists. It lists the sectors hit since at least August and names the tooling involved, including ARTEX but not exclusively. The headline finding is behavioural rather than technical:
+Buletin itu adalah advisory kilat, format biro tersebut untuk informasi ancaman yang sensitif waktu dan dibutuhkan defender sebelum laporan lengkap tersedia. Ia mencantumkan sektor yang terkena setidaknya sejak Agustus dan menyebut perkakas yang terlibat, termasuk ARTEX tetapi tidak eksklusif. Temuan utamanya bersifat perilaku, bukan teknis:
 
-> In some cases, Artex-linked attacks can move from targeting a system to active compromise in under three hours.
+> Dalam sejumlah kasus, serangan yang terkait Artex dapat bergerak dari penargetan sistem menjadi kompromi aktif dalam waktu kurang dari tiga jam.
 
-Three named incidents anchor the warning:
+Tiga insiden bernama menjadi jangkar peringatan ini:
 
-| Incident | Documented scale |
+| Insiden | Skala yang terdokumentasi |
 | --- | --- |
-| South Korean banks | ~67,000 records exposed |
-| ConnectWise customers | 2,250+ Microsoft 365 tenants |
-| Barracuda | 44 hours, ~10 cloud accounts |
+| Bank Korea Selatan | ~67.000 catatan terekspos |
+| Pelanggan ConnectWise | 2.250+ tenant Microsoft 365 |
+| Barracuda | 44 jam, ~10 akun cloud |
 
-Every one of them started with a credential that was valid, exposed or weakly protected — not with a zero-day.
+Semuanya dimulai dari kredensial yang valid, terekspos, atau perlindungannya lemah — bukan dari zero-day.
 
-The bureau's recommendations are unglamorous and familiar: limit access to sensitive systems, review what third-party software is permitted to do, replace credentials that may have been exposed, and watch for unusual account activity or large data transfers. Nothing on that list requires an AI budget. All of it requires knowing what is connected to what.
+Rekomendasi biro tersebut tidak glamor dan sudah akrab: batasi akses ke sistem sensitif, tinjau apa yang diizinkan dilakukan perangkat lunak pihak ketiga, ganti kredensial yang mungkin terekspos, dan awasi aktivitas akun yang tidak biasa atau transfer data besar. Tidak ada satu pun dari daftar itu yang membutuhkan anggaran AI. Semuanya membutuhkan pengetahuan tentang apa yang terhubung ke apa.
 
-## ARTEX is a planner and a workforce
+## ARTEX adalah planner dan tenaga kerja
 
-ARTEX was released in July 2026 as an open-source, AI-driven penetration-testing framework. Its architecture is the part worth understanding, because it explains the speed.
+ARTEX dirilis pada Juli 2026 sebagai kerangka pengujian penetrasi berbasis AI yang open-source. Arsitekturnya adalah bagian yang layak dipahami, karena itulah yang menjelaskan kecepatannya.
 
-A "planner" agent decides the next step. "Worker" agents run conventional security tools, and everything they learn is written into a shared map of the target. The planner reads that map, picks the next most promising lead, and dispatches more work. Point it at hosted frontier models from Anthropic or OpenAI, or at open-weight models, and the loop runs itself.
+Agent "planner" memutuskan langkah berikutnya. Agent "worker" menjalankan alat keamanan konvensional, dan semua yang mereka pelajari ditulis ke peta target bersama. Planner membaca peta itu, memilih petunjuk paling menjanjikan, dan mengirim lebih banyak pekerjaan. Arahkan ke model frontier terkelola dari Anthropic atau OpenAI, atau ke model berbobot terbuka, dan lingkarannya berjalan sendiri.
 
-That design produces two effects. The first is parallelism: instead of one tester working through a checklist, dozens of attempts run at once against different services, credentials and endpoints. The second is persistence: a dead end becomes a data point, not a stopping condition.
+Desain itu menghasilkan dua efek. Pertama paralelisme: alih-alih satu penguji menelusuri daftar periksa, puluhan upaya berjalan bersamaan terhadap layanan, kredensial, dan endpoint berbeda. Kedua persistensi: jalan buntu menjadi titik data, bukan kondisi berhenti.
 
-It also produces noise. The FBI notes that ARTEX intrusions can be loud, generating the kind of traffic that should trip alerts. The problem is not that defenders cannot see the attack. It is that they cannot triage it fast enough, and that the attacker does not need to be subtle when it can afford to be fast.
+Ia juga menghasilkan kebisingan. FBI mencatat intrusi ARTEX bisa berisiko mencolok, menghasilkan trafik yang seharusnya memicu peringatan. Masalahnya bukan bahwa defender tidak bisa melihat serangannya. Melainkan mereka tidak bisa menanganinya cukup cepat, dan penyerang tidak perlu halus ketika ia mampu bersikap cepat.
 
-ARTEX's developer removed the original repository in October and moved the project away from open source after reports of abuse. The FBI says the earlier version still circulates and remains widely accessible.
+Pengembang ARTEX menghapus repositori aslinya pada Oktober dan memindahkan proyek keluar dari open source setelah laporan penyalahgunaan. FBI menyatakan versi sebelumnya masih beredar dan tetap mudah diakses.
 
-## Three intrusions, one pattern
+## Tiga intrusi, satu pola
 
-**South Korea.** Attacks on financial institutions exposed the personal data of about 67,000 people, with weak security controls and missing multi-factor authentication cited as major contributors. An exposed ARTEX instance was later linked to the campaign, which is its own warning about how these tools are operated.
+**Korea Selatan.** Serangan terhadap lembaga keuangan mengekspos data pribadi sekitar 67.000 orang, dengan kontrol keamanan yang lemah dan tidak adanya autentikasi multifaktor disebut sebagai penyumbang utama. Instans ARTEX yang terekspos kemudian dikaitkan dengan kampanye tersebut, yang merupakan peringatan tersendiri tentang bagaimana alat-alat ini dioperasikan.
 
-**ConnectWise.** Microsoft attributed a campaign it calls Storm-0940 — likely Chinese state-aligned actors — to the abuse of stolen ConnectWise backup credentials, which let attackers reach the Microsoft 365 environments of at least 2,250 customers without signing in as an individual user. The FBI confirmed that finding. ConnectWise told TechCrunch it does not have the visibility to confirm the number, which is a fair statement about a supply chain and also a reminder that the victim count in any advisory is an estimate, not an audit.
+**ConnectWise.** Microsoft mengaitkan kampanye yang mereka sebut Storm-0940 — kemungkinan aktor selaras negara Tiongkok — dengan penyalahgunaan kredensial cadangan ConnectWise yang dicuri, yang memungkinkan penyerang menjangkau lingkungan Microsoft 365 milik setidaknya 2.250 pelanggan tanpa masuk sebagai pengguna individual. FBI mengonfirmasi temuan itu. ConnectWise mengatakan kepada TechCrunch bahwa mereka tidak punya visibilitas untuk mengonfirmasi angkanya, pernyataan yang wajar tentang sebuah rantai pasok sekaligus pengingat bahwa jumlah korban dalam advisory mana pun adalah perkiraan, bukan audit.
 
-**Barracuda.** The security vendor published its own anatomy of a 44-hour intrusion that began on 1 November with a valid cloud access key issued to a third-party vendor and never revoked. Within a day the attacker had read stored secrets, moved into analytics, taken a source-code token, reached Kubernetes clusters and pushed short-lived branches designed to print build secrets into a job log. It deployed a read-only container that mounted the host filesystem to harvest credentials, tried to create an administrative cloud identity, and searched servers for wallet files, seed phrases and AI service keys. An engineer noticed unusual account activity on 4 November. By then, the attacker had already stopped.
+**Barracuda.** Vendor keamanan itu menerbitkan anatomi intrusi 44 jamnya sendiri yang dimulai pada 1 November dengan kunci akses cloud valid yang diterbitkan untuk vendor pihak ketiga dan tidak pernah dicabut. Dalam sehari penyerang telah membaca secret tersimpan, bergerak ke analitik, mengambil token kode sumber, menjangkau klaster Kubernetes, dan mendorong branch berumur pendek yang dirancang mencetak secret build ke log job. Ia menerapkan kontainer read-only yang me-mount filesystem host untuk memanen kredensial, mencoba membuat identitas cloud administratif, dan mencari berkas dompet, frasa seed, serta kunci layanan AI di server. Seorang engineer menyadari aktivitas akun yang tidak biasa pada 4 November. Saat itu, penyerang sudah berhenti.
 
-Barracuda's conclusion is the sentence to keep: "Defenders who rely on spotting malicious activity and then responding to it will often arrive after the attacker has finished."
+Kesimpulan Barracuda adalah kalimat yang perlu diingat: "Defender yang mengandalkan penemuan aktivitas berbahaya lalu meresponsnya akan sering tiba setelah penyerang selesai."
 
-## Why speed changes the defence
+## Mengapa kecepatan mengubah pertahanan
 
-Security programmes are built around a race that defenders have historically been able to win on time. Prevention buys you the first attempt. Detection buys you the second. Response buys you containment before the intruder reaches anything that matters. Every one of those assumptions has a human reaction time baked in — a queue checked, an alert triaged, a bridge call scheduled, a key rotated.
+Program keamanan dibangun di sekitar perlombaan yang secara historis bisa dimenangkan defender tepat waktu. Pencegahan membeli upaya pertama. Deteksi membeli upaya kedua. Respons membeli pengurungan sebelum penyusup mencapai apa pun yang penting. Setiap asumsi itu menyertakan waktu reaksi manusia — antrean yang diperiksa, alert yang ditangani, panggilan darurat yang dijadwalkan, kunci yang dirotasi.
 
-None of that is a technical flaw. It is an operating model, and the operating model assumes the attacker is moving at human tempo.
+Tidak satu pun dari itu cacat teknis. Itu model operasi, dan model operasi itu mengasumsikan penyerang bergerak dengan tempo manusia.
 
-Three things break when the tempo changes. First, valid credentials leave no malware to signature and no exploit to patch; the login is legitimate, the token is real, and the only anomaly is behaviour. Second, alert volume becomes a weapon. A noisy agent that generates a hundred suspicious events can bury the one that matters in a queue sized for humans. Third, containment decisions get pushed to people who are not authorised to make them at 3 a.m., which is precisely when an intrusion that started at midnight is finishing.
+Tiga hal rusak ketika temponya berubah. Pertama, kredensial valid tidak meninggalkan malware untuk disignature atau eksploit untuk ditambal; login-nya sah, token-nya asli, dan satu-satunya anomali adalah perilaku. Kedua, volume alert menjadi senjata. Agent berisik yang menghasilkan seratus peristiwa mencurigakan bisa mengubur yang penting dalam antrean yang ukurannya dirancang untuk manusia. Ketiga, keputusan pengurungan terdorong ke orang yang tidak berwenang mengambilnya pukul tiga pagi, justru saat intrusi yang dimulai tengah malam sedang selesai.
 
-The asymmetry is not that the attacker is smarter. It is that the attacker's marginal cost per attempt is close to zero, and the defender's cost per investigation is not.
+Asimetrinya bukan bahwa penyerang lebih pintar. Melainkan biaya marginal penyerang per upaya mendekati nol, sementara biaya defender per investigasi tidak.
 
-## The tools are exposed, too
+## Alat-alatnya juga terekspos
 
-There is a second-order problem that defenders should not skip. On 6 November, researchers found hundreds of ARTEX systems reachable on the public internet without a password, apparently misconfigured — including the instance used against South Korea. The capability that worries defenders is also being left unlocked by the people using it.
+Ada masalah turunan yang tidak boleh dilewati defender. Pada 6 November, peneliti menemukan ratusan sistem ARTEX dapat dijangkau di internet publik tanpa kata sandi, tampaknya salah konfigurasi — termasuk instans yang dipakai terhadap Korea Selatan. Kapabilitas yang mencemaskan defender juga dibiarkan tidak terkunci oleh orang-orang yang memakainya.
 
-AWS's threat intelligence team described a related pattern on 13 November: campaigns that steal credentials for AI services, then use that access to hunt for more credentials at someone else's expense. The researchers ran decoy systems posing as AI services and linked the activity to ARTEX with moderate confidence. In a separate incident, Railway reported that stolen customer AI keys were used to run up an estimated $740,000 in unauthorised compute, with the keys believed to have been resold for distillation.
+Tim intelijen ancaman AWS mendeskripsikan pola terkait pada 13 November: kampanye yang mencuri kredensial untuk layanan AI, lalu memakai akses itu untuk berburu kredensial lain atas biaya orang lain. Peneliti menjalankan sistem umpan yang menyamar sebagai layanan AI dan mengaitkan aktivitas itu dengan ARTEX dengan keyakinan sedang. Dalam insiden terpisah, Railway melaporkan kunci AI pelanggan yang dicuri dipakai menjalankan komputasi tidak sah senilai perkiraan 740.000 dolar, dengan kunci itu diyakini telah dijual kembali untuk distilasi.
 
-AI credentials are now worth stealing on their own terms. That makes every integration token, service account and model API key part of the attack surface, not just the identity system.
+Kredensial AI kini layak dicuri atas namanya sendiri. Itu membuat setiap token integrasi, akun layanan, dan kunci API model menjadi bagian dari permukaan serangan, bukan hanya sistem identitas.
 
-## What actually reduces exposure
+## Apa yang benar-benar mengurangi paparan
 
-The advisory's advice is sound but abstract. Translated into work a team can schedule this quarter:
+Saran advisory itu masuk akal tetapi abstrak. Diterjemahkan ke pekerjaan yang bisa dijadwalkan tim kuartal ini:
 
-- **Retire third-party credentials on a calendar, not on memory.** Barracuda's breach started with a key that outlived the project it was issued for. Inventory vendor access, set expiry dates, and revoke on offboarding as a ticket with an owner.
-- **Make MFA non-negotiable for finance, VPN, admin consoles and email.** The South Korean breaches leaned on its absence. Prefer phishing-resistant factors; an agent that can replay a one-time code will.
-- **Stop shipping long-lived cloud keys.** Short-lived roles, workload identity and scoped tokens reduce what a leaked secret is worth. Decrypting infrastructure-as-code state should not hand over the estate.
-- **Watch for machine patterns, not just bad signatures.** Sequential enumeration, uniform resource naming, many auth attempts across many accounts in a short window, secret-store reads by a principal that has never read secrets before. Those are detectable without knowing the tool.
-- **Pre-authorise containment.** Decide in advance who can kill sessions, disable an identity and rotate a key at 3 a.m., and rehearse it. If the first time you make that call is during an intrusion measured in hours, you have already lost the window.
-- **Keep logs detailed enough to answer "what did they touch?"** Barracuda could not rule out access because its logs were not granular enough, so it rotated every customer credential and assumed the worst. That is the expensive answer.
-- **Treat pentest agents as dual-use software.** Know whether they run in your environment, restrict their egress, and require authentication on anything that can reach production.
+- **Pensiunkan kredensial pihak ketiga dengan kalender, bukan ingatan.** Breach Barracuda dimulai dari kunci yang hidup lebih lama daripada proyeknya. Inventarisasi akses vendor, tetapkan tanggal kedaluwarsa, dan cabut saat offboarding sebagai tiket dengan pemilik.
+- **Jadikan MFA wajib untuk keuangan, VPN, konsol admin, dan email.** Breach Korea Selatan bersandar pada ketiadaannya. Utamakan faktor yang tahan phishing; agent yang bisa memutar ulang kode sekali pakai akan lolos.
+- **Berhenti mengirim kunci cloud berumur panjang.** Peran berumur pendek, workload identity, dan token terbatas cakupan menurunkan nilai secret yang bocor. Mendekripsi state infrastructure-as-code seharusnya tidak menyerahkan seluruh estate.
+- **Amati pola mesin, bukan hanya signature buruk.** Enumerasi berurutan, penamaan sumber daya yang seragam, banyak upaya autentikasi ke banyak akun dalam jendela singkat, pembacaan secret store oleh principal yang belum pernah membaca secret. Semua itu bisa dideteksi tanpa mengetahui alatnya.
+- **Otorisasi pengurungan lebih dulu.** Putuskan sebelumnya siapa yang boleh mematikan sesi, menonaktifkan identitas, dan merotasi kunci pukul tiga pagi, lalu latih. Jika kali pertama Anda mengambil keputusan itu adalah saat intrusi yang diukur dalam jam, jendelanya sudah hilang.
+- **Simpan log yang cukup rinci untuk menjawab "apa yang mereka sentuh?"** Barracuda tidak bisa menyingkirkan kemungkinan akses karena log-nya tidak cukup granular, sehingga ia merotasi setiap kredensial pelanggan dan berasumsi yang terburuk. Itu jawaban yang mahal.
+- **Perlakukan agent pentest sebagai perangkat lunak penggunaan ganda.** Ketahui apakah ia berjalan di lingkungan Anda, batasi egress-nya, dan wajibkan autentikasi pada apa pun yang bisa menjangkau produksi.
 
-For a broader reset on the assumptions underneath those controls, our guides to [zero trust as an architecture](/articles/zero-trust-is-an-architecture) and to [threat modelling for small teams](/articles/threat-model-for-small-teams) cover the groundwork that makes fast containment possible.
+Untuk penyetelan ulang asumsi dasar di balik kontrol-kontrol itu, panduan kami tentang [zero trust sebagai arsitektur](/articles/zero-trust-is-an-architecture) dan [threat modeling untuk tim kecil](/articles/threat-model-for-small-teams) membahas landasan yang memungkinkan pengurungan cepat.
 
-## What the advisory does not say
+## Apa yang tidak dikatakan advisory itu
 
-It does not say the attacks were fully autonomous. Reporting on the incidents describes human operators steering at key moments, with agents doing the labour in between. The honest framing is not "the machines are coming"; it is that a skilled operator now commands a workforce.
+Ia tidak menyatakan serangan tersebut sepenuhnya otonom. Laporan tentang insiden-insiden itu menggambarkan operator manusia yang mengemudikan pada momen-momen kunci, dengan agent mengerjakan tenaga kerjanya di antaranya. Framing yang jujur bukan "mesinnya datang"; melainkan bahwa operator terampil kini memimpin satu angkatan kerja.
 
-It also does not link ARTEX to the Microsoft 365 outage, the FAA ground stop or the Chase disruption. An FBI official told ABC News that the tool does not appear to be connected to those incidents, and the bureau publicly clarified on 17 November that the advisory was released the previous Friday and was not a new warning. The timing was coincidental; the trend is not.
+Ia juga tidak mengaitkan ARTEX dengan gangguan Microsoft 365, penghentian penerbangan FAA, atau gangguan Chase. Seorang pejabat FBI mengatakan kepada ABC News bahwa alat itu tampaknya tidak terkait dengan insiden-insiden tersebut, dan biro tersebut secara publik mengklarifikasi pada 17 November bahwa advisory itu dirilis Jumat sebelumnya dan bukan peringatan baru. Waktunya kebetulan; trennya tidak.
 
-## The bottom line
+## Intinya
 
-The uncomfortable part of this advisory is that nothing in it is novel. Default passwords, missing MFA, stale vendor keys, over-permissioned integrations and logs too thin for forensics are the same findings that have filled post-incident reports for a decade. What changed is the collection rate. The security debt that used to be paid down slowly, when someone got around to it, is now being collected in an afternoon.
+Bagian tidak nyaman dari advisory ini adalah tidak ada yang baru di dalamnya. Kata sandi default, MFA yang tidak ada, kunci vendor yang basi, integrasi dengan hak berlebih, dan log yang terlalu tipis untuk forensik adalah temuan yang sama yang mengisi laporan pasca-insiden selama satu dekade. Yang berubah adalah laju penagihannya. Utang keamanan yang dulu dilunasi perlahan, ketika ada yang sempat, kini ditagih dalam satu sore.
 
-Defenders spent twenty years optimising for a human adversary with limited attention. The advisory is a notice that the constraint has moved. Time is no longer on the defender's side by default — and the organisations that respond well will be the ones that decided what to do before they had three hours to decide it.
+Defender menghabiskan dua puluh tahun mengoptimalkan diri untuk lawan manusia dengan perhatian terbatas. Advisory ini adalah pemberitahuan bahwa kendalanya telah bergeser. Waktu tidak lagi otomatis berpihak pada defender — dan organisasi yang merespons dengan baik adalah yang telah memutuskan apa yang harus dilakukan sebelum mereka punya tiga jam untuk memutuskannya.

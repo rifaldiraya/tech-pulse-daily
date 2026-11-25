@@ -28,14 +28,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (requested < 2 || requested > pages) {
     return {
-      title: "Page not found",
+      title: "Halaman tidak ditemukan",
       robots: { index: false, follow: false },
     };
   }
 
   const path = `/page/${requested}`;
-  const title = `Latest technology news — page ${requested}`;
-  const description = `Page ${requested} of ${pages} in the TechPulse latest news archive.`;
+  const title = `Berita teknologi terbaru — halaman ${requested}`;
+  const description = `Halaman ${requested} dari ${pages} pada arsip berita terbaru TechPulse.`;
 
   return {
     title,

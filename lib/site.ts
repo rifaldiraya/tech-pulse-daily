@@ -1,10 +1,11 @@
 export const SITE = {
   name: "TechPulse",
-  title: "TechPulse — IT & Technology News, Explained",
+  title: "TechPulse — Berita Teknologi & IT, Dijelaskan",
   description:
-    "Independent technology journalism and practical engineering guides covering AI, software development, cybersecurity, cloud, hardware, Linux, and more.",
-  tagline: "Technology, decoded.",
-  locale: "en_US",
+    "Jurnalisme teknologi independen dan panduan teknis praktis yang membahas AI, pengembangan perangkat lunak, keamanan siber, cloud, perangkat keras, Linux, dan lainnya.",
+  tagline: "Teknologi, diterjemahkan.",
+  locale: "id_ID",
+  language: "id-ID",
   author: "TechPulse Admin",
   email: "editorial@techpulse.example",
   social: [

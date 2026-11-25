@@ -10,18 +10,18 @@ import { CATEGORIES } from "@/lib/categories";
 import { cn } from "@/lib/format";
 
 const PRIMARY_NAV = [
-  { label: "Home", href: "/" },
+  { label: "Beranda", href: "/" },
   { label: "AI & ML", href: "/category/artificial-intelligence" },
-  { label: "Software", href: "/category/nextjs-development" },
-  { label: "Security", href: "/category/cybersecurity" },
-  { label: "Hardware", href: "/category/hardware" },
+  { label: "Perangkat Lunak", href: "/category/nextjs-development" },
+  { label: "Keamanan", href: "/category/cybersecurity" },
+  { label: "Perangkat Keras", href: "/category/hardware" },
 ];
 
 const SECONDARY_NAV = [
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-  { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Terms of Service", href: "/terms" },
+  { label: "Tentang", href: "/about" },
+  { label: "Kontak", href: "/contact" },
+  { label: "Kebijakan Privasi", href: "/privacy-policy" },
+  { label: "Ketentuan Layanan", href: "/terms" },
 ];
 
 export function Header() {
@@ -73,7 +73,7 @@ export function Header() {
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <div className="flex items-center gap-7">
           <Logo />
-          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-1 lg:flex">
             {PRIMARY_NAV.map((item) => (
               <Link
                 key={item.href}
@@ -101,7 +101,7 @@ export function Header() {
                   sectionsOpen ? "bg-subtle text-ink" : "text-ink/80 hover:bg-subtle hover:text-ink",
                 )}
               >
-                Sections
+                Rubrik
                 <ChevronDown
                   className={cn("size-3.5 transition-transform", sectionsOpen && "rotate-180")}
                   aria-hidden="true"
@@ -135,7 +135,7 @@ export function Header() {
         <div className="flex items-center gap-0.5">
           <Link
             href="/search"
-            aria-label="Search articles"
+            aria-label="Cari artikel"
             className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-subtle hover:text-ink"
           >
             <Search className="size-[1.15rem]" aria-hidden="true" />
@@ -146,7 +146,7 @@ export function Header() {
             onClick={() => setMobileOpen((open) => !open)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
             className="ml-0.5 grid size-9 place-items-center rounded-full text-ink transition-colors hover:bg-subtle lg:hidden"
           >
             {mobileOpen ? (
@@ -163,9 +163,9 @@ export function Header() {
           id="mobile-navigation"
           className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-hairline bg-canvas lg:hidden"
         >
-          <nav aria-label="Mobile" className="container-page py-5">
+          <nav aria-label="Navigasi seluler" className="container-page py-5">
             <p className="text-[0.625rem] font-bold uppercase tracking-[0.16em] text-muted">
-              Sections
+              Rubrik
             </p>
             <div className="mt-2 grid grid-cols-2 gap-1">
               {CATEGORIES.map((category) => (
@@ -198,7 +198,7 @@ export function Header() {
               className="mt-4 flex h-11 items-center justify-center gap-2 rounded-lg bg-brand text-sm font-semibold text-white"
             >
               <Search className="size-4" aria-hidden="true" />
-              Search TechPulse
+              Cari di TechPulse
             </Link>
           </nav>
         </div>

@@ -1,65 +1,65 @@
 ---
-title: "Flutter 3.50 Closes the Skia Era and Sends Teams the Migration Bill"
+title: "Flutter 3.50 Menutup Era Skia dan Mengirim Tagihan Migrasi ke Tim"
 slug: "flutter-3-50-skia-exit-migration"
-description: "Impeller is now the only renderer, Material 2 is gone, multi-window desktop is stable and Wasm is the default web build. Flutter 3.50 is the fastest release in years at runtime — and the most expensive one to adopt."
-category: "Mobile Technology"
+description: "Impeller kini satu-satunya renderer, Material 2 dihapus, multi-window desktop stabil, dan Wasm menjadi build web default. Flutter 3.50 adalah rilis tercepat dalam bertahun-tahun dari sisi runtime — sekaligus yang paling mahal untuk diadopsi."
+category: "Teknologi Mobile"
 tags:
   - Flutter
   - Dart
   - Impeller
-  - Cross-Platform
-  - Mobile Development
-  - App Migration
+  - Lintas Platform
+  - Pengembangan Mobile
+  - Migrasi Aplikasi
 author: "TechPulse Admin"
 publishedAt: "2026-11-17"
 updatedAt: "2026-11-17"
 featured: true
 popular: false
 coverImage: "/images/articles/flutter-3-50-skia-exit-migration.png"
-coverImageAlt: "Blueprint diagram of the Flutter frame pipeline from UI thread through the raster thread to the GPU, with the Skia path struck out and Impeller highlighted"
+coverImageAlt: "Diagram cetak biru pipeline frame Flutter dari thread UI melewati thread raster ke GPU, dengan jalur Skia dicoret dan Impeller disorot"
 readingTime: 9
 draft: false
 schemaType: NewsArticle
 ---
 
-# Flutter 3.50 Closes the Skia Era and Sends Teams the Migration Bill
+# Flutter 3.50 Menutup Era Skia dan Mengirim Tagihan Migrasi ke Tim
 
-Most Flutter releases are additive. A new widget, a faster build, a DevTools panel that saves an afternoon. Flutter 3.50 is not additive. It is the release where the framework finally deletes the things it has been apologising for since 2022: Skia as a fallback renderer, Material 2 as a supported design system, the single-window assumption on desktop, and the JavaScript-only web build.
+Sebagian besar rilis Flutter bersifat menambah. Widget baru, build lebih cepat, panel DevTools yang menghemat satu sore. Flutter 3.50 tidak menambah. Ini rilis ketika framework akhirnya menghapus hal-hal yang ia minta maaf sejak 2022: Skia sebagai renderer cadangan, Material 2 sebagai sistem desain yang didukung, asumsi satu jendela di desktop, dan build web khusus JavaScript.
 
-The result is a framework that is more coherent than it has ever been, and a migration that will cost most production teams more than the previous four releases combined. That is not an accident. Rendering and design-system debt cannot be deprecated forever without the bill eventually arriving.
+Hasilnya adalah framework yang jauh lebih koheren daripada sebelumnya, dan migrasi yang akan memakan biaya lebih besar bagi sebagian besar tim produksi dibandingkan empat rilis sebelumnya digabung. Itu bukan kebetulan. Utang rendering dan sistem desain tidak bisa dideprecate selamanya tanpa tagihannya akhirnya datang.
 
-> Runtime improvements are free. Migration costs are not, and they are paid by whoever owns the visual diff.
+> Peningkatan runtime itu gratis. Biaya migrasi tidak, dan yang membayarnya adalah siapa pun yang memiliki diff visual.
 
-This is what actually changed, what breaks, and the order in which to do the work.
+Berikut apa yang sebenarnya berubah, apa yang rusak, dan urutan mengerjakannya.
 
-## The release in one table
+## Rilis ini dalam satu tabel
 
-| Area | Change in 3.50 | Who feels it first |
+| Area | Perubahan di 3.50 | Siapa yang merasakannya lebih dulu |
 | --- | --- | --- |
-| Rendering | Impeller is the only renderer | Custom shaders, golden tests |
-| Design system | Material 2 removed | Apps pinned to M2 visuals |
-| Desktop | Multi-window is stable | Desktop apps and plugins |
-| Web | WasmGC is the default build | Strict first-load budgets |
-| Tooling | Swift Package Manager by default | iOS and macOS CI |
+| Rendering | Impeller satu-satunya renderer | Shader kustom, golden test |
+| Sistem desain | Material 2 dihapus | Aplikasi yang terkunci pada tampilan M2 |
+| Desktop | Multi-window stabil | Aplikasi desktop dan plugin |
+| Web | WasmGC menjadi build default | Anggaran muat pertama yang ketat |
+| Tooling | Swift Package Manager secara default | CI iOS dan macOS |
 
-## Impeller is no longer a flag
+## Impeller bukan lagi sebuah flag
 
-Impeller became the default on iOS in 2023 and on Android two years later, but the Skia fallback stayed behind a flag for anyone who needed it. In 3.50 the fallback is gone. `--no-enable-impeller` and `FLTEnableImpeller=false` are still parsed, but a debug build now prints a warning and a release build ignores them entirely.
+Impeller menjadi default di iOS pada 2023 dan di Android dua tahun kemudian, tetapi fallback Skia tetap ada di balik flag bagi siapa pun yang membutuhkannya. Di 3.50 fallback itu hilang. `--no-enable-impeller` dan `FLTEnableImpeller=false` masih diurai, tetapi build debug kini mencetak peringatan dan build release mengabaikannya sepenuhnya.
 
-That closes the last chapter of the shader-jank story. Impeller compiles its shaders ahead of time, so the first scroll through a complex list no longer stutters while the driver compiles SkSL at runtime. For most apps, this is the single largest frame-time improvement since the engine moved off the platform's default text layout.
+Itu menutup bab terakhir kisah shader-jank. Impeller mengompilasi shader-nya lebih awal, sehingga scroll pertama melewati daftar kompleks tidak lagi tersendat selama driver mengompilasi SkSL saat runtime. Bagi sebagian besar aplikasi, ini adalah peningkatan waktu frame terbesar sejak engine meninggalkan tata letak teks default platform.
 
-It also narrows what your rendering code may assume:
+Ia juga mempersempit apa yang boleh diasumsikan kode rendering Anda:
 
-- **Custom fragment shaders.** `FragmentProgram` shaders written against SkSL are transpiled, not emulated. Dynamic loop bounds, large uniform arrays and exotic blend modes fail at build time rather than silently rendering wrong — which is better, but only if you have a test that exercises them.
-- **Blurs and masks.** `ImageFilter.blur` and `BackdropFilter` use a different algorithm with different sampling. A glass panel that looked one way under Skia will look slightly cleaner and cost noticeably less GPU time under Impeller.
-- **Shadows and elevation.** Impeller tessellates shadows differently, so every screen with elevation will produce a golden-test diff. Expect hundreds of diffs that are all correct.
-- **Glyph rendering.** Text metrics are stable, but glyph hinting and subpixel behaviour are not identical. Views that relied on fractional font sizes to hit a design spec may shift by a fraction of a pixel.
+- **Shader fragmen kustom.** Shader `FragmentProgram` yang ditulis untuk SkSL ditranspilasi, bukan diemulasi. Batas loop dinamis, array uniform besar, dan mode blend eksotis gagal saat build alih-alih diam-diam merender salah — itu lebih baik, tetapi hanya jika Anda punya tes yang menjalankannya.
+- **Blur dan mask.** `ImageFilter.blur` dan `BackdropFilter` memakai algoritma berbeda dengan sampling berbeda. Panel kaca yang tampak tertentu di Skia akan tampak sedikit lebih bersih dan memakan waktu GPU jauh lebih sedikit di Impeller.
+- **Bayangan dan elevation.** Impeller menesselasi bayangan secara berbeda, sehingga setiap layar dengan elevation akan menghasilkan diff golden test. Perkirakan ratusan diff yang semuanya benar.
+- **Rendering glyph.** Metrik teks stabil, tetapi hinting glyph dan perilaku subpiksel tidak identik. Tampilan yang mengandalkan ukuran font pecahan untuk mencapai spesifikasi desain bisa bergeser sepersekian piksel.
 
-The practical consequence is that visual regression testing stops being optional. If your team has been treating goldens as a nice-to-have, 3.50 is the release that turns them into the cheapest safety net you own.
+Konsekuensi praktisnya adalah pengujian regresi visual berhenti menjadi opsional. Jika tim Anda menganggap golden sebagai pelengkap, 3.50 adalah rilis yang mengubahnya menjadi jaring pengaman termurah yang Anda miliki.
 
 ```dart
-// Runs the shader through the real Impeller path in CI instead of assuming it works.
-testWidgets('glass shader compiles under Impeller', (tester) async {
+// Menjalankan shader lewat jalur Impeller sesungguhnya di CI, bukan mengasumsikan ia bekerja.
+testWidgets('shader kaca terkompilasi di Impeller', (tester) async {
   await tester.runAsync(() async {
     final program = await ui.FragmentProgram.fromAsset('shaders/glass.frag');
     expect(program.fragmentShader(), isNotNull);
@@ -67,13 +67,13 @@ testWidgets('glass shader compiles under Impeller', (tester) async {
 });
 ```
 
-## Material 2 is gone, and it is a theme migration rather than a rename
+## Material 2 sudah hilang, dan ini migrasi tema bukan sekadar penamaan ulang
 
-Material 3 has been the default for several releases, but `useMaterial3: false` remained the escape hatch for apps that had not finished the visual migration. The flag is removed in 3.50, along with the Material 2 defaults it selected.
+Material 3 telah menjadi default selama beberapa rilis, tetapi `useMaterial3: false` tetap menjadi jalan keluar bagi aplikasi yang belum menyelesaikan migrasi visualnya. Flag itu dihapus di 3.50, bersama default Material 2 yang ia pilih.
 
-For an app that never set the flag, this release changes little. For an app that pinned itself to Material 2 by setting it to `false`, the app changes appearance on upgrade day: typography switches to the 2021 type scale, components adopt new elevation and state-layer rules, and the density of several controls shifts.
+Bagi aplikasi yang tidak pernah menyetel flag tersebut, rilis ini mengubah sedikit. Bagi aplikasi yang mengunci diri ke Material 2 dengan menyetelnya ke `false`, tampilannya berubah pada hari peningkatan: tipografi beralih ke skala tipe 2021, komponen mengadopsi aturan elevation dan state layer baru, dan kerapatan beberapa kontrol bergeser.
 
-The expensive mistake here is trying to restore pixel parity. Material 2 and Material 3 are different design languages, and a theme hacked into producing the old pixels will fight every component you touch afterwards. Match hierarchy and brand intent instead, then let the components be themselves.
+Kesalahan mahal di sini adalah mencoba memulihkan kesamaan piksel. Material 2 dan Material 3 adalah bahasa desain berbeda, dan tema yang direkayasa untuk menghasilkan piksel lama akan berbenturan dengan setiap komponen yang Anda sentuh setelahnya. Cocokkan hierarki dan niat merek saja, lalu biarkan komponennya menjadi dirinya sendiri.
 
 ```dart
 final scheme = ColorScheme.fromSeed(
@@ -90,52 +90,52 @@ final theme = ThemeData(
 );
 ```
 
-Move brand decisions into a `ThemeExtension` and delete the per-screen `ElevatedButtonThemeData` overrides while you are in there. Every override you keep is a widget that will look wrong again in the next few releases.
+Pindahkan keputusan merek ke dalam `ThemeExtension` dan hapus override `ElevatedButtonThemeData` per layar selagi Anda di sana. Setiap override yang Anda pertahankan adalah widget yang akan tampak salah lagi dalam beberapa rilis mendatang.
 
-## Multi-window desktop is stable, and plugins are the bottleneck
+## Multi-window desktop stabil, dan plugin adalah penghambatnya
 
-Flutter's desktop story has always carried an asterisk: the engine wanted one window per process, and third-party packages worked around it. 3.50 makes multi-window a first-class part of the framework — one engine, several views, each with its own `WidgetsApp` lifecycle.
+Kisah desktop Flutter selalu membawa catatan kaki: engine menginginkan satu jendela per proses, dan paket pihak ketiga mengakalinya. 3.50 menjadikan multi-window bagian kelas satu dari framework — satu engine, beberapa view, masing-masing dengan siklus hidup `WidgetsApp` sendiri.
 
-That is a genuine win for tools, IDEs and anything that wants a detached inspector panel. It also exposes a class of plugin bug that has been invisible until now: plugins that cache a single `Activity`, hold a static `FlutterEngine` reference, or register a channel handler without a view identifier will fail on the second window. Camera, file picker and webview plugins are the usual suspects.
+Itu kemenangan nyata bagi perkakas, IDE, dan apa pun yang menginginkan panel inspektur terpisah. Ia juga menyingkap kelas bug plugin yang selama ini tak terlihat: plugin yang menyimpan satu `Activity`, memegang referensi `FlutterEngine` statis, atau mendaftarkan handler kanal tanpa pengenal view akan gagal pada jendela kedua. Plugin kamera, pemilih berkas, dan webview adalah tersangka biasanya.
 
-Run the two-window smoke test before you trust any of them. One window opening a webview while another picks a file is enough to find the problem in staging rather than in a support ticket.
+Jalankan smoke test dua jendela sebelum Anda memercayai salah satunya. Satu jendela membuka webview sementara jendela lain memilih berkas sudah cukup untuk menemukan masalahnya di staging alih-alih di tiket dukungan.
 
-## Web: Wasm is the default, and the payload grew
+## Web: Wasm menjadi default, dan ukurannya bertambah
 
-`flutter build web` now emits a WasmGC artifact by default. The old `--wasm` flag is gone, and the JavaScript lane survives only as a compatibility path for browsers without WasmGC support, selected by a loader that ships both artifacts.
+`flutter build web` kini menghasilkan artefak WasmGC secara default. Flag lama `--wasm` dihapus, dan jalur JavaScript bertahan hanya sebagai jalur kompatibilitas bagi browser tanpa dukungan WasmGC, dipilih oleh loader yang mengirim kedua artefak.
 
-The runtime profile is a clear improvement — steadier frame times, faster startup after the first load, no more main-thread compilation of Dart to JavaScript. The first-load profile is worse: you are shipping two artifacts, so a mid-sized app that used to start at 1.4 MB begins closer to 2.3 MB before compression. Deferred loading stops being a nicety and becomes part of the architecture.
+Profil runtime-nya jelas membaik — waktu frame lebih stabil, startup lebih cepat setelah muatan pertama, tidak ada lagi kompilasi Dart ke JavaScript di thread utama. Profil muat pertamanya lebih buruk: Anda mengirim dua artefak, sehingga aplikasi berukuran sedang yang dulu mulai di 1,4 MB kini mendekati 2,3 MB sebelum kompresi. Deferred loading berhenti menjadi kemewahan dan menjadi bagian dari arsitektur.
 
-Debug builds also get hot reload on web by default now, which quietly removes one of the last reasons to keep a native simulator open while writing UI code.
+Build debug juga kini mendapat hot reload di web secara default, yang diam-diam menghapus salah satu alasan terakhir untuk membiarkan simulator native tetap terbuka saat menulis kode UI.
 
-## The upgrade, in order
+## Peningkatan, secara berurutan
 
-Sequence matters more than speed here. This order keeps the framework upgrade separate from the visual migration, so that when something breaks you know which change caused it.
+Urutan lebih penting daripada kecepatan di sini. Urutan ini memisahkan peningkatan framework dari migrasi visual, sehingga ketika ada yang rusak Anda tahu perubahan mana penyebabnya.
 
-1. **Pin the SDK and upgrade CI first.** Bump the version in your toolchain file, run `flutter pub get`, and let the pipeline fail before a human touches the app. A failing analyzer in CI is cheaper than a failing build on a Friday.
-2. **Upgrade dependencies in one commit, then apply mechanical fixes.** `flutter pub upgrade --major-versions`, followed by `dart fix --apply`. Most Material 2 removals are covered by automated fixes, and reviewing a mechanical diff is faster than typing one.
-3. **Regenerate goldens deliberately.** Review the diffs in batches by screen, not individually. If a screen's diff is structural rather than rendering-level, that is a layout bug, not an Impeller difference.
-4. **Profile on the worst device you support.** Impeller's memory footprint on 2 GB Android devices is higher than Skia's was, and the raster cache behaves differently under memory pressure. A device pass on the oldest phone in your support matrix is not optional.
-5. **Ship behind a staged rollout with the previous train intact.** Keep the 3.4x build available for a week. Rollback is a business decision; having a build to roll back to is an engineering one.
+1. **Kunci SDK dan tingkatkan CI lebih dulu.** Naikkan versi di berkas toolchain Anda, jalankan `flutter pub get`, dan biarkan pipeline gagal sebelum manusia menyentuh aplikasinya. Analyzer yang gagal di CI lebih murah daripada build yang gagal di hari Jumat.
+2. **Tingkatkan dependensi dalam satu commit, lalu terapkan perbaikan mekanis.** `flutter pub upgrade --major-versions`, diikuti `dart fix --apply`. Sebagian besar penghapusan Material 2 tercakup perbaikan otomatis, dan meninjau diff mekanis lebih cepat daripada mengetiknya.
+3. **Regenerasi golden secara sengaja.** Tinjau diff per batch per layar, bukan satu per satu. Jika diff sebuah layar bersifat struktural dan bukan level rendering, itu bug tata letak, bukan perbedaan Impeller.
+4. **Profil di perangkat terburuk yang Anda dukung.** Jejak memori Impeller di perangkat Android 2 GB lebih tinggi daripada Skia, dan raster cache berperilaku berbeda di bawah tekanan memori. Uji perangkat pada ponsel tertua di matriks dukungan Anda bukan hal opsional.
+5. **Rilis bertahap dengan train sebelumnya tetap utuh.** Simpan build 3.4x selama seminggu. Rollback adalah keputusan bisnis; punya build untuk di-rollback adalah keputusan rekayasa.
 
-| What breaks | Detect it with | Fix |
+| Apa yang rusak | Deteksi dengan | Perbaikan |
 | --- | --- | --- |
-| Custom SkSL shaders | A shader compile test | Rewrite inside Impeller's subset |
-| Material 2 visuals | Golden and screenshot diffs | Adopt M3, move brand to extensions |
-| Single-window plugins | A two-window smoke test | Update, or isolate the plugin |
-| Web first load | A bundle-size check in CI | Deferred imports, lazy routes |
-| iOS/macOS builds | A clean build on a fresh runner | Commit the SPM migration |
+| Shader SkSL kustom | Tes kompilasi shader | Tulis ulang di dalam subset Impeller |
+| Tampilan Material 2 | Diff golden dan tangkapan layar | Adopsi M3, pindahkan merek ke extensions |
+| Plugin satu jendela | Smoke test dua jendela | Perbarui, atau isolasi plugin-nya |
+| Muat pertama web | Pemeriksaan ukuran bundel di CI | Deferred import, rute lazy |
+| Build iOS/macOS | Build bersih di runner baru | Commit migrasi SPM |
 
-## What 3.50 still does not fix
+## Yang masih belum diperbaiki 3.50
 
-Deleting Skia makes the engine simpler, but it does not make the ecosystem faster. The long tail of packages that have not migrated is now the primary risk in any upgrade, and the framework cannot fix that for you.
+Menghapus Skia membuat engine lebih sederhana, tetapi tidak membuat ekosistemnya lebih cepat. Ekor panjang paket yang belum bermigrasi kini menjadi risiko utama dalam setiap peningkatan, dan framework tidak bisa memperbaikinya untuk Anda.
 
-The rest of the list is familiar. State restoration still requires more manual work than it should. Build times on large monorepos remain the biggest tax on teams that ship several Flutter apps from one repository. Desktop accessibility still lags the platform toolkits. And `flutter test` cannot catch a rendering regression without goldens, which is exactly the gap 3.50 widens.
+Sisa daftarnya akrab. Restorasi state masih menuntut lebih banyak kerja manual daripada seharusnya. Waktu build di monorepo besar tetap menjadi pajak terbesar bagi tim yang merilis beberapa aplikasi Flutter dari satu repositori. Aksesibilitas desktop masih tertinggal dari toolkit platform. Dan `flutter test` tidak bisa menangkap regresi rendering tanpa golden, yang justru celah yang dilebarkan 3.50.
 
-None of those are reasons to delay. They are reasons to budget two sprints instead of two days, and to treat the visual diff as a deliverable rather than as noise.
+Tidak satu pun dari itu alasan untuk menunda. Semua itu alasan untuk menganggarkan dua sprint alih-alih dua hari, dan memperlakukan diff visual sebagai deliverable alih-alih kebisingan.
 
-## The verdict
+## Putusannya
 
-Flutter 3.50 is the release the framework needed to make two years ago, delivered with unusual discipline: the removals are complete rather than partial, and the escape hatches are gone rather than deprecated again. Apps that upgrade carefully will end up faster, smaller in architectural terms, and easier to reason about.
+Flutter 3.50 adalah rilis yang dibutuhkan framework ini dua tahun lalu, dikirim dengan disiplin yang tidak biasa: penghapusannya tuntas, bukan sebagian, dan jalan keluarnya hilang, bukan dideprecate lagi. Aplikasi yang meningkat dengan hati-hati akan berakhir lebih cepat, lebih kecil secara arsitektural, dan lebih mudah dinalar.
 
-The bill is real, though, and it is denominated in golden tests, plugin audits and one uncomfortable week of visual review. Teams that plan for that will treat 3.50 as the release that finally paid off the framework's debt. Teams that do not will spend the same two sprints anyway — just without a schedule.
+Tetapi tagihannya nyata, dan denominasinya adalah golden test, audit plugin, dan satu pekan peninjauan visual yang tidak nyaman. Tim yang merencanakannya akan menganggap 3.50 sebagai rilis yang akhirnya melunasi utang framework. Tim yang tidak akan tetap menghabiskan dua sprint yang sama — hanya tanpa jadwal.

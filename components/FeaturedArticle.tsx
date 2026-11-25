@@ -99,7 +99,7 @@ export function FeaturedArticle({
           href={href}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-colors hover:text-brand"
         >
-          Read story
+          Baca artikel
           <ArrowRight className="size-3.5" aria-hidden="true" />
         </Link>
       </div>

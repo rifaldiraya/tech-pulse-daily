@@ -1,8 +1,8 @@
 ---
-title: "Server Components in Next.js: A Practical Mental Model"
+title: "Server Components di Next.js: Model Mental yang Praktis"
 slug: "nextjs-server-components-mental-model"
-description: "Where the server/client boundary belongs, what actually crosses it, and the patterns that keep App Router applications fast and understandable."
-category: "Next.js Development"
+description: "Di mana batas server/klien seharusnya berada, apa yang benar-benar melintasinya, dan pola yang menjaga aplikasi App Router tetap cepat dan mudah dipahami."
+category: "Pengembangan Next.js"
 tags:
   - Next.js
   - React
@@ -15,23 +15,23 @@ featured: true
 popular: true
 popularRank: 2
 coverImage: "/images/articles/nextjs-server-components-mental-model.png"
-coverImageAlt: "Diagram of server and client component boundaries"
+coverImageAlt: "Diagram batas komponen server dan klien"
 readingTime: 8
 draft: false
 ---
 
-# Server Components in Next.js: A Practical Mental Model
+# Server Components di Next.js: Model Mental yang Praktis
 
-The App Router is easiest to reason about when you stop thinking in pages and start thinking in boundaries. A server component runs where the data lives. A client component runs where the interaction lives. Most architectural mistakes come from putting the boundary in the wrong place.
+App Router paling mudah dinalar ketika Anda berhenti berpikir dalam halaman dan mulai berpikir dalam batas. Komponen server berjalan di tempat datanya berada. Komponen klien berjalan di tempat interaksinya berada. Sebagian besar kesalahan arsitektur berasal dari menempatkan batasnya di tempat yang salah.
 
-## The boundary is a serialization boundary
+## Batasnya adalah batas serialisasi
 
-Server components can read files, query databases, and use secrets. Client components receive props that must be serializable: strings, numbers, booleans, plain objects, arrays, dates, and a few React-specific values.
+Komponen server bisa membaca berkas, mengueri basis data, dan memakai rahasia. Komponen klien menerima prop yang harus bisa diserialisasi: string, angka, boolean, objek biasa, array, tanggal, dan beberapa nilai khusus React.
 
-Functions are not serializable unless they are server actions. Class instances, database clients, and closures do not cross the boundary.
+Fungsi tidak bisa diserialisasi kecuali sebagai server action. Instance kelas, klien basis data, dan closure tidak melintasi batas itu.
 
 ```tsx
-// app/articles/page.tsx — server component
+// app/articles/page.tsx — komponen server
 import { getAllArticles } from "@/lib/articles";
 import { ArticleFilters } from "@/components/ArticleFilters";
 
@@ -40,7 +40,7 @@ export default async function ArticlesPage() {
 
   return (
     <section>
-      <h1>All articles</h1>
+      <h1>Semua artikel</h1>
       <ArticleFilters
         categories={[...new Set(articles.map((article) => article.category))]}
       />
@@ -54,11 +54,11 @@ export default async function ArticlesPage() {
 }
 ```
 
-`ArticleFilters` can be a client component because it needs state. The article list stays on the server because it only needs data.
+`ArticleFilters` bisa menjadi komponen klien karena ia butuh state. Daftar artikelnya tetap di server karena ia hanya butuh data.
 
-## Fetch data where it is used
+## Ambil data di tempat ia dipakai
 
-A common habit from client-side React is fetching at the top and drilling data down. With server components, it is often better to fetch in the component that renders the data. Next.js deduplicates identical requests during a render pass, and the code stays closer to its consumer.
+Kebiasaan umum dari React sisi klien adalah mengambil data di atas lalu mengopernya ke bawah. Dengan komponen server, sering kali lebih baik mengambil data di komponen yang merendernya. Next.js menghapus duplikasi permintaan identik selama satu lintasan render, dan kodenya tetap dekat dengan pengonsumsinya.
 
 ```tsx
 export default async function RelatedArticles({ slug }: { slug: string }) {
@@ -67,36 +67,36 @@ export default async function RelatedArticles({ slug }: { slug: string }) {
 }
 ```
 
-The trade-off is coupling: a deeply nested server component can make caching harder to reason about. For pages with strict revalidation requirements, fetch at the route segment and pass explicit props.
+Trade-off-nya adalah kopling: komponen server yang bersarang dalam bisa mempersulit penalaran caching. Untuk halaman dengan kebutuhan revalidasi ketat, ambil data di segmen rute dan oper prop eksplisit.
 
-## Keep client components at the leaves
+## Jaga komponen klien tetap di daun
 
-The most expensive mistake is marking a layout `"use client"` because one button needs state. That pulls the entire subtree into the client bundle and removes server-only capabilities.
+Kesalahan termahal adalah menandai sebuah layout `"use client"` karena satu tombol butuh state. Itu menarik seluruh subtree ke bundel klien dan mencabut kemampuan khusus server.
 
-Instead, extract the interactive leaf:
+Sebagai gantinya, ekstrak daun interaktifnya:
 
-- A theme toggle becomes its own client component.
-- A search box becomes a client component that receives an index.
-- A mobile menu becomes a client component inside a server header.
+- Tombol tema menjadi komponen klien tersendiri.
+- Kotak pencarian menjadi komponen klien yang menerima indeks.
+- Menu mobile menjadi komponen klien di dalam header server.
 
-Server components can render client components, but not the other way around. Design the tree so interactivity sits at the edges.
+Komponen server bisa merender komponen klien, tetapi tidak sebaliknya. Rancang pohonnya agar interaktivitas berada di tepinya.
 
-## Caching is explicit, not accidental
+## Caching itu eksplisit, bukan kebetulan
 
-Next.js offers request memoisation, data cache, and full route cache. They solve different problems:
+Next.js menawarkan memoisasi permintaan, cache data, dan cache rute penuh. Ketiganya menyelesaikan masalah berbeda:
 
-| Layer | Scope | Typical control |
+| Lapisan | Cakupan | Kontrol khas |
 | --- | --- | --- |
-| Request memoisation | One render pass | Automatic |
-| Data cache | Across requests/deploys | `fetch` options, `cache` |
-| Full route cache | Static routes | Static rendering |
-| Client router cache | Browser navigation | Segment config |
+| Memoisasi permintaan | Satu lintasan render | Otomatis |
+| Cache data | Antar permintaan/deploy | Opsi `fetch`, `cache` |
+| Cache rute penuh | Rute statis | Rendering statis |
+| Cache router klien | Navigasi browser | Konfigurasi segmen |
 
-For a Markdown publication, most content is static. Generate routes at build time and avoid dynamic APIs unless a page genuinely depends on the request. Reading `cookies()` or `headers()` opts a route into dynamic rendering, which is correct for personalisation and wrong for an article page.
+Untuk publikasi berbasis Markdown, sebagian besar konten bersifat statis. Hasilkan rute saat build dan hindari API dinamis kecuali sebuah halaman benar-benar bergantung pada permintaannya. Membaca `cookies()` atau `headers()` membuat rute masuk ke rendering dinamis, yang benar untuk personalisasi dan salah untuk halaman artikel.
 
-## Streaming improves perceived performance
+## Streaming meningkatkan performa yang dirasakan
 
-A slow section should not block the rest of the page. Wrap it in `Suspense` and provide a skeleton that matches the final layout.
+Bagian yang lambat tidak boleh memblokir sisa halaman. Bungkus dalam `Suspense` dan sediakan skeleton yang cocok dengan tata letak akhirnya.
 
 ```tsx
 <Suspense fallback={<RelatedArticlesSkeleton />}>
@@ -104,20 +104,20 @@ A slow section should not block the rest of the page. Wrap it in `Suspense` and 
 </Suspense>
 ```
 
-The skeleton is part of the design, not an afterthought. Layout shift is more noticeable than a slightly longer wait.
+Skeleton adalah bagian dari desain, bukan tambahan belakangan. Pergeseran tata letak lebih terasa daripada penantian yang sedikit lebih lama.
 
-## Server actions are not a data layer
+## Server action bukan lapisan data
 
-Server actions are convenient for mutations, but they are still endpoints. Validate input, check authorisation, and return typed results. Do not assume that because a function is called from a component, only that component can call it.
+Server action memudahkan mutasi, tetapi ia tetap endpoint. Validasi input, periksa otorisasi, dan kembalikan hasil bertipe. Jangan mengasumsikan bahwa karena sebuah fungsi dipanggil dari komponen, hanya komponen itu yang bisa memanggilnya.
 
-For this publication there is no backend at all, which is a feature: the attack surface is the static output, not a mutation API.
+Untuk publikasi ini tidak ada backend sama sekali, dan itu sebuah fitur: permukaan serangannya adalah keluaran statis, bukan API mutasi.
 
-## A checklist for the boundary
+## Daftar periksa untuk batasnya
 
-- Does this component need browser APIs, state, or effects? Make it a client component.
-- Does it need secrets or filesystem access? Keep it on the server.
-- Are props serializable? If not, move the data fetching down.
-- Is the client boundary as small as possible? If not, extract leaves.
-- Does the route need request data? If not, keep it static.
+- Apakah komponen ini butuh API browser, state, atau efek? Jadikan komponen klien.
+- Apakah ia butuh rahasia atau akses sistem berkas? Biarkan di server.
+- Apakah prop-nya bisa diserialisasi? Jika tidak, pindahkan pengambilan datanya ke bawah.
+- Apakah batas kliennya sudah sekecil mungkin? Jika belum, ekstrak daunnya.
+- Apakah rute ini butuh data permintaan? Jika tidak, biarkan statis.
 
-The mental model is simple: server components produce data and markup; client components add interaction. Put the line where the work changes, and the App Router becomes much less mysterious.
+Model mentalnya sederhana: komponen server menghasilkan data dan markup; komponen klien menambahkan interaksi. Letakkan garisnya di tempat pekerjaannya berubah, dan App Router menjadi jauh lebih tidak misterius.

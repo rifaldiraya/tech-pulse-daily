@@ -40,17 +40,17 @@ export async function generateMetadata({
 
   if (!category || page < 2 || page > pageCount(slug)) {
     return {
-      title: "Page not found",
+      title: "Halaman tidak ditemukan",
       robots: { index: false, follow: false },
     };
   }
 
   const path = `/category/${category.slug}/page/${page}`;
-  const title = `${category.name} — page ${page}`;
+  const title = `${category.name} — halaman ${page}`;
 
   return {
     title,
-    description: `Page ${page} of ${pageCount(slug)} in the ${category.name} section. ${category.description}`,
+    description: `Halaman ${page} dari ${pageCount(slug)} pada rubrik ${category.name}. ${category.description}`,
     alternates: { canonical: path },
     openGraph: {
       type: "website",

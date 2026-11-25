@@ -34,7 +34,7 @@ export function CategoryArchive({
       ? {
           slug,
           name: articles[0].category,
-          description: `Articles filed under ${articles[0].category}.`,
+          description: `Artikel dengan rubrik ${articles[0].category}.`,
         }
       : undefined);
 
@@ -58,7 +58,7 @@ export function CategoryArchive({
             articles.map(toSummary),
           ),
           buildBreadcrumbJsonLd([
-            { name: "Home", path: "/" },
+            { name: "Beranda", path: "/" },
             { name: category.name, path: `/category/${category.slug}` },
           ]),
         ]}
@@ -68,13 +68,13 @@ export function CategoryArchive({
         <div className="container-page py-8 sm:py-10">
           <Breadcrumbs
             items={[
-              { name: "Home", href: "/" },
+              { name: "Beranda", href: "/" },
               { name: category.name, href: `/category/${category.slug}` },
             ]}
           />
           <div className="mt-6 grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end">
             <div>
-              <p className="eyebrow">Section</p>
+              <p className="eyebrow">Rubrik</p>
               <h1 className="mt-2 text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl">
                 {category.name}
               </h1>
@@ -88,7 +88,7 @@ export function CategoryArchive({
                   {articles.length}
                 </p>
                 <p className="text-xs uppercase tracking-[0.12em] text-muted">
-                  {articles.length === 1 ? "Story" : "Stories"}
+                  "Artikel"
                 </p>
               </div>
               <div>
@@ -96,7 +96,7 @@ export function CategoryArchive({
                   {formatLatestYear(articles[0]?.publishedAt)}
                 </p>
                 <p className="text-xs uppercase tracking-[0.12em] text-muted">
-                  Latest year
+                  Tahun terbaru
                 </p>
               </div>
             </div>
@@ -112,10 +112,10 @@ export function CategoryArchive({
                 id="category-featured"
                 className="text-sm font-bold uppercase tracking-[0.14em] text-ink"
               >
-                Top story
+                Berita utama
               </h2>
               <span className="text-xs text-muted">
-                {pluralise(articles.length, "published article")}
+                {pluralise(articles.length, "artikel terbit")}
               </span>
             </div>
             <FeaturedArticle article={toSummary(featured)} priority />
@@ -131,10 +131,10 @@ export function CategoryArchive({
               id="category-grid-heading"
               className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-3xl"
             >
-              {paginated.currentPage === 1 ? "More in this section" : "Stories"}
+              {paginated.currentPage === 1 ? "Lainnya di rubrik ini" : "Artikel"}
             </h2>
             <p className="text-xs text-muted">
-              Page {paginated.currentPage} of {paginated.totalPages}
+              Halaman {paginated.currentPage} dari {paginated.totalPages}
             </p>
           </div>
 
@@ -151,7 +151,7 @@ export function CategoryArchive({
             basePath={`/category/${category.slug}/page`}
             firstPagePath={`/category/${category.slug}`}
             mode="path"
-            label={`${category.name} pagination`}
+            label={`Navigasi halaman ${category.name}`}
           />
         </section>
 
@@ -164,7 +164,7 @@ export function CategoryArchive({
               id="other-sections"
               className="text-sm font-bold uppercase tracking-[0.14em] text-ink"
             >
-              Explore other sections
+              Jelajahi rubrik lainnya
             </h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {allCategories.map((item) => (

@@ -61,7 +61,7 @@ interface LeadsLeapAdProps {
 export function LeadsLeapAd({
   ads = LEADSLEAP.ads,
   className,
-  label = "Sponsored links",
+  label = "Tautan bersponsor",
 }: LeadsLeapAdProps) {
   const { isDark, narrow } = useWidgetEnvironment();
   const frameRef = useRef<HTMLIFrameElement>(null);

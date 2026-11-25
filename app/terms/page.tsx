@@ -5,9 +5,9 @@ import { PageHeader } from "@/components/PageHeader";
 import { NEWSLETTER } from "@/lib/newsletter";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
+  title: "Ketentuan Layanan",
   description:
-    "Terms of Service for the TechPulse demonstration site, including content status, acceptable use, and disclaimers.",
+    "Ketentuan Layanan untuk situs demonstrasi TechPulse, termasuk status konten, penggunaan yang dapat diterima, dan penafian.",
   alternates: { canonical: "/terms" },
 };
 
@@ -15,14 +15,14 @@ export default function TermsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Terms"
-        title="Terms of Service"
-        description="The ground rules for using this demonstration technology publication."
+        eyebrow="Ketentuan"
+        title="Ketentuan Layanan"
+        description="Aturan dasar penggunaan publikasi teknologi demonstrasi ini."
         breadcrumbs={[
-          { name: "Home", href: "/" },
-          { name: "Terms of Service", href: "/terms" },
+          { name: "Beranda", href: "/" },
+          { name: "Ketentuan Layanan", href: "/terms" },
         ]}
-        meta="Demo template · Last updated November 2026"
+        meta="Templat demo · Terakhir diperbarui November 2026"
       />
 
       <div className="container-page py-12 sm:py-16">
@@ -32,142 +32,147 @@ export default function TermsPage() {
               <Info className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
               <span>
                 <strong className="font-semibold text-ink">
-                  Template terms, not legal advice.
+                  Ketentuan templat, bukan nasihat hukum.
                 </strong>{" "}
-                These terms are written for a demonstration project. If you
-                operate this site commercially, replace them with terms reviewed
-                by a qualified lawyer in your jurisdiction.
+                Ketentuan ini ditulis untuk proyek demonstrasi. Jika Anda
+                mengoperasikan situs ini secara komersial, gantilah dengan
+                ketentuan yang telah ditinjau pengacara kompeten di yurisdiksi
+                Anda.
               </span>
             </p>
           </aside>
 
           <div className="article-prose">
-            <h2>1. Acceptance</h2>
+            <h2>1. Penerimaan</h2>
             <p>
-              By accessing this website you agree to these terms. If you do not
-              agree, please do not use the site. &ldquo;TechPulse&rdquo; refers to
-              this demonstration publication and its maintainers.
+              Dengan mengakses situs web ini Anda menyetujui ketentuan ini. Jika
+              Anda tidak menyetujuinya, mohon jangan menggunakan situs ini.
+              &ldquo;TechPulse&rdquo; merujuk pada publikasi demonstrasi ini dan
+              para pengelolanya.
             </p>
 
-            <h2>2. What this site is</h2>
+            <h2>2. Apa itu situs ini</h2>
             <p>
-              TechPulse is a static technology magazine built with Next.js and
-              Markdown. It is a portfolio and engineering demonstration. Its
-              articles are sample educational content. They are not a live news
-              service, do not report real current events, and must not be cited
-              as factual reporting about any company, product, or person. Any
-              bylines are sample personas.
+              TechPulse adalah majalah teknologi statis yang dibangun dengan
+              Next.js dan Markdown. Situs ini merupakan portofolio dan demonstrasi
+              rekayasa. Artikelnya adalah contoh konten edukatif. Artikel tersebut
+              bukan layanan berita langsung, tidak melaporkan peristiwa aktual
+              nyata, dan tidak boleh dikutip sebagai laporan faktual tentang
+              perusahaan, produk, atau orang mana pun. Semua nama penulis adalah
+              persona contoh.
             </p>
 
-            <h2>3. Content and intellectual property</h2>
+            <h2>3. Konten dan kekayaan intelektual</h2>
             <p>
-              The site&apos;s text, design, and code are provided for
-              demonstration and evaluation. No licence is granted to republish,
-              resell, or redistribute substantial portions of the content except
-              as permitted by applicable law. You may link to articles, quote
-              short excerpts with attribution, and use the project for personal
-              learning.
+              Teks, desain, dan kode situs disediakan untuk demonstrasi dan
+              evaluasi. Tidak ada lisensi yang diberikan untuk menerbitkan ulang,
+              menjual kembali, atau mendistribusikan ulang bagian substansial dari
+              konten, kecuali sebagaimana diizinkan hukum yang berlaku. Anda boleh
+              menautkan ke artikel, mengutip kutipan singkat dengan atribusi, dan
+              menggunakan proyek ini untuk pembelajaran pribadi.
             </p>
             <p>
-              Product names, logos, and trademarks mentioned on the site belong
-              to their respective owners. Their appearance does not imply
-              endorsement or affiliation.
+              Nama produk, logo, dan merek dagang yang disebutkan di situs ini milik
+              pemiliknya masing-masing. Kemunculannya tidak menyiratkan dukungan
+              atau afiliasi.
             </p>
 
-            <h2>4. Acceptable use</h2>
-            <p>You agree not to:</p>
+            <h2>4. Penggunaan yang dapat diterima</h2>
+            <p>Anda setuju untuk tidak:</p>
             <ul>
               <li>
-                Use the site in a way that violates applicable law or the rights
-                of others.
+                Menggunakan situs ini dengan cara yang melanggar hukum yang berlaku
+                atau hak orang lain.
               </li>
               <li>
-                Attempt to gain unauthorised access to the site, its hosting, or
-                any related systems.
+                Mencoba memperoleh akses tanpa izin ke situs, hostingnya, atau
+                sistem terkait.
               </li>
               <li>
-                Interfere with availability through automated scraping,
-                denial-of-service activity, or excessive requests.
+                Mengganggu ketersediaan melalui scraping otomatis, aktivitas
+                denial-of-service, atau permintaan berlebihan.
               </li>
               <li>
-                Misrepresent the sample content as real reporting or attribute
-                fictional statements to real organisations.
+                Menyajikan konten contoh sebagai laporan nyata atau mengaitkan
+                pernyataan fiktif kepada organisasi sungguhan.
               </li>
               <li>
-                Remove attribution or present the content as your own
-                editorial work.
+                Menghapus atribusi atau menyajikan konten sebagai karya editorial
+                Anda sendiri.
               </li>
             </ul>
 
-            <h2>5. No professional advice</h2>
+            <h2>5. Bukan nasihat profesional</h2>
             <p>
-              Content is provided for general information and education. It is
-              not legal, financial, medical, security, or other professional
-              advice. Engineering guidance may not fit your environment. Verify
-              recommendations, test changes, and consult a qualified
-              professional before making decisions with significant impact.
+              Konten disediakan untuk informasi umum dan edukasi. Konten ini bukan
+              nasihat hukum, keuangan, medis, keamanan, atau nasihat profesional
+              lainnya. Panduan rekayasa mungkin tidak cocok untuk lingkungan Anda.
+              Verifikasi rekomendasi, uji perubahan, dan konsultasikan dengan
+              profesional yang kompeten sebelum mengambil keputusan berdampak
+              signifikan.
             </p>
 
-            <h2>6. Accuracy and availability</h2>
+            <h2>6. Akurasi dan ketersediaan</h2>
             <p>
-              The site is provided on an &ldquo;as is&rdquo; and &ldquo;as
-              available&rdquo; basis. No warranty is made that content is
-              accurate, complete, current, or error-free, or that the site will
-              be uninterrupted or secure. Features may change or be removed
-              without notice.
+              Situs ini disediakan atas dasar &ldquo;sebagaimana adanya&rdquo; dan
+              &ldquo;sebagaimana tersedia&rdquo;. Tidak ada jaminan bahwa konten
+              akurat, lengkap, mutakhir, atau bebas kesalahan, atau bahwa situs akan
+              tersedia tanpa gangguan atau aman. Fitur dapat berubah atau dihapus
+              tanpa pemberitahuan.
             </p>
 
-            <h2>7. External links</h2>
+            <h2>7. Tautan eksternal</h2>
             <p>
-              The site may link to third-party websites and services. Those
-              destinations are not controlled by TechPulse, and their terms and
-              privacy practices apply. Links do not imply endorsement.
+              Situs ini dapat menautkan ke situs web dan layanan pihak ketiga.
+              Tujuan tersebut tidak dikendalikan TechPulse, dan ketentuan serta
+              praktik privasi mereka berlaku. Tautan tidak menyiratkan dukungan.
             </p>
 
-            <h2>8. Newsletter and interactive features</h2>
+            <h2>8. Buletin dan fitur interaktif</h2>
             {NEWSLETTER.enabled ? (
               <p>
-                Newsletter subscriptions are collected and delivered by
-                Buttondown, an external mailing list service. By submitting the
-                form you consent to your email address being stored by that
-                service for the purpose of sending the newsletter, and you can
-                unsubscribe from any issue. Search and theme preference operate
-                locally in your browser. Social sharing links open third-party
-                sites only when you choose them.
+                Langganan buletin dikumpulkan dan dikirim oleh Buttondown, layanan
+                milis eksternal. Dengan mengirim formulir Anda menyetujui alamat
+                email Anda disimpan oleh layanan tersebut untuk tujuan pengiriman
+                buletin, dan Anda dapat berhenti berlangganan dari edisi mana pun.
+                Pencarian dan preferensi tema berjalan secara lokal di browser Anda.
+                Tautan berbagi sosial hanya membuka situs pihak ketiga saat Anda
+                memilihnya.
               </p>
             ) : (
               <p>
-                The newsletter form is disabled and not connected to any mailing
-                service. No subscription is created and no submission is stored.
-                Search and theme preference operate locally in your browser.
-                Social sharing links open third-party sites only when you choose
-                them.
+                Formulir buletin dinonaktifkan dan tidak terhubung ke layanan milis
+                apa pun. Tidak ada langganan yang dibuat dan tidak ada pengiriman
+                yang disimpan. Pencarian dan preferensi tema berjalan secara lokal di
+                browser Anda. Tautan berbagi sosial hanya membuka situs pihak ketiga
+                saat Anda memilihnya.
               </p>
             )}
 
-            <h2>9. Limitation of liability</h2>
+            <h2>9. Pembatasan tanggung jawab</h2>
             <p>
-              To the maximum extent permitted by law, TechPulse and its
-              contributors are not liable for indirect, incidental, special,
-              consequential, or punitive damages, or for any loss of data,
-              profits, or business opportunity arising from your use of the site
-              or reliance on its content. Nothing in these terms excludes
-              liability that cannot legally be excluded.
+              Sejauh diizinkan hukum, TechPulse dan para kontributornya tidak
+              bertanggung jawab atas kerugian tidak langsung, insidental, khusus,
+              konsekuensial, atau punitif, maupun atas kehilangan data, keuntungan,
+              atau peluang bisnis yang timbul dari penggunaan situs ini atau
+              ketergantungan pada kontennya. Tidak ada bagian dari ketentuan ini yang
+              mengecualikan tanggung jawab yang secara hukum tidak dapat
+              dikecualikan.
             </p>
 
-            <h2>10. Changes to these terms</h2>
+            <h2>10. Perubahan ketentuan ini</h2>
             <p>
-              These terms may be updated as the project changes. The revised
-              version becomes effective when published on this page. Continued
-              use of the site after changes constitutes acceptance of the revised
-              terms.
+              Ketentuan ini dapat diperbarui seiring perubahan proyek. Versi revisi
+              berlaku saat diterbitkan di halaman ini. Penggunaan situs yang
+              berlanjut setelah perubahan merupakan penerimaan atas ketentuan yang
+              telah direvisi.
             </p>
 
-            <h2>11. Contact</h2>
+            <h2>11. Kontak</h2>
             <p>
-              This demonstration has no monitored inbox. See the{" "}
-              <Link href="/contact">contact page</Link> for illustrative
-              editorial addresses and guidance on adapting the project.
+              Demonstrasi ini tidak memiliki kotak masuk yang dipantau. Lihat{" "}
+              <Link href="/contact">halaman kontak</Link> untuk alamat editorial
+              ilustratif dan panduan mengadaptasi proyek ini.
             </p>
           </div>
 
@@ -176,13 +181,13 @@ export default function TermsPage() {
               href="/privacy-policy"
               className="inline-flex items-center gap-2 rounded-full border border-hairline px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
             >
-              Privacy Policy
+              Kebijakan Privasi
             </Link>
             <Link
               href="/about"
               className="inline-flex items-center gap-2 rounded-full border border-hairline px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
             >
-              About TechPulse
+              Tentang TechPulse
             </Link>
           </div>
         </div>

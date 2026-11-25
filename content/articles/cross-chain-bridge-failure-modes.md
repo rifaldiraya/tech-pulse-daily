@@ -1,102 +1,102 @@
 ---
-title: "The Bridge Bug: Why Cross-Chain Security Keeps Failing the Same Way"
+title: "Bug Jembatan: Mengapa Keamanan Lintas Rantai Terus Gagal dengan Cara yang Sama"
 slug: "cross-chain-bridge-failure-modes"
-description: "Bridges lose funds to the same five patterns — unverified messages, overlapping signers, replay, mint authority and uncapped exits. The fix is architectural, not another audit."
+description: "Jembatan kehilangan dana karena lima pola yang sama — pesan tak terverifikasi, penandatangan tumpang tindih, replay, otoritas mint, dan penarikan tanpa batas. Perbaikannya bersifat arsitektural, bukan audit lagi."
 category: "Blockchain"
 tags:
-  - Cross-Chain
-  - Bridges
-  - Security
-  - Consensus
-  - Key Management
+  - Lintas Rantai
+  - Jembatan
+  - Keamanan
+  - Konsensus
+  - Manajemen Kunci
 author: "TechPulse Admin"
 publishedAt: "2026-11-16"
 featured: true
 coverImage: "/images/articles/cross-chain-bridge-failure-modes.png"
-coverImageAlt: "Blueprint diagram of two blockchains joined by a relay layer, with a forged message bypassing the verifier"
+coverImageAlt: "Diagram cetak biru dua blockchain yang dihubungkan lapisan relay, dengan pesan palsu melewati verifier"
 readingTime: 9
 draft: false
 ---
 
-# The Bridge Bug: Why Cross-Chain Security Keeps Failing the Same Way
+# Bug Jembatan: Mengapa Keamanan Lintas Rantai Terus Gagal dengan Cara yang Sama
 
-A bridge is a promise: assets locked on one chain will be honoured on another. Unlike a contract that only moves its own state, a bridge asks a foreign chain to believe a message. That belief is enforced by two things — a verification rule and a set of keys — and nearly every major loss has broken one of them.
+Jembatan adalah janji: aset yang dikunci di satu rantai akan dihormati di rantai lain. Berbeda dari kontrak yang hanya mengubah state-nya sendiri, jembatan meminta rantai asing untuk memercayai sebuah pesan. Kepercayaan itu ditegakkan oleh dua hal — aturan verifikasi dan sekumpulan kunci — dan hampir setiap kerugian besar mematahkan salah satunya.
 
-The incidents are familiar: Wormhole, Ronin, Nomad, Harmony, BNB Chain. What gets less attention is how similar the underlying mistakes are. None of them required a novel cryptographic break. Each one turned a known failure mode into a nine-figure loss because the bridge had no second line of defence once the first one failed.
+Insidennya akrab: Wormhole, Ronin, Nomad, Harmony, BNB Chain. Yang kurang diperhatikan adalah betapa mirip kesalahan mendasarnya. Tidak satu pun membutuhkan pematahan kriptografi baru. Masing-masing mengubah mode kegagalan yang sudah diketahui menjadi kerugian sembilan digit karena jembatan itu tidak punya lapis pertahanan kedua setelah yang pertama gagal.
 
-## A bridge is a consensus adapter
+## Jembatan adalah adaptor konsensus
 
-A source chain produces finality. A destination chain needs to decide whether an event on the source actually happened. Everything else is plumbing.
+Rantai sumber menghasilkan finalitas. Rantai tujuan perlu memutuskan apakah sebuah peristiwa di sumber benar-benar terjadi. Sisanya hanya perpipaan.
 
-There are only a few ways to answer that question:
+Hanya ada beberapa cara menjawab pertanyaan itu:
 
-- **Light client.** The destination verifies the source chain's headers and proofs itself.
-- **Optimistic.** A message is assumed valid unless someone proves otherwise within a challenge window.
-- **Validity proof.** A prover supplies a zero-knowledge proof that the state transition is correct.
-- **External validator set.** A group of signers attests to the event: multisig, MPC, or a staking-based committee.
+- **Light client.** Tujuan memverifikasi header dan bukti rantai sumber sendiri.
+- **Optimistis.** Pesan dianggap valid kecuali ada yang membuktikan sebaliknya dalam jendela tantangan.
+- **Bukti validitas.** Prover memasok bukti zero-knowledge bahwa transisi state benar.
+- **Himpunan validator eksternal.** Sekelompok penandatangan menyatakan peristiwanya: multisig, MPC, atau komite berbasis staking.
 
-Each is a second consensus system bolted onto the first, and each fails differently. Light clients fail on fork choice, weak subjectivity and implementation bugs. Optimistic systems fail when watchers are asleep or the delay is shorter than reality. Validity proofs fail in circuits, trusted setups and prover liveness. External validator sets fail when keys are compromised, signers are not independent, or the threshold check itself is wrong.
+Masing-masing adalah sistem konsensus kedua yang dipasang pada yang pertama, dan masing-masing gagal dengan cara berbeda. Light client gagal pada pemilihan fork, weak subjectivity, dan bug implementasi. Sistem optimistis gagal ketika pengawas tidur atau jedanya lebih pendek dari kenyataan. Bukti validitas gagal di sirkuit, trusted setup, dan ketersediaan prover. Himpunan validator eksternal gagal ketika kunci dikompromikan, penandatangan tidak independen, atau pemeriksaan ambang itu sendiri salah.
 
-Custody is the other half. Locked assets on the source chain are a honeypot, and minted assets on the destination are a printing press. The security of a bridge is the weaker of its verification and its custody — which is why a perfectly audited verifier can still preside over a total loss.
+Kustodi adalah separuh lainnya. Aset terkunci di rantai sumber adalah honeypot, dan aset yang dicetak di tujuan adalah mesin cetak. Keamanan sebuah jembatan adalah yang lebih lemah antara verifikasi dan kustodinya — itulah sebab verifier yang diaudit sempurna masih bisa menaungi kerugian total.
 
-| Failure mode | What actually breaks | Historic example | Control that contains it |
+| Mode kegagalan | Apa yang sebenarnya rusak | Contoh historis | Kontrol yang membatasinya |
 | --- | --- | --- | --- |
-| Unverified or spoofed proof | The check that decides whether the message is valid | Wormhole, 2022 | Immutable verifier, no deprecated success paths |
-| Signer and operator overlap | Independence assumptions behind the threshold | Ronin and Harmony, 2022 | Distinct operators, hardware keys, rotation |
-| Uninitialised or fail-open state | Default values treated as trusted | Nomad, 2022 | Fail-closed initialisation, sealed upgrades |
-| Mint authority without a cap | The destination's ability to create value | BNB Bridge, 2022 | Supply invariant and per-epoch mint cap |
-| No exit limit | The speed at which value can leave | Most large drains | Spend caps, delays, circuit breakers |
+| Bukti tak terverifikasi atau dipalsukan | Pemeriksaan yang menentukan validitas pesan | Wormhole, 2022 | Verifier imutabel, tanpa jalur sukses usang |
+| Tumpang tindih penandatangan dan operator | Asumsi independensi di balik ambang | Ronin dan Harmony, 2022 | Operator berbeda, kunci perangkat keras, rotasi |
+| State tak terinisialisasi atau fail-open | Nilai default diperlakukan sebagai terpercaya | Nomad, 2022 | Inisialisasi fail-closed, upgrade tersegel |
+| Otoritas mint tanpa batas | Kemampuan tujuan menciptakan nilai | BNB Bridge, 2022 | Invarian pasokan dan batas mint per epoch |
+| Tanpa batas keluar | Kecepatan nilai bisa keluar | Sebagian besar pengurasan besar | Batas belanja, jeda, circuit breaker |
 
-## The message that proves itself
+## Pesan yang membuktikan dirinya sendiri
 
-Wormhole lost roughly $326 million in February 2022. The bridge's guardian signatures were supposed to gate every transfer. The attacker did not forge a guardian key. They reached a deprecated signature-verification path that accepted a crafted input, then used it to mint wrapped ETH on Solana without locking anything on Ethereum.
+Wormhole kehilangan sekitar 326 juta dolar pada Februari 2022. Tanda tangan guardian jembatan seharusnya menjadi gerbang setiap transfer. Penyerang tidak memalsukan kunci guardian. Mereka mencapai jalur verifikasi tanda tangan yang sudah dideprecate yang menerima input yang dirancang khusus, lalu memakainya untuk mencetak wrapped ETH di Solana tanpa mengunci apa pun di Ethereum.
 
-The important detail is where the bug lived. It was not in the transfer logic, the accounting, or the token contracts. It was in the function that returned the boolean every other function trusted. A single path that says "valid" when it should say "invalid" is enough to bypass an otherwise correct design.
+Detail pentingnya adalah di mana bug itu berada. Bukan di logika transfer, akuntansi, atau kontrak token. Ia berada di fungsi yang mengembalikan boolean yang dipercaya semua fungsi lain. Satu jalur yang mengatakan "valid" padahal seharusnya "tidak valid" sudah cukup untuk melewati desain yang sebaliknya benar.
 
-This is why the verifier deserves more scrutiny than the business logic around it:
+Inilah sebab verifier layak mendapat pemeriksaan lebih ketat daripada logika bisnis di sekitarnya:
 
-- every branch that can return `true` is part of the attack surface
-- compatibility code that exists to support old messages is a permanent liability
-- a verifier should be small, immutable, and free of privileged shortcuts
-- tests must feed it malformed, truncated, replayed and adversarially ordered inputs
+- setiap cabang yang bisa mengembalikan `true` adalah bagian dari permukaan serangan
+- kode kompatibilitas yang ada untuk mendukung pesan lama adalah liabilitas permanen
+- verifier harus kecil, imutabel, dan bebas dari jalan pintas berhak istimewa
+- tes harus memberinya input cacat, terpotong, diulang, dan berurutan secara adversarial
 
-If the verifier is upgradeable, the audit is only valid until the next upgrade. If it is immutable, bugs are permanent — which is an argument for keeping it small enough to reason about formally, not for leaving it upgradeable and unaudited.
+Jika verifier bisa di-upgrade, auditnya hanya valid sampai upgrade berikutnya. Jika ia imutabel, bug-nya permanen — itu argumen untuk menjaganya cukup kecil agar bisa dinalar secara formal, bukan untuk membiarkannya bisa di-upgrade dan tidak diaudit.
 
-## The keys that were also the operators
+## Kunci yang juga merupakan operator
 
-Ronin needed five of nine validator signatures. The attacker obtained five: four operated by Sky Mavis and one from a DAO allowlist. The threshold was correct on paper. The independence it assumed did not exist. Harmony's Horizon bridge had a two-of-five multisig, and two keys were enough.
+Ronin membutuhkan lima dari sembilan tanda tangan validator. Penyerang mendapat lima: empat dioperasikan Sky Mavis dan satu dari allowlist DAO. Ambangnya benar di atas kertas. Independensi yang diasumsikannya tidak ada. Jembatan Horizon milik Harmony memiliki multisig dua-dari-lima, dan dua kunci sudah cukup.
 
-Threshold cryptography is a statement about counting distinct parties, not distinct keys. A five-of-nine bridge where four keys sit in the same cloud account, the same CI pipeline, or the same three-person team is closer to a two-of-nine bridge than the dashboard suggests.
+Kriptografi ambang adalah pernyataan tentang menghitung pihak berbeda, bukan kunci berbeda. Jembatan lima-dari-sembilan di mana empat kunci berada di akun cloud yang sama, pipeline CI yang sama, atau tim tiga orang yang sama lebih dekat ke jembatan dua-dari-sembilan daripada yang disiratkan dasbor.
 
-Worth asking of any validator set:
+Layak ditanyakan pada himpunan validator mana pun:
 
-- who physically controls each key, and in which jurisdiction
-- whether keys are generated and held in hardware modules
-- whether signing requires a human approval step for large messages
-- whether the same organisation runs the relayer, the signer and the monitoring
-- when keys were last rotated, and whether rotation has been rehearsed
+- siapa yang secara fisik mengendalikan setiap kunci, dan di yurisdiksi mana
+- apakah kunci dihasilkan dan disimpan di modul perangkat keras
+- apakah penandatanganan memerlukan langkah persetujuan manusia untuk pesan besar
+- apakah organisasi yang sama menjalankan relayer, penandatangan, dan pemantauan
+- kapan kunci terakhir dirotasi, dan apakah rotasinya pernah dilatih
 
-Key ceremonies are operational security, and operational security does not appear in a Solidity diff. That is precisely why it is where bridges break.
+Seremoni kunci adalah keamanan operasional, dan keamanan operasional tidak muncul di diff Solidity. Justru itulah tempat jembatan patah.
 
-## The initialisation that never ran
+## Inisialisasi yang tidak pernah berjalan
 
-Nomad lost about $190 million in August 2022 after an initialisation bug left a trusted root set to zero. Because zero was treated as a valid root, any message could be proven against it. Once the first attacker demonstrated the exploit, copycats repeated it with copied calldata until the bridge was empty.
+Nomad kehilangan sekitar 190 juta dolar pada Agustus 2022 setelah bug inisialisasi membuat root terpercaya disetel ke nol. Karena nol diperlakukan sebagai root valid, pesan apa pun bisa dibuktikan terhadapnya. Begitu penyerang pertama mendemonstrasikan eksploitnya, peniru mengulanginya dengan calldata yang disalin sampai jembatan itu kosong.
 
-Two lessons are worth separating. The first is that uninitialised state must fail closed. A proxy that has not been initialised should reject every message, not accept the default value as truth. The second is that upgradeability keeps authority alive long after the audit. An implementation can be correct and still be replaced by one that is not.
+Dua pelajaran layak dipisahkan. Pertama, state tak terinisialisasi harus gagal tertutup. Proxy yang belum diinisialisasi seharusnya menolak setiap pesan, bukan menerima nilai default sebagai kebenaran. Kedua, kemampuan upgrade menjaga otoritas tetap hidup jauh setelah audit. Implementasi bisa benar dan tetap diganti dengan yang tidak benar.
 
-Practical controls:
+Kontrol praktis:
 
-- constructors or initialisers that revert on zero addresses and zero roots
-- an explicit `initialized` flag checked on every entry point, not just the setter
-- tests that deploy the contract in its raw state and assert that every message path reverts
-- timelocked upgrades with a published diff and a rollback plan
-- an emergency pause that stops minting but never stops withdrawals
+- konstruktor atau inisialisasi yang revert pada alamat nol dan root nol
+- flag `initialized` eksplisit yang diperiksa di setiap titik masuk, bukan hanya di setter
+- tes yang men-deploy kontrak dalam kondisi mentah dan memastikan setiap jalur pesan revert
+- upgrade dengan timelock, diff yang diterbitkan, dan rencana rollback
+- pause darurat yang menghentikan mint tetapi tidak pernah menghentikan penarikan
 
-## The mint authority
+## Otoritas mint
 
-In October 2022 the BNB Chain bridge accepted a forged proof of a deposit that never happened and minted two million BNB, worth roughly $570 million. The mint function was correctly restricted to the bridge. The problem was that the only thing standing between an attacker and new supply was the proof verifier, and the verifier could be convinced.
+Pada Oktober 2022 jembatan BNB Chain menerima bukti palsu atas setoran yang tidak pernah terjadi dan mencetak dua juta BNB, bernilai sekitar 570 juta dolar. Fungsi mint dibatasi dengan benar hanya untuk jembatan. Masalahnya adalah satu-satunya hal yang berdiri antara penyerang dan pasokan baru adalah verifier bukti, dan verifier itu bisa diyakinkan.
 
-Minting is not a normal state transition. It is the moment value is created, and it should be treated as an authority separate from message delivery:
+Mint bukan transisi state biasa. Ia adalah momen nilai diciptakan, dan harus diperlakukan sebagai otoritas terpisah dari pengiriman pesan:
 
 ```solidity
 function mint(bytes32 assetId, address to, uint256 amount, bytes calldata proof) external {
@@ -109,51 +109,51 @@ function mint(bytes32 assetId, address to, uint256 amount, bytes calldata proof)
 }
 ```
 
-The solvency check is the one that matters most: for every asset and every route, minted supply should never exceed locked custody. It is a simple invariant, cheap to compute, and it converts an unbounded exploit into a bounded one. A proof bug can still mint, but only up to what is actually locked.
+Pemeriksaan solvabilitas adalah yang paling penting: untuk setiap aset dan setiap rute, pasokan yang dicetak tidak boleh melebihi kustodi yang terkunci. Itu invarian sederhana, murah dihitung, dan mengubah eksploit tak terbatas menjadi terbatas. Bug bukti masih bisa mencetak, tetapi hanya sampai sebanyak yang benar-benar terkunci.
 
-## No spend cap, no time to respond
+## Tanpa batas belanja, tanpa waktu merespons
 
-Most post-mortems describe a bridge that was drained in a handful of transactions. Even a bridge with a correct verifier has a response-time problem: monitoring detects, a human acknowledges, a multisig convenes. That sequence takes minutes to hours. A bridge without limits gives an attacker all the time they need.
+Sebagian besar post-mortem menggambarkan jembatan yang terkuras dalam beberapa transaksi saja. Bahkan jembatan dengan verifier benar punya masalah waktu respons: pemantauan mendeteksi, manusia mengakui, multisig bersidang. Urutan itu butuh menit hingga jam. Jembatan tanpa batas memberi penyerang seluruh waktu yang mereka butuhkan.
 
-Bounded loss is a design goal, not an admission of failure. The controls are unglamorous and effective:
+Kerugian yang terbatas adalah tujuan desain, bukan pengakuan kegagalan. Kontrolnya tidak menarik dan efektif:
 
-- per-route hourly and daily spend caps, sized to normal traffic plus a margin
-- a global circuit breaker that trips when the solvency invariant drifts
-- delays for withdrawals above a threshold, with an explicit override process
-- an exit path that stays open when minting is paused
-- published limits, so integrators can plan around them
+- batas belanja per jam dan per hari per rute, seukuran lalu lintas normal ditambah margin
+- circuit breaker global yang trip ketika invarian solvabilitas menyimpang
+- jeda untuk penarikan di atas ambang, dengan proses override eksplisit
+- jalur keluar yang tetap terbuka ketika mint dijeda
+- batas yang diterbitkan, sehingga integrator bisa merencanakan di sekitarnya
 
-Rate limiting is not a substitute for verification. It is the difference between losing a day's volume and losing the treasury.
+Pembatasan laju bukan pengganti verifikasi. Ia adalah perbedaan antara kehilangan volume sehari dan kehilangan seluruh kas.
 
-## What audits miss
+## Yang terlewat oleh audit
 
-Audits are necessary and structurally incomplete. A review examines code at a commit, under stated assumptions, with a limited amount of time. Bridges fail at the points where assumptions meet operations:
+Audit itu perlu dan secara struktural tidak lengkap. Tinjauan memeriksa kode pada satu commit, di bawah asumsi yang dinyatakan, dengan waktu terbatas. Jembatan gagal di titik ketika asumsi bertemu operasi:
 
-- the verifier is correct, but an old success path still exists
-- the threshold is correct, but the signers are not independent
-- the contracts are correct, but the deployment was initialised by a script nobody re-ran
-- the code is correct, but an upgrade replaced it
-- the logic is correct, but the tests only cover the happy path
+- verifier-nya benar, tetapi jalur sukses lama masih ada
+- ambangnya benar, tetapi penandatangan tidak independen
+- kontraknya benar, tetapi deployment diinisialisasi skrip yang tidak dijalankan ulang siapa pun
+- kodenya benar, tetapi sebuah upgrade menggantinya
+- logikanya benar, tetapi tesnya hanya mencakup jalur bahagia
 
-Adversarial message fuzzing closes part of the gap. Property-based tests close more: express the invariants, then let the fuzzer try to break them. "Minted never exceeds locked" and "a message is processed at most once" are testable claims. "We reviewed the code carefully" is not.
+Fuzzing pesan adversarial menutup sebagian celah. Tes berbasis properti menutup lebih banyak: nyatakan invariannya, lalu biarkan fuzzer mencoba mematahkannya. "Yang dicetak tidak pernah melebihi yang terkunci" dan "sebuah pesan diproses paling banyak sekali" adalah klaim yang bisa diuji. "Kami meninjau kodenya dengan cermat" bukan.
 
-## The checklist before you trust a bridge
+## Daftar periksa sebelum memercayai jembatan
 
-For users and integrators, bridge risk is not uniform. It can be interrogated.
+Bagi pengguna dan integrator, risiko jembatan tidak seragam. Ia bisa diinterogasi.
 
-| Question | Reasonable answer | Red flag |
+| Pertanyaan | Jawaban wajar | Tanda bahaya |
 | --- | --- | --- |
-| What proves a message? | Light client, validity proof, or named validator set with a public spec | "Trusted validators", unexplained |
-| Who can upgrade the verifier? | Timelock plus distributed multisig | Single key, no delay |
-| How independent are signers? | Distinct organisations and infrastructure | Same operator, same cloud account |
-| What happens to a large withdrawal? | Delay and cap, with review | Instant and unlimited |
-| Can you exit without the bridge? | Canonical asset or native withdrawal | Only a wrapped IOU |
-| Is there a published incident plan? | Pause, cap, disclosure, rollback rehearsed | "We would handle it" |
+| Apa yang membuktikan sebuah pesan? | Light client, bukti validitas, atau himpunan validator bernama dengan spesifikasi publik | "Validator terpercaya", tanpa penjelasan |
+| Siapa yang bisa meng-upgrade verifier? | Timelock plus multisig terdistribusi | Kunci tunggal, tanpa jeda |
+| Seberapa independen penandatangannya? | Organisasi dan infrastruktur berbeda | Operator sama, akun cloud sama |
+| Apa yang terjadi pada penarikan besar? | Jeda dan batas, dengan tinjauan | Instan dan tanpa batas |
+| Bisakah Anda keluar tanpa jembatan? | Aset kanonik atau penarikan native | Hanya IOU terbungkus |
+| Apakah ada rencana insiden yang diterbitkan? | Pause, batas, pengungkapan, rollback yang dilatih | "Kami akan menanganinya" |
 
-None of these questions require reading bytecode. They are operational, and they correlate better with survival than the size of the audit budget.
+Tidak satu pun pertanyaan ini menuntut membaca bytecode. Semuanya operasional, dan berkorelasi lebih baik dengan kelangsungan hidup daripada besarnya anggaran audit.
 
-## What to take from this
+## Yang bisa diambil dari ini
 
-The bridge bug is not a single bug. It is the assumption that a message can be trusted because it arrived. Every generation of bridges rebuilds the same seam between two consensus systems — and every generation rediscovers that the seam needs its own limits, its own key hygiene, and its own failure plan.
+Bug jembatan bukan satu bug tunggal. Ia adalah asumsi bahwa sebuah pesan bisa dipercaya karena ia tiba. Setiap generasi jembatan membangun kembali sambungan yang sama antara dua sistem konsensus — dan setiap generasi menemukan ulang bahwa sambungan itu butuh batas sendiri, kebersihan kunci sendiri, dan rencana kegagalan sendiri.
 
-The teams that keep their bridges solvent are not the ones with the most audits. They are the ones that assumed the verifier would eventually be wrong, capped what a wrong verifier could do, and rehearsed the pause before they needed it.
+Tim yang jembatannya tetap solvent bukan yang punya audit terbanyak. Mereka adalah yang mengasumsikan verifier-nya akan pada akhirnya salah, membatasi apa yang bisa dilakukan verifier yang salah, dan melatih pause sebelum mereka membutuhkannya.

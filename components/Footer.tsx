@@ -42,8 +42,8 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              {SITE.tagline} Independent technology journalism and practical
-              engineering guides — built as a fully static publication.
+              {SITE.tagline} Jurnalisme teknologi independen dan panduan teknis
+              praktis — dibangun sebagai publikasi statis sepenuhnya.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2">
               {SITE.social.map((item) => (
@@ -64,7 +64,7 @@ export function Footer() {
 
           <div>
             <h2 className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ink">
-              Sections
+              Rubrik
             </h2>
             <ul className="mt-3 space-y-2">
               {sections.map((category) => (
@@ -79,7 +79,7 @@ export function Footer() {
               ))}
               <li>
                 <Link href="/search" className="text-sm text-muted transition-colors hover:text-brand">
-                  All topics
+                  Semua topik
                 </Link>
               </li>
             </ul>
@@ -87,27 +87,27 @@ export function Footer() {
 
           <div>
             <h2 className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ink">
-              Publication
+              Publikasi
             </h2>
             <ul className="mt-3 space-y-2">
               <li>
                 <Link href="/about" className="text-sm text-muted transition-colors hover:text-brand">
-                  About
+                  Tentang
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="text-sm text-muted transition-colors hover:text-brand">
-                  Contact
+                  Kontak
                 </Link>
               </li>
               <li>
                 <Link href="/privacy-policy" className="text-sm text-muted transition-colors hover:text-brand">
-                  Privacy Policy
+                  Kebijakan Privasi
                 </Link>
               </li>
               <li>
                 <Link href="/terms" className="text-sm text-muted transition-colors hover:text-brand">
-                  Terms of Service
+                  Ketentuan Layanan
                 </Link>
               </li>
             </ul>
@@ -115,7 +115,7 @@ export function Footer() {
 
           <div>
             <h2 className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ink">
-              More desks
+              Rubrik lainnya
             </h2>
             <ul className="mt-3 space-y-2">
               {CATEGORIES.slice(6).map((category) => (
@@ -134,11 +134,11 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-hairline pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+            © {new Date().getFullYear()} {SITE.name}. Seluruh hak cipta dilindungi.
           </p>
           <p className="max-w-xl sm:text-right">
-            {SITE.name} is an information and education website. Articles are
-            published to explain technology concepts and practices.
+            {SITE.name} adalah situs informasi dan edukasi. Artikel diterbitkan
+            untuk menjelaskan konsep dan praktik teknologi.
           </p>
         </div>
       </div>

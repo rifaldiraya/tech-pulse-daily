@@ -15,6 +15,14 @@ A production-ready, statically generated IT and technology magazine built with N
 - Markdown support for GFM tables, task lists, blockquotes, images, links, inline code, and syntax-highlighted fenced code blocks.
 - A draft article is included as a live fixture to demonstrate that `draft: true` content is excluded from every public surface.
 
+## Language
+
+The site is published in Bahasa Indonesia (no locale segment in URLs). All user-facing copy — metadata, navigation, archives, legal pages, feed `language` (`id-ID`), and article bodies — is Indonesian. Site-level strings live in `lib/site.ts`, `lib/categories.ts`, and the route/component files; article prose lives in `content/articles/*.md`.
+
+Category `slug` values stay in English so existing URLs and external links keep working; only display `name`/`tagline`/`description` are translated.
+
+This README stays in English for contributors.
+
 ## Requirements
 
 - Node.js 20.9 or newer (Node 22 recommended)

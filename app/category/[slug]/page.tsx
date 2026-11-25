@@ -21,14 +21,14 @@ export async function generateMetadata({
 
   if (!category) {
     return {
-      title: "Category not found",
+      title: "Rubrik tidak ditemukan",
       robots: { index: false, follow: false },
     };
   }
 
   const path = `/category/${category.slug}`;
   return {
-    title: `${category.name} news and analysis`,
+    title: `Berita dan analisis ${category.name}`,
     description: category.description,
     alternates: { canonical: path },
     openGraph: {
