@@ -6,7 +6,6 @@ export {
   formatDateISO,
   getInitials,
   getReadingTime,
-  pluralise,
   stripMarkdown,
   toISODate,
   truncate,

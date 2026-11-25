@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { CATEGORIES, getCategoryBySlug } from "@/lib/categories";
+import { getCategories, getCategoryByName, getCategoryBySlug } from "@/lib/categories";
+import { DEFAULT_LOCALE, getDictionary, type Locale } from "@/lib/i18n";
 import { getReadingTime, slugify, stripMarkdown, toISODate } from "@/lib/utils";
 import type {
   Article,
@@ -10,10 +11,14 @@ import type {
   CategoryWithCount,
 } from "@/types/article";
 
-const ARTICLES_DIR = path.join(process.cwd(), "content", "articles");
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 const FALLBACK_COVER = "/images/articles/placeholder.png";
 const WORDS_PER_MINUTE = 200;
+
+/** Each locale keeps its own Markdown tree under `content/articles/<locale>/`. */
+export function getArticlesDir(lang: Locale): string {
+  return path.join(process.cwd(), "content", "articles", lang);
+}
 
 export type SearchDocument = ArticleSummary & { searchText: string };
 
@@ -22,7 +27,7 @@ interface LoadResult {
   errors: string[];
 }
 
-let cache: LoadResult | null = null;
+const cache = new Map<Locale, LoadResult>();
 
 function readFrontmatter(data: Record<string, unknown>, filename: string): ArticleFrontmatter | null {
   const warnings: string[] = [];
@@ -82,10 +87,8 @@ function readFrontmatter(data: Record<string, unknown>, filename: string): Artic
   };
 }
 
-function resolveCategory(name: string) {
-  const match = CATEGORIES.find(
-    (category) => category.name.toLowerCase() === name.trim().toLowerCase(),
-  );
+function resolveCategory(name: string, lang: Locale) {
+  const match = getCategoryByName(name, lang);
   if (match) return { name: match.name, slug: match.slug };
   return { name: name.trim(), slug: slugify(name) };
 }
@@ -98,27 +101,31 @@ function resolveCoverImage(value: string | undefined): string {
   return fs.existsSync(onDisk) ? normalised : FALLBACK_COVER;
 }
 
-function loadArticles(): LoadResult {
-  if (cache && process.env.NODE_ENV === "production") return cache;
+function loadArticles(lang: Locale = DEFAULT_LOCALE): LoadResult {
+  const cached = cache.get(lang);
+  if (cached && process.env.NODE_ENV === "production") return cached;
 
+  const articlesDir = getArticlesDir(lang);
   const errors: string[] = [];
   let filenames: string[] = [];
 
   try {
     filenames = fs
-      .readdirSync(ARTICLES_DIR)
+      .readdirSync(articlesDir)
       .filter((file) => /\.mdx?$/.test(file) && !file.startsWith("."));
   } catch {
-    errors.push(`Article directory not found: ${ARTICLES_DIR}`);
-    cache = { articles: [], errors };
-    return cache;
+    errors.push(`Article directory not found: ${articlesDir}`);
+    const empty = { articles: [], errors };
+    cache.set(lang, empty);
+    return empty;
   }
 
   const articles: Article[] = [];
+  const coverAltSuffix = getDictionary(lang).article.coverAlt;
 
   for (const filename of filenames) {
     try {
-      const filePath = path.join(ARTICLES_DIR, filename);
+      const filePath = path.join(articlesDir, filename);
       const file = fs.readFileSync(filePath, "utf8");
       const { data, content } = matter(file);
       const frontmatter = readFrontmatter(data as Record<string, unknown>, filename);
@@ -126,7 +133,7 @@ function loadArticles(): LoadResult {
 
       const fileSlug = filename.replace(/\.mdx?$/, "");
       const slug = slugify(frontmatter.slug || fileSlug);
-      const category = resolveCategory(frontmatter.category);
+      const category = resolveCategory(frontmatter.category, lang);
 
       if (articles.some((article) => article.slug === slug)) {
         console.warn(`[articles] Skipping ${filename}: duplicate slug "${slug}"`);
@@ -150,7 +157,7 @@ function loadArticles(): LoadResult {
         popularRank: frontmatter.popularRank ?? 0,
         coverImage: resolveCoverImage(frontmatter.coverImage),
         coverImageAlt:
-          frontmatter.coverImageAlt || `${frontmatter.title} — article cover image`,
+          frontmatter.coverImageAlt || `${frontmatter.title} — ${coverAltSuffix}`,
         readingTime:
           frontmatter.readingTime ?? getReadingTime(content) ?? WORDS_PER_MINUTE,
         draft: frontmatter.draft ?? false,
@@ -170,29 +177,39 @@ function loadArticles(): LoadResult {
     return diff !== 0 ? diff : a.title.localeCompare(b.title);
   });
 
-  cache = { articles, errors };
-  return cache;
+  const result = { articles, errors };
+  cache.set(lang, result);
+  return result;
 }
 
-/** All published articles, newest first. Drafts are always excluded. */
-export function getAllArticles(): Article[] {
-  return loadArticles().articles.filter((article) => !article.draft);
+/** All published articles in a locale, newest first. Drafts are always excluded. */
+export function getAllArticles(lang: Locale = DEFAULT_LOCALE): Article[] {
+  return loadArticles(lang).articles.filter((article) => !article.draft);
 }
 
-export function getArticleBySlug(slug: string): Article | null {
-  const article = loadArticles().articles.find((item) => item.slug === slug);
+export function getArticleBySlug(
+  slug: string,
+  lang: Locale = DEFAULT_LOCALE,
+): Article | null {
+  const article = loadArticles(lang).articles.find((item) => item.slug === slug);
   if (!article || article.draft) return null;
   return article;
 }
 
-export function getFeaturedArticles(limit = 3): Article[] {
-  return getAllArticles()
+export function getFeaturedArticles(
+  lang: Locale = DEFAULT_LOCALE,
+  limit = 3,
+): Article[] {
+  return getAllArticles(lang)
     .filter((article) => article.featured)
     .slice(0, limit);
 }
 
-export function getPopularArticles(limit = 4): Article[] {
-  return getAllArticles()
+export function getPopularArticles(
+  lang: Locale = DEFAULT_LOCALE,
+  limit = 4,
+): Article[] {
+  return getAllArticles(lang)
     .filter((article) => article.popular)
     .sort((a, b) => {
       if (b.popularRank !== a.popularRank) return b.popularRank - a.popularRank;
@@ -201,29 +218,42 @@ export function getPopularArticles(limit = 4): Article[] {
     .slice(0, limit);
 }
 
-export function getLatestArticles(limit?: number): Article[] {
-  const articles = getAllArticles();
+export function getLatestArticles(
+  lang: Locale = DEFAULT_LOCALE,
+  limit?: number,
+): Article[] {
+  const articles = getAllArticles(lang);
   return typeof limit === "number" ? articles.slice(0, limit) : articles;
 }
 
-export function getArticlesByCategory(category: string): Article[] {
+export function getArticlesByCategory(
+  category: string,
+  lang: Locale = DEFAULT_LOCALE,
+): Article[] {
   const normalised = category.trim().toLowerCase();
-  return getAllArticles().filter(
+  return getAllArticles(lang).filter(
     (article) =>
       article.categorySlug === normalised || article.category.toLowerCase() === normalised,
   );
 }
 
-export function getArticlesByCategories(slugs: string[]): Article[] {
+export function getArticlesByCategories(
+  slugs: string[],
+  lang: Locale = DEFAULT_LOCALE,
+): Article[] {
   const allowed = new Set(slugs);
-  return getAllArticles().filter((article) => allowed.has(article.categorySlug));
+  return getAllArticles(lang).filter((article) => allowed.has(article.categorySlug));
 }
 
-export function getRelatedArticles(slug: string, limit = 3): Article[] {
-  const source = getArticleBySlug(slug);
+export function getRelatedArticles(
+  slug: string,
+  lang: Locale = DEFAULT_LOCALE,
+  limit = 3,
+): Article[] {
+  const source = getArticleBySlug(slug, lang);
   if (!source) return [];
 
-  const scored = getAllArticles()
+  const scored = getAllArticles(lang)
     .filter((article) => article.slug !== slug)
     .map((article) => {
       let score = 0;
@@ -242,7 +272,7 @@ export function getRelatedArticles(slug: string, limit = 3): Article[] {
 
   const related = scored.slice(0, limit).map((entry) => entry.article);
   if (related.length < limit) {
-    for (const article of getAllArticles()) {
+    for (const article of getAllArticles(lang)) {
       if (related.length >= limit) break;
       if (article.slug === slug || related.some((item) => item.slug === article.slug)) continue;
       related.push(article);
@@ -251,7 +281,10 @@ export function getRelatedArticles(slug: string, limit = 3): Article[] {
   return related;
 }
 
-export function searchArticles(query: string): Article[] {
+export function searchArticles(
+  query: string,
+  lang: Locale = DEFAULT_LOCALE,
+): Article[] {
   const terms = query
     .toLowerCase()
     .split(/\s+/)
@@ -260,7 +293,7 @@ export function searchArticles(query: string): Article[] {
 
   if (terms.length === 0) return [];
 
-  return getAllArticles()
+  return getAllArticles(lang)
     .map((article) => {
       const title = article.title.toLowerCase();
       const description = article.description.toLowerCase();
@@ -290,27 +323,30 @@ export function searchArticles(query: string): Article[] {
 }
 
 /** Categories that actually have at least one published article. */
-export function getAllCategories(): CategoryWithCount[] {
-  const articles = getAllArticles();
+export function getAllCategories(lang: Locale = DEFAULT_LOCALE): CategoryWithCount[] {
+  const articles = getAllArticles(lang);
   const counts = new Map<string, number>();
   const extras = new Map<string, CategoryWithCount>();
+  const fallbackPrefix = getDictionary(lang).archive.fallbackDescription;
 
   for (const article of articles) {
     counts.set(article.categorySlug, (counts.get(article.categorySlug) ?? 0) + 1);
-    if (!getCategoryBySlug(article.categorySlug) && !extras.has(article.categorySlug)) {
+    if (!getCategoryBySlug(article.categorySlug, lang) && !extras.has(article.categorySlug)) {
       extras.set(article.categorySlug, {
         slug: article.categorySlug,
         name: article.category,
-        description: `Articles filed under ${article.category}.`,
+        description: `${fallbackPrefix} ${article.category}.`,
         count: 0,
       });
     }
   }
 
-  const known: CategoryWithCount[] = CATEGORIES.map((category) => ({
-    ...category,
-    count: counts.get(category.slug) ?? 0,
-  })).filter((category) => category.count > 0);
+  const known: CategoryWithCount[] = getCategories(lang)
+    .map((category) => ({
+      ...category,
+      count: counts.get(category.slug) ?? 0,
+    }))
+    .filter((category) => category.count > 0);
 
   const unknown = [...extras.values()].map((category) => ({
     ...category,
@@ -325,23 +361,26 @@ export function toSummary(article: Article): ArticleSummary {
   return summary;
 }
 
-export function getArticleSummaries(): ArticleSummary[] {
-  return getAllArticles().map(toSummary);
+export function getArticleSummaries(lang: Locale = DEFAULT_LOCALE): ArticleSummary[] {
+  return getAllArticles(lang).map(toSummary);
 }
 
 /** Compact index used by the client-side search page. */
-export function getSearchIndex(): SearchDocument[] {
-  return getAllArticles().map((article) => ({
+export function getSearchIndex(lang: Locale = DEFAULT_LOCALE): SearchDocument[] {
+  return getAllArticles(lang).map((article) => ({
     ...toSummary(article),
     searchText: article.searchText,
   }));
 }
 
-export function getAdjacentArticles(slug: string): {
+export function getAdjacentArticles(
+  slug: string,
+  lang: Locale = DEFAULT_LOCALE,
+): {
   previous: ArticleSummary | null;
   next: ArticleSummary | null;
 } {
-  const articles = getAllArticles();
+  const articles = getAllArticles(lang);
   const index = articles.findIndex((article) => article.slug === slug);
   if (index === -1) return { previous: null, next: null };
   return {
@@ -350,12 +389,12 @@ export function getAdjacentArticles(slug: string): {
   };
 }
 
-export function getAllArticleSlugs(): string[] {
-  return getAllArticles().map((article) => article.slug);
+export function getAllArticleSlugs(lang: Locale = DEFAULT_LOCALE): string[] {
+  return getAllArticles(lang).map((article) => article.slug);
 }
 
-export function getArticleCount(): number {
-  return getAllArticles().length;
+export function getArticleCount(lang: Locale = DEFAULT_LOCALE): number {
+  return getAllArticles(lang).length;
 }
 
 export { getReadingTime };

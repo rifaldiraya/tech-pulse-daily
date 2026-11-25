@@ -4,17 +4,18 @@ import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { SearchX, Sparkles } from "lucide-react";
 import { ArticleCard } from "@/components/ArticleCard";
 import { SearchBar } from "@/components/SearchBar";
+import { getDictionary, plural, type Locale } from "@/lib/i18n";
 import { rankSearchDocuments, type SearchDocument } from "@/lib/search";
 import type { ArticleSummary } from "@/types/article";
 
-const SUGGESTIONS = ["AI", "keamanan", "Next.js", "cloud", "Linux", "React"];
-
 interface SearchExperienceProps {
+  lang: Locale;
   documents: SearchDocument[];
   popular: ArticleSummary[];
 }
 
-export function SearchExperience({ documents, popular }: SearchExperienceProps) {
+export function SearchExperience({ lang, documents, popular }: SearchExperienceProps) {
+  const t = getDictionary(lang).search;
   const [query, setQuery] = useState("");
   const [ready, setReady] = useState(false);
   const deferredQuery = useDeferredValue(query);
@@ -47,16 +48,11 @@ export function SearchExperience({ documents, popular }: SearchExperienceProps) 
 
   return (
     <div>
-      <SearchBar
-        value={query}
-        onChange={setQuery}
-        autoFocus
-        placeholder="Cari berdasarkan judul, rubrik, tagar, atau frasa…"
-      />
+      <SearchBar lang={lang} value={query} onChange={setQuery} autoFocus />
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-muted">Coba:</span>
-        {SUGGESTIONS.map((suggestion) => (
+        <span className="text-xs font-medium text-muted">{t.tryThese}</span>
+        {t.suggestions.map((suggestion) => (
           <button
             key={suggestion}
             type="button"
@@ -73,8 +69,8 @@ export function SearchExperience({ documents, popular }: SearchExperienceProps) 
           <div className="border-b border-hairline pb-4">
             <p className="text-sm text-muted">
               {results.length === 0
-                ? "Tidak ada artikel yang cocok"
-                : `${results.length} artikel cocok`}{" "}
+                ? t.noMatch
+                : plural(results.length, { one: t.matches, other: t.matches }, lang)}{" "}
               <span className="font-semibold text-ink">“{trimmed}”</span>
             </p>
           </div>
@@ -85,17 +81,15 @@ export function SearchExperience({ documents, popular }: SearchExperienceProps) 
         results.length > 0 ? (
           <div className="mt-8 grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {results.map(({ article }) => (
-              <ArticleCard key={article.slug} article={article} />
+              <ArticleCard key={article.slug} article={article} lang={lang} />
             ))}
           </div>
         ) : (
           <div className="mt-10 rounded-2xl border border-dashed border-hairline bg-subtle px-6 py-14 text-center">
             <SearchX className="mx-auto size-8 text-muted" aria-hidden="true" />
-            <h2 className="mt-4 text-lg font-bold text-ink">Tidak ada hasil</h2>
+            <h2 className="mt-4 text-lg font-bold text-ink">{t.noResults}</h2>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
-              Coba frasa yang lebih pendek, rubrik seperti “keamanan siber”, atau
-              tagar seperti “typescript”. Pencarian berjalan sepenuhnya di browser
-              Anda pada metadata artikel lokal.
+              {t.noResultsBody}
             </p>
           </div>
         )
@@ -107,12 +101,12 @@ export function SearchExperience({ documents, popular }: SearchExperienceProps) 
               id="popular-searches"
               className="text-sm font-bold uppercase tracking-[0.12em] text-ink"
             >
-              Titik mulai populer
+              {t.popularStarts}
             </h2>
           </div>
           <div className="mt-6 grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {popular.map((article) => (
-              <ArticleCard key={article.slug} article={article} />
+              <ArticleCard key={article.slug} article={article} lang={lang} />
             ))}
           </div>
         </section>

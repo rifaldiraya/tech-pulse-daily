@@ -2,8 +2,10 @@
 
 import { Search, X } from "lucide-react";
 import { cn } from "@/lib/format";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 interface SearchBarProps {
+  lang: Locale;
   value: string;
   onChange: (value: string) => void;
   onSubmit?: () => void;
@@ -15,15 +17,19 @@ interface SearchBarProps {
 }
 
 export function SearchBar({
+  lang,
   value,
   onChange,
   onSubmit,
-  placeholder = "Cari artikel, topik, dan tagar…",
+  placeholder,
   autoFocus = false,
   id = "search-input",
   className,
   size = "lg",
 }: SearchBarProps) {
+  const t = getDictionary(lang).search;
+  const hint = placeholder ?? t.label;
+
   return (
     <form
       role="search"
@@ -34,7 +40,7 @@ export function SearchBar({
       className={cn("relative", className)}
     >
       <label htmlFor={id} className="sr-only">
-        Cari artikel
+        {t.label}
       </label>
       <Search
         className={cn(
@@ -48,7 +54,7 @@ export function SearchBar({
         type="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        placeholder={placeholder}
+        placeholder={hint}
         autoFocus={autoFocus}
         autoComplete="off"
         enterKeyHint="search"
@@ -61,7 +67,7 @@ export function SearchBar({
         <button
           type="button"
           onClick={() => onChange("")}
-          aria-label="Hapus pencarian"
+          aria-label={t.clear}
           className="absolute right-3 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted transition-colors hover:bg-subtle hover:text-ink"
         >
           <X className="size-4" aria-hidden="true" />

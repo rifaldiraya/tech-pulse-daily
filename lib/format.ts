@@ -3,30 +3,42 @@
  * it can be imported from both Server and Client Components.
  */
 
+import { DEFAULT_LOCALE, INTL_LOCALE, type Locale } from "@/lib/i18n/config";
+
 /** Joins conditional class names. */
 export function cn(...classes: (string | false | null | undefined)[]): string {
   return classes.filter(Boolean).join(" ");
 }
 
-const DATE_FORMATTER = new Intl.DateTimeFormat("id-ID", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-  timeZone: "UTC",
-});
+const DATE_FORMATTERS = new Map<string, Intl.DateTimeFormat>();
 
-const SHORT_DATE_FORMATTER = new Intl.DateTimeFormat("id-ID", {
-  year: "numeric",
-  month: "short",
-  day: "numeric",
-  timeZone: "UTC",
-});
+function dateFormatter(lang: Locale, style: "long" | "short"): Intl.DateTimeFormat {
+  const key = `${lang}:${style}`;
+  let formatter = DATE_FORMATTERS.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(INTL_LOCALE[lang], {
+      year: "numeric",
+      month: style === "long" ? "long" : "short",
+      day: "numeric",
+      timeZone: "UTC",
+    });
+    DATE_FORMATTERS.set(key, formatter);
+  }
+  return formatter;
+}
 
-/** Formats an ISO date string without depending on the visitor's locale/timezone. */
-export function formatDate(value: string, style: "long" | "short" = "long"): string {
+/**
+ * Formats an ISO date string in a fixed timezone, using the formatting
+ * conventions of the requested locale rather than the visitor's.
+ */
+export function formatDate(
+  value: string,
+  style: "long" | "short" = "long",
+  lang: Locale = DEFAULT_LOCALE,
+): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return (style === "long" ? DATE_FORMATTER : SHORT_DATE_FORMATTER).format(date);
+  return dateFormatter(lang, style).format(date);
 }
 
 export function formatDateISO(value: string): string {
@@ -72,11 +84,6 @@ export function getReadingTime(content: string): number {
 export function truncate(value: string, length = 160): string {
   if (value.length <= length) return value;
   return `${value.slice(0, length - 1).trimEnd()}…`;
-}
-
-/** Indonesian nouns are not inflected for plural, so the noun stays as given. */
-export function pluralise(count: number, singular: string): string {
-  return `${count} ${singular}`;
 }
 
 /** Reader-friendly byline initials for avatar chips. */

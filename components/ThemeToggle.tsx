@@ -2,12 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 const STORAGE_KEY = "techpulse-theme";
 
-export function ThemeToggle() {
+export function ThemeToggle({ lang }: { lang: Locale }) {
   const [isDark, setIsDark] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const { toLight, toDark } = getDictionary(lang).language;
+  const label = isDark ? toLight : toDark;
 
   useEffect(() => {
     setMounted(true);
@@ -30,9 +33,9 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={isDark ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
+      aria-label={label}
       aria-pressed={mounted ? isDark : undefined}
-      title={isDark ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
+      title={label}
       className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-subtle hover:text-ink"
     >
       {mounted && isDark ? (

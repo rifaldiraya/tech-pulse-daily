@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/format";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 export interface Breadcrumb {
   name: string;
@@ -9,13 +10,18 @@ export interface Breadcrumb {
 
 export function Breadcrumbs({
   items,
+  lang,
   className,
 }: {
   items: Breadcrumb[];
+  lang: Locale;
   className?: string;
 }) {
   return (
-    <nav aria-label="Remah roti" className={cn("text-xs text-muted", className)}>
+    <nav
+      aria-label={getDictionary(lang).common.breadcrumb}
+      className={cn("text-xs text-muted", className)}
+    >
       <ol className="flex flex-wrap items-center gap-1.5">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

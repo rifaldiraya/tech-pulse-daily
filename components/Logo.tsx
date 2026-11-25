@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Activity } from "lucide-react";
 import { cn } from "@/lib/format";
+import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ lang, className }: { lang: Locale; className?: string }) {
   return (
     <Link
-      href="/"
-      aria-label="Beranda TechPulse"
+      href={localePath(lang)}
+      aria-label={getDictionary(lang).common.techPulseHome}
       className={cn(
         "group inline-flex items-center gap-2.5 rounded-md focus-visible:outline-offset-4",
         className,

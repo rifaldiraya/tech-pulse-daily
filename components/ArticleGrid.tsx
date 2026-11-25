@@ -1,9 +1,11 @@
 import { ArticleCard } from "@/components/ArticleCard";
 import { cn } from "@/lib/format";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import type { ArticleSummary } from "@/types/article";
 
 interface ArticleGridProps {
   articles: ArticleSummary[];
+  lang: Locale;
   className?: string;
   columns?: 2 | 3 | 4;
   priorityCount?: number;
@@ -17,6 +19,7 @@ const COLUMNS: Record<NonNullable<ArticleGridProps["columns"]>, string> = {
 
 export function ArticleGrid({
   articles,
+  lang,
   className,
   columns = 3,
   priorityCount = 0,
@@ -24,7 +27,7 @@ export function ArticleGrid({
   if (articles.length === 0) {
     return (
       <p className="rounded-xl border border-dashed border-hairline bg-subtle px-6 py-10 text-center text-sm text-muted">
-        Belum ada artikel yang diterbitkan di rubrik ini.
+        {getDictionary(lang).archive.empty}
       </p>
     );
   }
@@ -35,6 +38,7 @@ export function ArticleGrid({
         <ArticleCard
           key={article.slug}
           article={article}
+          lang={lang}
           priority={index < priorityCount}
           sizes={
             columns === 4

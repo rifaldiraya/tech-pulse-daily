@@ -13,28 +13,38 @@ import {
   toSummary,
 } from "@/lib/articles";
 import { getCategoryBySlug } from "@/lib/categories";
-import { pluralise } from "@/lib/format";
-import { buildBreadcrumbJsonLd, buildCollectionJsonLd } from "@/lib/seo";
+import {
+  getDictionary,
+  localePath,
+  pageLabel,
+  plural,
+  type Locale,
+} from "@/lib/i18n";
+import { buildAlternates, buildBreadcrumbJsonLd, buildCollectionJsonLd } from "@/lib/seo";
 import { paginate } from "@/lib/utils";
 
 export const CATEGORY_PER_PAGE = 9;
 
 export function CategoryArchive({
+  lang,
   slug,
   page,
 }: {
+  lang: Locale;
   slug: string;
   page: number;
 }) {
-  const articles = getArticlesByCategory(slug);
+  const t = getDictionary(lang);
+  const articles = getArticlesByCategory(slug, lang);
 
   const category =
-    getCategoryBySlug(slug) ??
+    getCategoryBySlug(slug, lang) ??
     (articles[0]
       ? {
           slug,
           name: articles[0].category,
-          description: `Artikel dengan rubrik ${articles[0].category}.`,
+          tagline: "",
+          description: `${t.archive.fallbackDescription} ${articles[0].category}.`,
         }
       : undefined);
 
@@ -43,9 +53,10 @@ export function CategoryArchive({
   const paginated = paginate(articles, page, CATEGORY_PER_PAGE);
   const showFeatured = paginated.currentPage === 1;
   const [featured, ...gridArticles] = paginated.items;
-  const allCategories = getAllCategories().filter(
+  const allCategories = getAllCategories(lang).filter(
     (item) => item.slug !== category.slug,
   );
+  const categoryPath = `/category/${category.slug}`;
 
   return (
     <>
@@ -54,12 +65,13 @@ export function CategoryArchive({
           buildCollectionJsonLd(
             category.name,
             category.description,
-            `/category/${category.slug}`,
+            categoryPath,
             articles.map(toSummary),
+            lang,
           ),
           buildBreadcrumbJsonLd([
-            { name: "Beranda", path: "/" },
-            { name: category.name, path: `/category/${category.slug}` },
+            { name: t.common.home, path: localePath(lang) },
+            { name: category.name, path: localePath(lang, categoryPath) },
           ]),
         ]}
       />
@@ -67,14 +79,15 @@ export function CategoryArchive({
       <header className="border-b border-hairline bg-subtle">
         <div className="container-page py-8 sm:py-10">
           <Breadcrumbs
+            lang={lang}
             items={[
-              { name: "Beranda", href: "/" },
-              { name: category.name, href: `/category/${category.slug}` },
+              { name: t.common.home, href: localePath(lang) },
+              { name: category.name, href: localePath(lang, categoryPath) },
             ]}
           />
           <div className="mt-6 grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end">
             <div>
-              <p className="eyebrow">Rubrik</p>
+              <p className="eyebrow">{t.archive.eyebrow}</p>
               <h1 className="mt-2 text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl">
                 {category.name}
               </h1>
@@ -88,7 +101,7 @@ export function CategoryArchive({
                   {articles.length}
                 </p>
                 <p className="text-xs uppercase tracking-[0.12em] text-muted">
-                  "Artikel"
+                  {t.counts.publishedArticles.other}
                 </p>
               </div>
               <div>
@@ -96,7 +109,7 @@ export function CategoryArchive({
                   {formatLatestYear(articles[0]?.publishedAt)}
                 </p>
                 <p className="text-xs uppercase tracking-[0.12em] text-muted">
-                  Tahun terbaru
+                  {t.common.latestYear}
                 </p>
               </div>
             </div>
@@ -112,13 +125,13 @@ export function CategoryArchive({
                 id="category-featured"
                 className="text-sm font-bold uppercase tracking-[0.14em] text-ink"
               >
-                Berita utama
+                {t.archive.topStories}
               </h2>
               <span className="text-xs text-muted">
-                {pluralise(articles.length, "artikel terbit")}
+                {plural(articles.length, t.counts.publishedArticles, lang)}
               </span>
             </div>
-            <FeaturedArticle article={toSummary(featured)} priority />
+            <FeaturedArticle article={toSummary(featured)} lang={lang} priority />
           </section>
         ) : null}
 
@@ -131,27 +144,27 @@ export function CategoryArchive({
               id="category-grid-heading"
               className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-3xl"
             >
-              {paginated.currentPage === 1 ? "Lainnya di rubrik ini" : "Artikel"}
+              {paginated.currentPage === 1 ? t.archive.moreInCategory : t.archive.articles}
             </h2>
             <p className="text-xs text-muted">
-              Halaman {paginated.currentPage} dari {paginated.totalPages}
+              {pageLabel(paginated.currentPage, paginated.totalPages, lang)}
             </p>
           </div>
 
           <ArticleGrid
-            articles={(showFeatured ? gridArticles : paginated.items).map(
-              toSummary,
-            )}
+            articles={(showFeatured ? gridArticles : paginated.items).map(toSummary)}
+            lang={lang}
           />
 
           <Pagination
             className="mt-10"
             currentPage={paginated.currentPage}
             totalPages={paginated.totalPages}
-            basePath={`/category/${category.slug}/page`}
-            firstPagePath={`/category/${category.slug}`}
+            basePath={localePath(lang, `${categoryPath}/page`)}
+            firstPagePath={localePath(lang, categoryPath)}
             mode="path"
-            label={`Navigasi halaman ${category.name}`}
+            label={`${t.common.pagination} — ${category.name}`}
+            lang={lang}
           />
         </section>
 
@@ -164,13 +177,13 @@ export function CategoryArchive({
               id="other-sections"
               className="text-sm font-bold uppercase tracking-[0.14em] text-ink"
             >
-              Jelajahi rubrik lainnya
+              {t.archive.exploreOther}
             </h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {allCategories.map((item) => (
                 <li key={item.slug}>
                   <Link
-                    href={`/category/${item.slug}`}
+                    href={localePath(lang, `/category/${item.slug}`)}
                     className="group inline-flex items-center gap-1.5 rounded-full border border-hairline bg-canvas px-3.5 py-1.5 text-xs font-medium text-muted transition-colors hover:border-brand hover:text-brand"
                   >
                     {item.name}
@@ -185,10 +198,14 @@ export function CategoryArchive({
           </section>
         ) : null}
 
-        <Newsletter />
+        <Newsletter lang={lang} />
       </div>
     </>
   );
+}
+
+export function categoryAlternates(lang: Locale, slug: string, page = 1) {
+  return buildAlternates(lang, page === 1 ? `/category/${slug}` : `/category/${slug}/page/${page}`);
 }
 
 function formatLatestYear(date: string | undefined): string {

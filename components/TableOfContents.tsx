@@ -3,14 +3,17 @@
 import { useEffect, useState } from "react";
 import { List } from "lucide-react";
 import { cn } from "@/lib/format";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import type { Heading } from "@/types/article";
 
 interface TableOfContentsProps {
   headings: Heading[];
+  lang: Locale;
   className?: string;
 }
 
-export function TableOfContents({ headings, className }: TableOfContentsProps) {
+export function TableOfContents({ headings, lang, className }: TableOfContentsProps) {
+  const t = getDictionary(lang).common;
   const [activeId, setActiveId] = useState(headings[0]?.id ?? "");
 
   useEffect(() => {
@@ -91,17 +94,17 @@ export function TableOfContents({ headings, className }: TableOfContentsProps) {
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-ink">
           <span className="inline-flex items-center gap-2">
             <List className="size-4 text-brand" aria-hidden="true" />
-            Di halaman ini
+            {t.onThisPage}
           </span>
-          <span className="text-xs text-muted group-open:hidden">Tampilkan</span>
-          <span className="hidden text-xs text-muted group-open:inline">Sembunyikan</span>
+          <span className="text-xs text-muted group-open:hidden">{t.show}</span>
+          <span className="hidden text-xs text-muted group-open:inline">{t.hide}</span>
         </summary>
         <div className="mt-3">{list}</div>
       </details>
 
-      <aside className="hidden lg:block" aria-label="Daftar isi">
+      <aside className="hidden lg:block" aria-label={t.tableOfContents}>
         <p className="mb-3 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-muted">
-          Di halaman ini
+          {t.onThisPage}
         </p>
         {list}
       </aside>

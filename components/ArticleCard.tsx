@@ -4,10 +4,12 @@ import { ArrowUpRight } from "lucide-react";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { CategoryBadge } from "@/components/CategoryBadge";
 import { cn } from "@/lib/format";
+import { localePath, type Locale } from "@/lib/i18n";
 import type { ArticleSummary } from "@/types/article";
 
 interface ArticleCardProps {
   article: ArticleSummary;
+  lang: Locale;
   className?: string;
   variant?: "default" | "compact" | "horizontal";
   priority?: boolean;
@@ -17,13 +19,14 @@ interface ArticleCardProps {
 
 export function ArticleCard({
   article,
+  lang,
   className,
   variant = "default",
   priority = false,
   showExcerpt = true,
   sizes,
 }: ArticleCardProps) {
-  const href = `/articles/${article.slug}`;
+  const href = localePath(lang, `/articles/${article.slug}`);
 
   if (variant === "horizontal") {
     return (
@@ -44,7 +47,7 @@ export function ArticleCard({
             />
           </Link>
           <div className="min-w-0 py-0.5">
-            <CategoryBadge name={article.category} slug={article.categorySlug} />
+            <CategoryBadge name={article.category} slug={article.categorySlug} lang={lang} />
             <h3 className="mt-1.5 text-[0.9375rem] font-semibold leading-snug tracking-[-0.01em] text-ink">
               <Link href={href} className="transition-colors group-hover:text-brand">
                 {article.title}
@@ -52,6 +55,7 @@ export function ArticleCard({
             </h3>
             <ArticleMeta
               article={article}
+              lang={lang}
               className="mt-2"
               showReadingTime={false}
             />
@@ -66,7 +70,7 @@ export function ArticleCard({
       <article className={cn("group", className)}>
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <CategoryBadge name={article.category} slug={article.categorySlug} />
+            <CategoryBadge name={article.category} slug={article.categorySlug} lang={lang} />
             <h3 className="mt-1.5 text-base font-semibold leading-snug tracking-[-0.015em] text-ink">
               <Link href={href} className="transition-colors group-hover:text-brand">
                 {article.title}
@@ -82,7 +86,7 @@ export function ArticleCard({
             {article.description}
           </p>
         ) : null}
-        <ArticleMeta article={article} className="mt-2.5" />
+        <ArticleMeta article={article} lang={lang} className="mt-2.5" />
       </article>
     );
   }
@@ -104,7 +108,7 @@ export function ArticleCard({
         </div>
       </Link>
       <div className="flex flex-1 flex-col pt-4">
-        <CategoryBadge name={article.category} slug={article.categorySlug} />
+        <CategoryBadge name={article.category} slug={article.categorySlug} lang={lang} />
         <h3 className="mt-2 text-xl font-bold leading-snug tracking-[-0.02em] text-ink">
           <Link href={href} className="transition-colors group-hover:text-brand">
             {article.title}
@@ -115,7 +119,7 @@ export function ArticleCard({
             {article.description}
           </p>
         ) : null}
-        <ArticleMeta article={article} className="mt-auto pt-4" />
+        <ArticleMeta article={article} lang={lang} className="mt-auto pt-4" />
       </div>
     </article>
   );

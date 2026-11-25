@@ -1,4 +1,5 @@
-import { SITE, absoluteUrl, getSiteUrl } from "@/lib/site";
+import { DEFAULT_LOCALE, localePath, type Locale } from "@/lib/i18n/config";
+import { SITE, absoluteUrl, getSiteMeta, getSiteUrl } from "@/lib/site";
 import type { Article, ArticleSummary } from "@/types/article";
 
 interface BreadcrumbItem {
@@ -7,6 +8,21 @@ interface BreadcrumbItem {
 }
 
 export type JsonLd = Record<string, unknown>;
+
+/**
+ * Canonical URL for a locale plus `hreflang` alternates for every other locale,
+ * so search engines can group the translated pages.
+ */
+export function buildAlternates(lang: Locale, path = "/") {
+  return {
+    canonical: localePath(lang, path),
+    languages: {
+      en: localePath("en", path),
+      id: localePath("id", path),
+      "x-default": localePath("en", path),
+    },
+  };
+}
 
 function publisher() {
   const url = getSiteUrl();
@@ -28,7 +44,7 @@ function publisher() {
  * Organization tied to the real "about" page; outside contributors stay Persons
  * that name the publication they write for.
  */
-function authorEntity(authorName: string): JsonLd {
+function authorEntity(authorName: string, lang: Locale): JsonLd {
   const siteUrl = getSiteUrl();
   const sameAs = SITE.social
     .map((item) => item.href)
@@ -38,7 +54,7 @@ function authorEntity(authorName: string): JsonLd {
     return {
       "@type": "Organization",
       name: authorName,
-      url: absoluteUrl("/about"),
+      url: absoluteUrl(localePath(lang, "/about")),
       sameAs,
     };
   }
@@ -50,16 +66,17 @@ function authorEntity(authorName: string): JsonLd {
   };
 }
 
-export function buildWebsiteJsonLd(): JsonLd {
-  const url = getSiteUrl();
+export function buildWebsiteJsonLd(lang: Locale = DEFAULT_LOCALE): JsonLd {
+  const meta = getSiteMeta(lang);
+  const url = absoluteUrl(localePath(lang));
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: SITE.name,
-    alternateName: SITE.title,
+    name: meta.name,
+    alternateName: meta.title,
     url,
-    description: SITE.description,
-    inLanguage: SITE.language,
+    description: meta.description,
+    inLanguage: meta.language,
     publisher: publisher(),
     potentialAction: {
       "@type": "SearchAction",
@@ -72,8 +89,11 @@ export function buildWebsiteJsonLd(): JsonLd {
   };
 }
 
-export function buildArticleJsonLd(article: Article | ArticleSummary): JsonLd {
-  const url = absoluteUrl(`/articles/${article.slug}`);
+export function buildArticleJsonLd(
+  article: Article | ArticleSummary,
+  lang: Locale = DEFAULT_LOCALE,
+): JsonLd {
+  const url = absoluteUrl(localePath(lang, `/articles/${article.slug}`));
   const image = absoluteUrl(article.coverImage);
 
   return {
@@ -92,7 +112,7 @@ export function buildArticleJsonLd(article: Article | ArticleSummary): JsonLd {
     ],
     datePublished: new Date(article.publishedAt).toISOString(),
     dateModified: new Date(article.updatedAt || article.publishedAt).toISOString(),
-    author: authorEntity(article.author),
+    author: authorEntity(article.author, lang),
     publisher: publisher(),
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -101,7 +121,7 @@ export function buildArticleJsonLd(article: Article | ArticleSummary): JsonLd {
     url,
     articleSection: article.category,
     keywords: article.tags.join(", "),
-    inLanguage: SITE.language,
+    inLanguage: getSiteMeta(lang).language,
     isAccessibleForFree: true,
   };
 }
@@ -124,6 +144,7 @@ export function buildCollectionJsonLd(
   description: string,
   path: string,
   articles: ArticleSummary[],
+  lang: Locale = DEFAULT_LOCALE,
 ): JsonLd {
   return {
     "@context": "https://schema.org",
@@ -141,7 +162,7 @@ export function buildCollectionJsonLd(
       itemListElement: articles.map((article, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        url: absoluteUrl(`/articles/${article.slug}`),
+        url: absoluteUrl(localePath(lang, `/articles/${article.slug}`)),
         name: article.title,
       })),
     },

@@ -10,6 +10,7 @@ import {
   type LeadsLeapAdCount,
 } from "@/lib/leadsleap";
 import { cn } from "@/lib/format";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 /** Below this width the widget stacks its ads, so fewer of them read better. */
 const NARROW_QUERY = "(max-width: 479px)";
@@ -45,6 +46,7 @@ function useWidgetEnvironment(): WidgetEnvironment {
 }
 
 interface LeadsLeapAdProps {
+  lang: Locale;
   ads?: LeadsLeapAdCount;
   className?: string;
   label?: string;
@@ -58,11 +60,8 @@ interface LeadsLeapAdProps {
  * reach this app's DOM, cookies, or storage. The frame reports its rendered
  * height back through `postMessage` so the slot never shows a scrollbar.
  */
-export function LeadsLeapAd({
-  ads = LEADSLEAP.ads,
-  className,
-  label = "Tautan bersponsor",
-}: LeadsLeapAdProps) {
+export function LeadsLeapAd({ lang, ads = LEADSLEAP.ads, className, label }: LeadsLeapAdProps) {
+  const resolvedLabel = label ?? getDictionary(lang).common.sponsoredLinks;
   const { isDark, narrow } = useWidgetEnvironment();
   const frameRef = useRef<HTMLIFrameElement>(null);
   const adCount: LeadsLeapAdCount = narrow && ads > 2 ? 2 : ads;
@@ -106,14 +105,14 @@ export function LeadsLeapAd({
 
   return (
     <aside
-      aria-label={label}
+      aria-label={resolvedLabel}
       className={cn("w-full overflow-hidden rounded-xl", className)}
       style={isDark === null ? { minHeight: reserved } : undefined}
     >
       {isDark === null ? null : (
         <iframe
           ref={frameRef}
-          title={label}
+          title={resolvedLabel}
           srcDoc={srcDoc}
           scrolling="no"
           loading="lazy"

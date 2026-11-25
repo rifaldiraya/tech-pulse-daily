@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
 import { HomeArchive } from "@/components/HomeArchive";
+import { readLocaleParam } from "@/lib/i18n/params";
+import { buildAlternates } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+interface PageProps {
+  params: Promise<{ lang: string }>;
+}
 
-export default function HomePage() {
-  return <HomeArchive page={1} />;
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const lang = await readLocaleParam(params);
+  return { alternates: buildAlternates(lang) };
+}
+
+export default async function HomePage({ params }: PageProps) {
+  const lang = await readLocaleParam(params);
+  return <HomeArchive lang={lang} page={1} />;
 }

@@ -1,6 +1,8 @@
 import { Breadcrumbs, type Breadcrumb } from "@/components/Breadcrumbs";
+import type { Locale } from "@/lib/i18n";
 
 interface PageHeaderProps {
+  lang: Locale;
   eyebrow: string;
   title: string;
   description: string;
@@ -9,6 +11,7 @@ interface PageHeaderProps {
 }
 
 export function PageHeader({
+  lang,
   eyebrow,
   title,
   description,
@@ -18,7 +21,7 @@ export function PageHeader({
   return (
     <header className="border-b border-hairline bg-subtle">
       <div className="container-page py-9 sm:py-12">
-        {breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
+        {breadcrumbs ? <Breadcrumbs items={breadcrumbs} lang={lang} /> : null}
         <div className="mt-5 max-w-3xl">
           <p className="eyebrow">{eyebrow}</p>
           <h1 className="mt-2 text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl">

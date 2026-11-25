@@ -8,6 +8,7 @@ import {
   type BannerUnitName,
 } from "@/lib/ads";
 import { cn } from "@/lib/format";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 /**
  * Adsterra banners call `document.write`, which would destroy the React tree if
@@ -72,22 +73,25 @@ function AdFrame({ unit, label }: { unit: BannerUnit; label: string }) {
 }
 
 interface AdSlotProps {
+  lang: Locale;
   unit: BannerUnitName;
   label?: string;
   className?: string;
 }
 
 /** Fixed-size banner (300x250, or an explicit size when needed). */
-export function AdSlot({ unit, label = "Iklan", className }: AdSlotProps) {
+export function AdSlot({ lang, unit, label, className }: AdSlotProps) {
   const config = AD_UNITS[unit];
   if (!config.key) return null;
 
+  const resolvedLabel = label ?? getDictionary(lang).common.advertisement;
+
   return (
     <aside
-      aria-label={label}
+      aria-label={resolvedLabel}
       className={cn("flex w-full justify-center overflow-hidden", className)}
     >
-      <AdFrame unit={config} label={label} />
+      <AdFrame unit={config} label={resolvedLabel} />
     </aside>
   );
 }
@@ -97,9 +101,11 @@ export function AdSlot({ unit, label = "Iklan", className }: AdSlotProps) {
  * hidden size never counts as a served impression.
  */
 export function LeaderboardAd({
-  label = "Iklan",
+  lang,
+  label,
   className,
 }: {
+  lang: Locale;
   label?: string;
   className?: string;
 }) {
@@ -108,15 +114,17 @@ export function LeaderboardAd({
 
   if (!config.key) return null;
 
+  const resolvedLabel = label ?? getDictionary(lang).common.advertisement;
+
   return (
     <aside
-      aria-label={label}
+      aria-label={resolvedLabel}
       className={cn("flex w-full justify-center overflow-hidden", className)}
     >
       {isDesktop === null ? (
         <div className="min-h-[50px] w-full md:min-h-[90px]" aria-hidden="true" />
       ) : (
-        <AdFrame unit={config} label={label} />
+        <AdFrame unit={config} label={resolvedLabel} />
       )}
     </aside>
   );

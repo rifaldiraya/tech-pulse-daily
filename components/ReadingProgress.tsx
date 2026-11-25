@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
-export function ReadingProgress() {
+export function ReadingProgress({ lang }: { lang: Locale }) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -35,7 +36,7 @@ export function ReadingProgress() {
     <div
       className="fixed inset-x-0 top-0 z-[60] h-[3px] bg-transparent"
       role="progressbar"
-      aria-label="Progres baca"
+      aria-label={getDictionary(lang).common.readingProgress}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(progress)}

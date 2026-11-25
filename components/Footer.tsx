@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Rss } from "lucide-react";
 import { Logo } from "@/components/Logo";
-import { CATEGORIES } from "@/lib/categories";
-import { SITE } from "@/lib/site";
+import { getCategories } from "@/lib/categories";
+import { getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { getSiteMeta, getSocialLinks } from "@/lib/site";
 
 function SocialIcon({ label }: { label: string }) {
   if (label === "X") {
@@ -32,21 +33,23 @@ function SocialIcon({ label }: { label: string }) {
   return <Rss className="size-4" aria-hidden="true" />;
 }
 
-export function Footer() {
-  const sections = CATEGORIES.slice(0, 6);
+export function Footer({ lang }: { lang: Locale }) {
+  const t = getDictionary(lang);
+  const meta = getSiteMeta(lang);
+  const categories = getCategories(lang);
+  const sections = categories.slice(0, 6);
 
   return (
     <footer className="mt-4 border-t border-hairline bg-subtle">
       <div className="container-page py-12 lg:py-16">
         <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
-            <Logo />
+            <Logo lang={lang} />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              {SITE.tagline} Jurnalisme teknologi independen dan panduan teknis
-              praktis — dibangun sebagai publikasi statis sepenuhnya.
+              {meta.tagline} {t.footer.blurb}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2">
-              {SITE.social.map((item) => (
+              {getSocialLinks(lang).map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
@@ -64,13 +67,13 @@ export function Footer() {
 
           <div>
             <h2 className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ink">
-              Rubrik
+              {t.footer.sections}
             </h2>
             <ul className="mt-3 space-y-2">
               {sections.map((category) => (
                 <li key={category.slug}>
                   <Link
-                    href={`/category/${category.slug}`}
+                    href={localePath(lang, `/category/${category.slug}`)}
                     className="text-sm text-muted transition-colors hover:text-brand"
                   >
                     {category.name}
@@ -78,8 +81,11 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/search" className="text-sm text-muted transition-colors hover:text-brand">
-                  Semua topik
+                <Link
+                  href={localePath(lang, "/search")}
+                  className="text-sm text-muted transition-colors hover:text-brand"
+                >
+                  {t.footer.allTopics}
                 </Link>
               </li>
             </ul>
@@ -87,41 +93,31 @@ export function Footer() {
 
           <div>
             <h2 className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ink">
-              Publikasi
+              {t.footer.publication}
             </h2>
             <ul className="mt-3 space-y-2">
-              <li>
-                <Link href="/about" className="text-sm text-muted transition-colors hover:text-brand">
-                  Tentang
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-sm text-muted transition-colors hover:text-brand">
-                  Kontak
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy-policy" className="text-sm text-muted transition-colors hover:text-brand">
-                  Kebijakan Privasi
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="text-sm text-muted transition-colors hover:text-brand">
-                  Ketentuan Layanan
-                </Link>
-              </li>
+              {t.nav.secondary.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={localePath(lang, item.href)}
+                    className="text-sm text-muted transition-colors hover:text-brand"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h2 className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ink">
-              Rubrik lainnya
+              {t.footer.moreSections}
             </h2>
             <ul className="mt-3 space-y-2">
-              {CATEGORIES.slice(6).map((category) => (
+              {categories.slice(6).map((category) => (
                 <li key={category.slug}>
                   <Link
-                    href={`/category/${category.slug}`}
+                    href={localePath(lang, `/category/${category.slug}`)}
                     className="text-sm text-muted transition-colors hover:text-brand"
                   >
                     {category.name}
@@ -134,11 +130,10 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-hairline pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {SITE.name}. Seluruh hak cipta dilindungi.
+            © {new Date().getFullYear()} {meta.name}. {t.footer.rights}
           </p>
           <p className="max-w-xl sm:text-right">
-            {SITE.name} adalah situs informasi dan edukasi. Artikel diterbitkan
-            untuk menjelaskan konsep dan praktik teknologi.
+            {t.footer.disclaimer.replace("{site}", meta.name)}
           </p>
         </div>
       </div>

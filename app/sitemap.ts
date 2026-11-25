@@ -1,44 +1,68 @@
 import type { MetadataRoute } from "next";
 import { getAllArticles, getAllCategories } from "@/lib/articles";
-import { CATEGORIES } from "@/lib/categories";
-import { getSiteUrl } from "@/lib/site";
+import { getCategories } from "@/lib/categories";
+import { LOCALES, localePath, type Locale } from "@/lib/i18n";
+import { absoluteUrl } from "@/lib/site";
+
+const STATIC_ROUTES = [
+  { path: "/", changeFrequency: "daily" as const, priority: 1 },
+  { path: "/about", changeFrequency: "monthly" as const, priority: 0.5 },
+  { path: "/contact", changeFrequency: "monthly" as const, priority: 0.4 },
+  {
+    path: "/privacy-policy",
+    changeFrequency: "yearly" as const,
+    priority: 0.3,
+  },
+  { path: "/terms", changeFrequency: "yearly" as const, priority: 0.3 },
+];
+
+function languageAlternates(path: string) {
+  return Object.fromEntries(
+    LOCALES.map((lang) => [lang, absoluteUrl(localePath(lang, path))]),
+  );
+}
+
+/** All article and category paths are shared across locales, so one pass per locale suffices. */
+function populateCategorySlugs(lang: Locale): string[] {
+  const populated = new Set(getAllCategories(lang).map((item) => item.slug));
+  return getCategories(lang)
+    .filter((category) => populated.has(category.slug))
+    .map((category) => `/category/${category.slug}`);
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = getSiteUrl();
-  const articles = getAllArticles();
-  const populatedCategories = getAllCategories();
-  const publishedCategorySlugs = new Set(
-    articles.map((article) => article.categorySlug),
-  );
+  const entries: MetadataRoute.Sitemap = [];
 
-  const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${siteUrl}/`, changeFrequency: "daily", priority: 1 },
-    { url: `${siteUrl}/about`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${siteUrl}/contact`, changeFrequency: "monthly", priority: 0.4 },
-    {
-      url: `${siteUrl}/privacy-policy`,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    { url: `${siteUrl}/terms`, changeFrequency: "yearly", priority: 0.3 },
-  ];
+  for (const lang of LOCALES) {
+    for (const route of STATIC_ROUTES) {
+      entries.push({
+        url: absoluteUrl(localePath(lang, route.path)),
+        changeFrequency: route.changeFrequency,
+        priority: route.priority,
+        alternates: { languages: languageAlternates(route.path) },
+      });
+    }
 
-  const categoryRoutes: MetadataRoute.Sitemap = CATEGORIES.filter(
-    (category) =>
-      publishedCategorySlugs.has(category.slug) ||
-      populatedCategories.some((item) => item.slug === category.slug),
-  ).map((category) => ({
-    url: `${siteUrl}/category/${category.slug}`,
-    changeFrequency: "weekly",
-    priority: 0.7,
-  }));
+    for (const path of populateCategorySlugs(lang)) {
+      entries.push({
+        url: absoluteUrl(localePath(lang, path)),
+        changeFrequency: "weekly",
+        priority: 0.7,
+        alternates: { languages: languageAlternates(path) },
+      });
+    }
 
-  const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `${siteUrl}/articles/${article.slug}`,
-    lastModified: new Date(article.updatedAt || article.publishedAt),
-    changeFrequency: article.schemaType === "NewsArticle" ? "daily" : "monthly",
-    priority: 0.8,
-  }));
+    for (const article of getAllArticles(lang)) {
+      const path = `/articles/${article.slug}`;
+      entries.push({
+        url: absoluteUrl(localePath(lang, path)),
+        lastModified: new Date(article.updatedAt || article.publishedAt),
+        changeFrequency: article.schemaType === "NewsArticle" ? "daily" : "monthly",
+        priority: 0.8,
+        alternates: { languages: languageAlternates(path) },
+      });
+    }
+  }
 
-  return [...staticRoutes, ...categoryRoutes, ...articleRoutes];
+  return entries;
 }

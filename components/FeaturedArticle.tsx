@@ -3,10 +3,12 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { cn } from "@/lib/format";
+import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import type { ArticleSummary } from "@/types/article";
 
 interface FeaturedArticleProps {
   article: ArticleSummary;
+  lang: Locale;
   variant?: "hero" | "secondary";
   className?: string;
   priority?: boolean;
@@ -14,11 +16,12 @@ interface FeaturedArticleProps {
 
 export function FeaturedArticle({
   article,
+  lang,
   variant = "hero",
   className,
   priority = false,
 }: FeaturedArticleProps) {
-  const href = `/articles/${article.slug}`;
+  const href = localePath(lang, `/articles/${article.slug}`);
 
   if (variant === "secondary") {
     return (
@@ -53,7 +56,7 @@ export function FeaturedArticle({
           <p className="mt-2 hidden line-clamp-2 text-sm leading-relaxed text-muted sm:block">
             {article.description}
           </p>
-          <ArticleMeta article={article} className="mt-2.5" />
+          <ArticleMeta article={article} lang={lang} className="mt-2.5" />
         </div>
       </article>
     );
@@ -94,12 +97,12 @@ export function FeaturedArticle({
         </span>
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-5 pb-5 pt-4 sm:px-7 lg:px-8">
-        <ArticleMeta article={article} className="text-slate-300" showAuthor />
+        <ArticleMeta article={article} lang={lang} className="text-slate-300" showAuthor />
         <Link
           href={href}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-colors hover:text-brand"
         >
-          Baca artikel
+          {getDictionary(lang).common.readArticle}
           <ArrowRight className="size-3.5" aria-hidden="true" />
         </Link>
       </div>

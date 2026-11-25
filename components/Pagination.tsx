@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/format";
+import { getDictionary, pageLabel, type Locale } from "@/lib/i18n";
 
 interface PaginationProps {
   currentPage: number;
@@ -15,6 +16,7 @@ interface PaginationProps {
   hash?: string;
   className?: string;
   label?: string;
+  lang: Locale;
 }
 
 function pageNumbers(current: number, total: number): (number | "ellipsis")[] {
@@ -45,9 +47,13 @@ export function Pagination({
   query = {},
   hash,
   className,
-  label = "Navigasi halaman",
+  label,
+  lang,
 }: PaginationProps) {
   if (totalPages <= 1) return null;
+
+  const t = getDictionary(lang);
+  const navLabel = label ?? t.common.pagination;
 
   const buildHref = (page: number) => {
     if (page === 1 && firstPagePath) {
@@ -69,12 +75,12 @@ export function Pagination({
     "inline-flex h-10 min-w-10 items-center justify-center rounded-lg border px-3 text-sm font-semibold transition-colors";
 
   return (
-    <nav aria-label={label} className={cn("flex flex-wrap items-center justify-center gap-2", className)}>
+    <nav aria-label={navLabel} className={cn("flex flex-wrap items-center justify-center gap-2", className)}>
       {currentPage > 1 ? (
         <Link
           href={buildHref(currentPage - 1)}
           rel="prev"
-          aria-label="Halaman sebelumnya"
+          aria-label={t.common.previousPage}
           className={cn(linkBase, "border-hairline text-ink hover:border-brand hover:text-brand")}
         >
           <ChevronLeft className="size-4" aria-hidden="true" />
@@ -97,7 +103,7 @@ export function Pagination({
           <Link
             key={page}
             href={buildHref(page)}
-            aria-label={`Halaman ${page}`}
+            aria-label={pageLabel(page, undefined, lang)}
             aria-current={page === currentPage ? "page" : undefined}
             className={cn(
               linkBase,
@@ -115,7 +121,7 @@ export function Pagination({
         <Link
           href={buildHref(currentPage + 1)}
           rel="next"
-          aria-label="Halaman berikutnya"
+          aria-label={t.common.nextPage}
           className={cn(linkBase, "border-hairline text-ink hover:border-brand hover:text-brand")}
         >
           <ChevronRight className="size-4" aria-hidden="true" />
