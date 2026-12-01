@@ -206,6 +206,8 @@ To unpublish, set `draft: true`. The article disappears from the homepage, categ
 
 `npm run fb:captions -- --slug <slug> --out social/facebook/<slug>.md` writes a long and a short caption for one article, built from its title, description, and tags. The link origin comes from `--domain`, then `NEXT_PUBLIC_SITE_URL` (loaded from `.env.local`), and only then the `https://example.com` placeholder, which triggers a warning because a dead link in a published post is worse than a noisy build.
 
+The article is read from `content/articles/<locale>/`; `--locale` selects it and defaults to `id`. `--out` is relative to the current directory.
+
 The script refuses to overwrite a file that no longer matches its own template, so hand-written editorial copy survives later runs. Pass `--force` when you do want the template back.
 
 ## Search

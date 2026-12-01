@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const ARTICLES_DIR = join(ROOT, "content", "articles");
+const ARTICLES_ROOT = join(ROOT, "content", "articles");
+const LOCALES = ["en", "id"];
 
 // Same env files Next.js reads, so the canonical domain only has to live in one place.
 for (const file of [".env.local", ".env"]) {
@@ -25,6 +26,14 @@ const flag = (name, fallback) => {
 const count = Number(flag("count", 2));
 const slug = flag("slug");
 const out = flag("out");
+const locale = flag("locale", "id");
+
+if (!LOCALES.includes(locale)) {
+  console.error(`[captions] Unknown locale "${locale}". Use one of: ${LOCALES.join(", ")}.`);
+  process.exit(1);
+}
+
+const ARTICLES_DIR = join(ARTICLES_ROOT, locale);
 const domain = (flag("domain") || process.env.NEXT_PUBLIC_SITE_URL || "https://example.com").replace(
   /\/+$/,
   "",
