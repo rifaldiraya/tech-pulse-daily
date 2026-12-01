@@ -10,6 +10,7 @@ import { Header } from "@/components/Header";
 // import { PopunderAd } from "@/components/PopunderAd";
 // import { SocialBarAd } from "@/components/SocialBarAd";
 import {
+  DEFAULT_LOCALE,
   HTML_LANG,
   LOCALES,
   getDictionary,
@@ -54,7 +55,7 @@ export async function generateMetadata({ params }: LayoutParams): Promise<Metada
       languages: {
         en: localePath("en"),
         id: localePath("id"),
-        "x-default": localePath("en"),
+        "x-default": localePath(DEFAULT_LOCALE),
       },
       types: {
         "application/rss+xml": localePath(lang, "/feed.xml"),

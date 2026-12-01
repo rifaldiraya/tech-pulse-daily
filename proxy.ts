@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import {
+  DETECT_BROWSER_LOCALE,
   LOCALE_COOKIE,
   LOCALE_COOKIE_MAX_AGE,
   detectLocale,
@@ -8,8 +9,9 @@ import {
 
 /**
  * Every page lives under `/<locale>/…`, so unprefixed URLs are redirected to the
- * reader's preferred language: an explicit cookie choice wins, then the
- * browser's `Accept-Language` header, then English.
+ * reader's preferred language: an explicit cookie choice wins, then (when
+ * `DETECT_BROWSER_LOCALE` is on) the browser's `Accept-Language` header, then
+ * `DEFAULT_LOCALE` — Bahasa Indonesia.
  */
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -24,7 +26,10 @@ export function proxy(request: NextRequest) {
   const cookieLocale = request.cookies.get(LOCALE_COOKIE)?.value;
   const lang = isLocale(cookieLocale)
     ? cookieLocale
-    : detectLocale(undefined, request.headers.get("accept-language"));
+    : detectLocale(
+        undefined,
+        DETECT_BROWSER_LOCALE ? request.headers.get("accept-language") : null,
+      );
 
   const url = request.nextUrl.clone();
   url.pathname = pathname === "/" ? `/${lang}` : `/${lang}${pathname}`;

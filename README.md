@@ -17,7 +17,9 @@ A production-ready, statically generated IT and technology magazine built with N
 
 ## Language
 
-The site is published in Bahasa Indonesia (no locale segment in URLs). All user-facing copy — metadata, navigation, archives, legal pages, feed `language` (`id-ID`), and article bodies — is Indonesian. Site-level strings live in `lib/site.ts`, `lib/categories.ts`, and the route/component files; article prose lives in `content/articles/*.md`.
+The site is bilingual. Every page lives under a locale segment — `/id/…` for Bahasa Indonesia and `/en/…` for English — and unprefixed URLs are redirected to the reader's language. Bahasa Indonesia is the default: the locale cookie set by the switcher wins, and everyone else lands on `/id`. Browser `Accept-Language` detection is available behind `DETECT_BROWSER_LOCALE` in `lib/i18n/config.ts`, which ships turned off so English-locale browsers still start in Indonesian.
+
+`DEFAULT_LOCALE` (`id`) is also the fallback for every helper that takes an optional `lang`, the `x-default` `hreflang` target, and the language used for untranslated strings. Locale configuration lives in `lib/i18n/config.ts`; dictionaries in `lib/i18n/dictionaries.ts`; categories in `lib/categories.ts`. Article prose lives in `content/articles/en/*.md` and `content/articles/id/*.md`.
 
 Category `slug` values stay in English so existing URLs and external links keep working; only display `name`/`tagline`/`description` are translated.
 

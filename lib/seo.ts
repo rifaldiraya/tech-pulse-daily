@@ -19,7 +19,7 @@ export function buildAlternates(lang: Locale, path = "/") {
     languages: {
       en: localePath("en", path),
       id: localePath("id", path),
-      "x-default": localePath("en", path),
+      "x-default": localePath(DEFAULT_LOCALE, path),
     },
   };
 }

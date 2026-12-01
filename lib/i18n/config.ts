@@ -8,8 +8,16 @@ export const LOCALES = ["en", "id"] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
-/** English is the default for visitors without a stored preference. */
-export const DEFAULT_LOCALE: Locale = "en";
+/** Bahasa Indonesia is the default for visitors without a stored preference. */
+export const DEFAULT_LOCALE: Locale = "id";
+
+/**
+ * Whether an unprefixed URL may follow the browser's `Accept-Language` header.
+ * Off, because Indonesian is the house language: every visitor lands on `/id`
+ * unless they pick a language with the switcher, which is remembered in the
+ * locale cookie.
+ */
+export const DETECT_BROWSER_LOCALE = false;
 
 /** Cookie that remembers the reader's explicit language choice. */
 export const LOCALE_COOKIE = "techpulse-locale";
@@ -59,7 +67,7 @@ export function isLocale(value: unknown): value is Locale {
 
 /**
  * Builds a locale-prefixed, app-relative path.
- * `localePath("id", "/about")` -> `/id/about`; `localePath("en")` -> `/en`.
+ * `localePath("id", "/about")` -> `/id/about`; `localePath("id")` -> `/id`.
  */
 export function localePath(lang: Locale, pathname = "/"): string {
   const suffix =
